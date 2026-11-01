@@ -9,7 +9,7 @@
 <title>Undertow</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -381,7 +381,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -411,7 +411,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -552,6 +552,7 @@ table.CodeRay td.code>pre{padding:0}
 <li><a href="#header-handler">Header Handler</a></li>
 <li><a href="#http-continue-accepting-handler">Http Continue Accepting Handler</a></li>
 <li><a href="#ip-access-control-handler">IP Access Control Handler</a></li>
+<li><a href="#jdbc-access-log-handler">JDBC Access Log Handler</a></li>
 <li><a href="#jvm-route-handler">JVM Route Handler</a></li>
 <li><a href="#learning-push-handler">Learning Push Handler</a></li>
 <li><a href="#mark-secure-handler">Mark Secure Handler</a></li>
@@ -632,8 +633,8 @@ features are:</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>There and two main ways that Undertow can be used, either by directly embedding it in your code, or as part of the
-<a href="https://wildfly.org">Wildfly Application Server</a>. This guide mostly focuses on the embedded API&#8217;s, although a lot
+<p>There are two main ways that Undertow can be used, either by directly embedding it in your code, or as part of the
+<a href="http://wildfly.org">Wildfly Application Server</a>. This guide mostly focuses on the embedded API&#8217;s, although a lot
 of the content is still relevant if you are using Wildfly, it is just that the relevant functionality will generally
 be exposed via XML configuration rather than programatic configuration.</p>
 </div>
@@ -650,7 +651,7 @@ Servlet.</p>
 <div class="sect3">
 <h4 id="wildfly"><a class="anchor" href="#wildfly"></a>Wildfly</h4>
 <div class="paragraph">
-<p>Since version 8.0 Undertow has been the web server component of <a href="https://wildfly.org">Wildfly</a>. If you are using Wildfly
+<p>Since version 8.0 Undertow has been the web server component of <a href="http://wildfly.org">Wildfly</a>. If you are using Wildfly
 then you already have Undertow.</p>
 </div>
 </div>
@@ -703,10 +704,10 @@ Servlet or JSR-356 then those artifacts are not required.</p>
 <div class="sect3">
 <h4 id="direct-download"><a class="anchor" href="#direct-download"></a>Direct Download</h4>
 <div class="paragraph">
-<p>Undertow can also be directly downloaded from the <a href="https://mvnrepository.com/search?q=io.undertow">maven repository</a>.</p>
+<p>Undertow can also be directly downloaded from the <a href="http://mvnrepository.com/search?q=io.undertow">maven repository</a>.</p>
 </div>
 <div class="paragraph">
-<p>Undertow depends on <a href="https://xnio.jboss.org">XNIO</a> and <a href="https://github.com/jboss-logging/jboss-logging">JBoss Logging</a>,
+<p>Undertow depends on <a href="http://xnio.jboss.org">XNIO</a> and <a href="https://github.com/jboss-logging/jboss-logging">JBoss Logging</a>,
 which will need to be downloaded as well.</p>
 </div>
 </div>
@@ -871,28 +872,28 @@ OptionMap socketOptions = OptionMap.builder()
         .set(Options.REUSE_ADDRESSES, <span class="predefined-constant">true</span>)
         .getMap();
 
-Pool&lt;<span class="predefined-type">ByteBuffer</span>&gt; buffers = <span class="keyword">new</span> ByteBufferSlicePool(BufferAllocator.DIRECT_BYTE_BUFFER_ALLOCATOR,bufferSize, bufferSize * buffersPerRegion);
+ByteBufferPool buffers = <span class="keyword">new</span> DefaultByteBufferPool(<span class="predefined-constant">true</span>, bufferSize);
 
 
 <span class="keyword">if</span> (listener.type == ListenerType.AJP) {
-    AjpOpenListener openListener = <span class="keyword">new</span> AjpOpenListener(buffers, serverOptions, bufferSize);
+    AjpOpenListener openListener = <span class="keyword">new</span> AjpOpenListener(buffers, serverOptions);
     openListener.setRootHandler(rootHandler);
     ChannelListener&lt;AcceptingChannel&lt;StreamConnection&gt;&gt; acceptListener = ChannelListeners.openListenerAdapter(openListener);
     AcceptingChannel&lt;? <span class="directive">extends</span> StreamConnection&gt; server = worker.createStreamConnectionServer(<span class="keyword">new</span> <span class="predefined-type">InetSocketAddress</span>(<span class="predefined-type">Inet4Address</span>.getByName(listener.host), listener.port), acceptListener, socketOptions);
     server.resumeAccepts();
 } <span class="keyword">else</span> <span class="keyword">if</span> (listener.type == ListenerType.HTTP) {
-    HttpOpenListener openListener = <span class="keyword">new</span> HttpOpenListener(buffers, OptionMap.builder().set(UndertowOptions.BUFFER_PIPELINED_DATA, <span class="predefined-constant">true</span>).addAll(serverOptions).getMap(), bufferSize);
+    HttpOpenListener openListener = <span class="keyword">new</span> HttpOpenListener(buffers, OptionMap.builder().set(UndertowOptions.BUFFER_PIPELINED_DATA, <span class="predefined-constant">true</span>).addAll(serverOptions).getMap());
     openListener.setRootHandler(rootHandler);
     ChannelListener&lt;AcceptingChannel&lt;StreamConnection&gt;&gt; acceptListener = ChannelListeners.openListenerAdapter(openListener);
     AcceptingChannel&lt;? <span class="directive">extends</span> StreamConnection&gt; server = worker.createStreamConnectionServer(<span class="keyword">new</span> <span class="predefined-type">InetSocketAddress</span>(<span class="predefined-type">Inet4Address</span>.getByName(listener.host), listener.port), acceptListener, socketOptions);
     server.resumeAccepts();
 } <span class="keyword">else</span> <span class="keyword">if</span> (listener.type == ListenerType.HTTPS){
-    HttpOpenListener openListener = <span class="keyword">new</span> HttpOpenListener(buffers, OptionMap.builder().set(UndertowOptions.BUFFER_PIPELINED_DATA, <span class="predefined-constant">true</span>).addAll(serverOptions).getMap(), bufferSize);
+    HttpOpenListener openListener = <span class="keyword">new</span> HttpOpenListener(buffers, OptionMap.builder().set(UndertowOptions.BUFFER_PIPELINED_DATA, <span class="predefined-constant">true</span>).addAll(serverOptions).getMap());
     openListener.setRootHandler(rootHandler);
     ChannelListener&lt;AcceptingChannel&lt;StreamConnection&gt;&gt; acceptListener = ChannelListeners.openListenerAdapter(openListener);
     XnioSsl xnioSsl;
     <span class="keyword">if</span>(listener.sslContext != <span class="predefined-constant">null</span>) {
-        xnioSsl = <span class="keyword">new</span> JsseXnioSsl(xnio, OptionMap.create(Options.USE_DIRECT_BUFFERS, <span class="predefined-constant">true</span>), listener.sslContext);
+        xnioSsl = <span class="keyword">new</span> UndertowXnioSsl(xnio, OptionMap.create(Options.USE_DIRECT_BUFFERS, <span class="predefined-constant">true</span>), listener.sslContext);
     } <span class="keyword">else</span> {
         xnioSsl = xnio.getSslProvider(listener.keyManagers, listener.trustManagers, OptionMap.create(Options.USE_DIRECT_BUFFERS, <span class="predefined-constant">true</span>));
     }
@@ -983,7 +984,7 @@ assigned an IO Thread. This is the thread that will be used to execute all Chann
 <h4 id="listeners"><a class="anchor" href="#listeners"></a>Listeners</h4>
 <div class="paragraph">
 <p>The concept of a listener in Undertow is basically the part of Undertow that handles incoming connections, and the
-underlying wire protocol. By default Undertow ships with 5 different listeners:</p>
+underlying wire protocol. By default Undertow ships with 4 different listeners:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1076,7 +1077,7 @@ with an SSL enabled connection.</p>
 </div>
 <div class="paragraph">
 <p>Undertow also supports version 1 of the proxy protocol, which can be combined with any of the above listener types by
-setting <code>useProxyProtocol</code> to true on the listener builder.</p>
+calling <code>setUseProxyProtocol(true)</code> on the <code>Undertow.ListenerBuilder</code> (then added via <code>Undertow.Builder.addListener(ListenerBuilder)</code>).</p>
 </div>
 <div class="sect3">
 <h4 id="options"><a class="anchor" href="#options"></a>Options</h4>
@@ -1142,7 +1143,7 @@ options with the <code>Undertow.Builder.setServerOption</code>:</p>
 <dt class="hdlist1">MAX_HEADER_SIZE</dt>
 <dd>
 <p>The maximum size of a HTTP header block, in bytes. If a client sends more data that this as part of the request header
-then the connection will be closed. Defaults to 50k.</p>
+then the connection will be closed. Defaults to 1MB (1,048,576 bytes).</p>
 </dd>
 <dt class="hdlist1">MAX_ENTITY_SIZE</dt>
 <dd>
@@ -1187,7 +1188,7 @@ is. If this is set url encoded characters will be decoded to the charset specifi
 <dt class="hdlist1">ALLOW_ENCODED_SLASH</dt>
 <dd>
 <p>If a request comes in with encoded / characters (i.e. %2F), will these be decoded.
-This can cause security problems (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0450) if a front end
+This can cause security problems (link:http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0450) if a front end
 proxy does not perform the same decoding, and as a result this is disabled by default.</p>
 </dd>
 <dt class="hdlist1">ALLOW_EQUALS_IN_COOKIE_VALUE</dt>
@@ -1236,10 +1237,64 @@ of a request are read, and finishes once all the headers have been parsed.</p>
 <dd>
 <p>The amount of time a connection can sit idle without processing a request, before it is closed by the server.</p>
 </dd>
-<dt class="hdlist1">ENABLE_CONNECTOR_STATISTICS</dt>
+<dt class="hdlist1">ENABLE_STATISTICS</dt>
 <dd>
 <p>If this is true then the connector will record statistics such as requests processed and bytes sent/received. This has
-a performance impact, although it should not be noticeable in most cases.</p>
+a performance impact, although it should not be noticeable in most cases. (The older name <code>ENABLE_CONNECTOR_STATISTICS</code>
+is deprecated in 2.0.x and is simply an alias for <code>ENABLE_STATISTICS</code>.)</p>
+</dd>
+<dt class="hdlist1">BUFFER_PIPELINED_DATA</dt>
+<dd>
+<p>If the server should buffer pipelined requests, so that multiple pipelined requests can be written out in a single
+write operation. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">ENABLE_RFC6265_COOKIE_VALIDATION</dt>
+<dd>
+<p>If this is true then Undertow performs RFC6265 compliant cookie validation for the <code>Set-Cookie</code> header, instead of the
+legacy, backwards compatible behaviour. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">ALLOW_UNKNOWN_PROTOCOLS</dt>
+<dd>
+<p>If unknown protocols should be allowed. The known protocols are HTTP/0.9, HTTP/1.0, HTTP/1.1 and HTTP/2.0. If this is
+false then requests that specify any other protocol will be rejected with a 400. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">REQUIRE_HOST_HTTP11</dt>
+<dd>
+<p>If this is true then HTTP/1.1 requests that do not include a <code>Host</code> header will be rejected. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">MAX_CACHED_HEADER_SIZE</dt>
+<dd>
+<p>The maximum size of a header name + value combination that is cached in the per connection header cache. Defaults to
+150.</p>
+</dd>
+<dt class="hdlist1">HTTP_HEADERS_CACHE_SIZE</dt>
+<dd>
+<p>The maximum number of headers that are cached per connection. If this is set to zero the cache is disabled. Defaults to
+15.</p>
+</dd>
+<dt class="hdlist1">SSL_USER_CIPHER_SUITES_ORDER</dt>
+<dd>
+<p>If the <code>SSLEngine</code> should prefer the server&#8217;s cipher suite order rather than the client&#8217;s. Only applicable on JDK 8 and
+above.</p>
+</dd>
+<dt class="hdlist1">ALLOW_UNESCAPED_CHARACTERS_IN_URL</dt>
+<dd>
+<p>If this is true then Undertow will accept unescaped characters in the URL that are not permitted by the HTTP
+specification. This can be a security risk and is disabled by default.</p>
+</dd>
+<dt class="hdlist1">ENDPOINT_IDENTIFICATION_ALGORITHM</dt>
+<dd>
+<p>The endpoint identification algorithm to use for SSL connections. See
+<code>javax.net.ssl.SSLParameters.setEndpointIdentificationAlgorithm(String)</code>.</p>
+</dd>
+<dt class="hdlist1">SHUTDOWN_TIMEOUT</dt>
+<dd>
+<p>The server shutdown timeout in milliseconds, after which the executor will be forcefully shut down, interrupting tasks
+that are still executing. There is no timeout by default.</p>
+</dd>
+<dt class="hdlist1">ENABLE_SPDY</dt>
+<dd>
+<p>Deprecated. SPDY is no longer supported; use HTTP/2 (<code>ENABLE_HTTP2</code>) instead.</p>
 </dd>
 </dl>
 </div>
@@ -1264,7 +1319,7 @@ which should also perform better than the JDK SSL implementation.</p>
 </div>
 <div class="paragraph">
 <p>Another option is to use Jetty ALPN, however it is not recommended as it is no longer tested as part of the Undertow
-test suite. For more information see the <a href="https://eclipse.org/jetty/documentation/current/alpn-chapter.html">Jetty ALPN documentation</a>.</p>
+test suite. For more information see the <a href="http://eclipse.org/jetty/documentation/current/alpn-chapter.html">Jetty ALPN documentation</a>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1296,13 +1351,20 @@ protocol that is slightly more efficient protocol than HTTP, as some common stri
 end load balancer supports it then it is recommended to use HTTP2 instead, as it is both a standard protocol and more efficient.</p>
 </div>
 <div class="paragraph">
-<p>This listener has one specific option:</p>
+<p>This listener has the following specific options:</p>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1">MAX_AJP_PACKET_SIZE</dt>
 <dd>
-<p>Controls the maximum size of an AJP packet. This setting must match on both the load balancer and backend server.</p>
+<p>Controls the maximum size of an AJP packet. This setting must match on both the load balancer and backend server.
+Defaults to 8192 bytes.</p>
+</dd>
+<dt class="hdlist1">AJP_ALLOWED_REQUEST_ATTRIBUTES_PATTERN</dt>
+<dd>
+<p>The AJP protocol supports passing arbitrary request attributes. Unrecognised request attributes are ignored unless the
+entire attribute name matches this regular expression. If not specified, the default value is null (no unrecognised
+attributes are accepted).</p>
 </dd>
 </dl>
 </div>
@@ -1372,7 +1434,38 @@ decrease the amount of data that is sent over the wire. Defaults to 4096.</p>
 </dd>
 <dt class="hdlist1">HTTP2_SETTINGS_MAX_HEADER_LIST_SIZE</dt>
 <dd>
-<p>The maximum size of the headers that this server is prepared to accept.</p>
+<p>The maximum size of the headers that this server is prepared to accept. This option is deprecated in 2.0.x as it is
+effectively a duplicate of <code>MAX_HEADER_SIZE</code>.</p>
+</dd>
+<dt class="hdlist1">HTTP2_PADDING_SIZE</dt>
+<dd>
+<p>The maximum amount of padding to send in a HTTP/2 frame. The actual amount is randomly determined. Defaults to zero.</p>
+</dd>
+<dt class="hdlist1">HTTP2_HUFFMAN_CACHE_SIZE</dt>
+<dd>
+<p>Undertow keeps an LRU cache of common Huffman encodings. This sets the maximum size of that cache; setting it to 0
+disables the caching.</p>
+</dd>
+<dt class="hdlist1">MAX_CONCURRENT_REQUESTS_PER_CONNECTION</dt>
+<dd>
+<p>The maximum number of concurrent requests that will be processed at a time. Unlike <code>HTTP2_SETTINGS_MAX_CONCURRENT_STREAMS</code>
+this value is not sent to the remote client; requests in excess of this number are queued and processed using a priority
+queue based on HTTP/2 stream priority. If this is less than or equal to zero then the maximum concurrent streams value
+determines how many streams can run at once.</p>
+</dd>
+<dt class="hdlist1">MAX_QUEUED_READ_BUFFERS</dt>
+<dd>
+<p>The maximum number of buffers that will be queued before reads are paused in framed protocols (such as HTTP/2).
+Defaults to 10.</p>
+</dd>
+<dt class="hdlist1">QUEUED_FRAMES_HIGH_WATER_MARK</dt>
+<dd>
+<p>The maximum number of frames that can be queued before writes are suspended. Once this number is reached writes will not
+be resumed until the queue drops to <code>QUEUED_FRAMES_LOW_WATER_MARK</code>. Defaults to 50.</p>
+</dd>
+<dt class="hdlist1">QUEUED_FRAMES_LOW_WATER_MARK</dt>
+<dd>
+<p>The point at which frame writes will resume after hitting the high water mark. Defaults to 10.</p>
 </dd>
 </dl>
 </div>
@@ -1484,6 +1577,52 @@ will see that actual clients peer address, rather than that of the proxy.</p>
 <p>Handler that limits the number of concurrent requests. If the number exceeds the limit requests are queued. If the
 queue fills up then requests are rejected.</p>
 </dd>
+<dt class="hdlist1">Routing</dt>
+<dd>
+<p>A handler that routes requests based on the HTTP method and a path template, created via <code>Handlers.routing()</code>. It is a
+more capable alternative to the path template handler that can dispatch to a different handler per method, and supports
+fall through to a configurable fallback handler.</p>
+</dd>
+<dt class="hdlist1">Reverse Proxy</dt>
+<dd>
+<p>A handler that acts as a load balancing reverse proxy, created via <code>Handlers.proxyHandler(ProxyClient)</code>. It forwards
+requests to one or more back end servers using a <code>ProxyClient</code>. See the <a href="reverse-proxy.html">reverse proxy guide</a>
+for details.</p>
+</dd>
+<dt class="hdlist1">Request Dumping</dt>
+<dd>
+<p>A handler that dumps all the details of a request and response to the log, created via <code>Handlers.requestDump()</code>. This
+is intended for debugging purposes only.</p>
+</dd>
+<dt class="hdlist1">Server Sent Events</dt>
+<dd>
+<p>A handler that handles Server-Sent Event (SSE) connections, created via <code>Handlers.serverSentEvents()</code>. Incoming
+connections are passed to a <code>ServerSentEventConnectionCallback</code>.</p>
+</dd>
+<dt class="hdlist1">Exception</dt>
+<dd>
+<p>A handler that maps exceptions thrown by later handlers to additional handlers, created via <code>Handlers.exceptionHandler()</code>.
+The exception is available as an attachment under <code>ExceptionHandler.THROWABLE</code>.</p>
+</dd>
+<dt class="hdlist1">Disable Cache</dt>
+<dd>
+<p>A handler that sets the response headers that disable caching of the response, created via <code>Handlers.disableCache()</code>.</p>
+</dd>
+<dt class="hdlist1">Response Rate Limiting</dt>
+<dd>
+<p>A handler that limits the download speed to a set number of bytes per time period, created via
+<code>Handlers.responseRateLimitingHandler()</code>.</p>
+</dd>
+<dt class="hdlist1">Learning Push</dt>
+<dd>
+<p>A handler that automatically learns which resources to HTTP/2 push based on the <code>Referer</code> header, created via
+<code>Handlers.learningPushHandler()</code>.</p>
+</dd>
+<dt class="hdlist1">JVM Route</dt>
+<dd>
+<p>A handler that appends the configured JVM route to the session cookie value, created via <code>Handlers.jvmRoute()</code>. This is
+typically used for sticky session load balancing.</p>
+</dd>
 </dl>
 </div>
 </div>
@@ -1564,7 +1703,7 @@ and as such will set a content length header for us and close the response when 
 <p>(This is also covered in the <a href="undertow-request-lifecycle.html">Request Lifecycle</a> document.)</p>
 </div>
 <div class="paragraph">
-<p>When a client connects to the server Undertow creates a <code>io.undertow.server.HttpServerConnection</code>. When the client sends
+<p>When a client connects to the server Undertow creates a <code>io.undertow.server.protocol.http.HttpServerConnection</code>. When the client sends
 a request it is parsed by the Undertow parser, and then the resulting <code>io.undertow.server.HttpServerExchange</code> is passed
 to the root handler. When the root handler finishes one of 4 things can happen:</p>
 </div>
@@ -1635,8 +1774,10 @@ are generated.</p>
 <h4 id="the-undertow-buffer-pool"><a class="anchor" href="#the-undertow-buffer-pool"></a>The Undertow Buffer Pool</h4>
 <div class="paragraph">
 <p>As Undertow is based on NIO it uses <code>java.nio.ByteBuffer</code> whenever buffering is needed. These buffers are pooled, and
-should not be allocated on demand as this will severely impact performance. The buffer pool can be obtained by calling
-<code>HttpServerConnection.getBufferPool()</code>.</p>
+should not be allocated on demand as this will severely impact performance. The buffer pool can be obtained from the
+connection (available via <code>HttpServerExchange.getConnection()</code>) by calling
+<code>ServerConnection.getByteBufferPool()</code>, which returns an <code>io.undertow.connector.ByteBufferPool</code>. (The older
+<code>ServerConnection.getBufferPool()</code> method, which returns an <code>org.xnio.Pool</code>, is deprecated in 2.0.x.)</p>
 </div>
 <div class="paragraph">
 <p>Pooled buffers <strong>must</strong> be freed after use, as they will not be cleaned up by the garbage collector. The size of the
@@ -1683,7 +1824,7 @@ will need to make sure that the request has been dispatched to a worker thread p
 <div class="paragraph">
 <p>To begin blocking IO call <code>HttpServerExchange.startBlocking()</code>. There are two versions of this method, the one which
 does not take any parameters which will use Undertow&#8217;s default stream implementations, and
-<code>HttpServerExchange.startBlocking(BlockingHttpServerExchange blockingExchange)</code> which allows you to customise the
+<code>HttpServerExchange.startBlocking(BlockingHttpExchange blockingExchange)</code> which allows you to customise the
 streams that are in use. For example the servlet implementation uses the second method to replace Undertow&#8217;s default
 streams with Servlet(Input/Output)Stream implementations.</p>
 </div>
@@ -1715,7 +1856,7 @@ may not be the same time as the first time data is written if buffering is used)
 <h4 id="http-upgrade"><a class="anchor" href="#http-upgrade"></a>HTTP Upgrade</h4>
 <div class="paragraph">
 <p>In order to perform a HTTP upgrade you can call
-<code>HttpServerExchange.upgradeChannel(ExchangeCompletionListener upgradeCompleteListener)</code>, the response code will be set
+<code>HttpServerExchange.upgradeChannel(HttpUpgradeListener upgradeCompleteListener)</code>, the response code will be set
 to 101, and once the exchange is complete your listener will be notified. Your handler is responsible for setting
 any appropriate headers that the upgrade client will be expecting.</p>
 </div>
@@ -1727,9 +1868,9 @@ any appropriate headers that the upgrade client will be expecting.</p>
 <p>This document covers the lifecycle of a web request from the point of view of the Undertow server.</p>
 </div>
 <div class="paragraph">
-<p>When a connection is established XNIO invokes the <code>io.undertow.server.HttpOpenListener</code>, this listener
-creates a new <code>io.undertow.server.HttpServerConnection</code> to hold state associated with this connection,
-and then invokes <code>io.undertow.server.HttpReadListener</code>.</p>
+<p>When a connection is established XNIO invokes the <code>io.undertow.server.protocol.http.HttpOpenListener</code>, this listener
+creates a new <code>io.undertow.server.protocol.http.HttpServerConnection</code> to hold state associated with this connection,
+and then invokes <code>io.undertow.server.protocol.http.HttpReadListener</code>.</p>
 </div>
 <div class="paragraph">
 <p>The HTTP read listener is responsible for parsing the incoming request, and creating a new
@@ -1882,8 +2023,7 @@ that they are registered, so the last handler registered is the first to be call
                 <span class="keyword">if</span> (!exchange.isResponseChannelAvailable()) {
                     <span class="keyword">return</span> <span class="predefined-constant">false</span>;
                 }
-                <span class="predefined-type">Set</span>&lt;<span class="predefined-type">Integer</span>&gt; codes = responseCodes;
-                <span class="keyword">if</span> (exchange.getResponseCode() == <span class="integer">500</span>) {
+                <span class="keyword">if</span> (exchange.getStatusCode() == <span class="integer">500</span>) {
                     <span class="directive">final</span> <span class="predefined-type">String</span> errorPage = <span class="string"><span class="delimiter">&quot;</span><span class="content">&lt;html&gt;&lt;head&gt;&lt;title&gt;Error&lt;/title&gt;&lt;/head&gt;&lt;body&gt;Internal Error&lt;/body&gt;&lt;/html&gt;</span><span class="delimiter">&quot;</span></span>;
                     exchange.getResponseHeaders().put(Headers.CONTENT_LENGTH, <span class="string"><span class="delimiter">&quot;</span><span class="delimiter">&quot;</span></span> + errorPage.length());
                     exchange.getResponseHeaders().put(Headers.CONTENT_TYPE, <span class="string"><span class="delimiter">&quot;</span><span class="content">text/html</span><span class="delimiter">&quot;</span></span>);
@@ -2051,7 +2191,7 @@ until one of the following occurs:</p>
 </div>
 <div class="paragraph">
 <p>If the request is <code>NOT_AUTHENTICATED</code> then either authentication failed or a mechanism requires an additional round trip with the
-client, either way the <code>sendChallenge</code> method of each defined <code>AuthenticationMethod</code> is called in turn and the response sent back
+client, either way the <code>sendChallenge</code> method of each defined <code>AuthenticationMechanism</code> is called in turn and the response sent back
 to the client.  All mechanisms are called as even if one mechanism is mid-authentication the client can still decide to abandon
 that mechanism and switch to an alternative mechanism so all challenges need to be re-sent.</p>
 </div>
@@ -2078,7 +2218,7 @@ based handler configuration format. Some examples are shown below:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code>path-prefix('/reports') -&gt; reverse-proxy({'https://reports1.mydomain.com','https://reports2.mydomain.com'})</code></pre>
+<pre class="CodeRay highlight"><code>path-prefix('/reports') -&gt; reverse-proxy({'http://reports1.mydomain.com','http://reports2.mydomain.com'})</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2362,14 +2502,74 @@ attributes provided by Undertow is below:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{SSL_SESSION_ID}</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remote obfuscated IP address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%o</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{REMOTE_OBFUSCATED_IP}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request scheme (http/https)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{SCHEME}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request host and port</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{HOST_AND_PORT}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request path (decoded, without query string)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{REQUEST_PATH}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resolved path (the part of the path that has been matched)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{RESOLVED_PATH}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transport protocol</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{TRANSPORT_PROTOCOL}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authentication type</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{AUTHENTICATION_TYPE}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the request was made over a secure channel</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{SECURE}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response reason phrase</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{RESPONSE_REASON_PHRASE}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cookie value</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{c,cookie_name}</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request cookie value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{req-cookie,cookie_name}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response cookie value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{resp-cookie,cookie_name}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Query parameter</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{q,query_param_name}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path parameter</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{p,path_param_name}</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Request header</p></td>
@@ -2528,6 +2728,12 @@ a regex with a match group rather than a path template.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">value: attribute</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Only usable within the scope of Servlet deployment</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">idempotent</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">True if the request method is idempotent (GET, HEAD, PUT, DELETE, OPTIONS)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">max-content-size</p></td>
@@ -3297,6 +3503,39 @@ be installed at once.</p>
 <div class="paragraph">
 <p>The <code>failure-status</code> param allows you to set the response code to be set on failure, <code>403</code> will be sent
 by default.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="jdbc-access-log-handler"><a class="anchor" href="#jdbc-access-log-handler"></a>JDBC Access Log Handler</h3>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jdbc-access-log</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Class:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">io.undertow.server.handlers.JDBCLogHandler</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parameters:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">datasource: String (required), format: String, tableName: String, remoteHostField: String,
+userField: String, timestampField: String, virtualHostField: String, methodField: String, queryField: String,
+statusField: String, bytesField: String, refererField: String, userAgentField: String</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default Parameter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">datasource</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A handler that logs access information to a database, using a configured JNDI datasource. The names of the
+columns used to store each piece of access information can be customised via the various <code>*Field</code> parameters.</p>
 </div>
 </div>
 <div class="sect2">
@@ -4070,7 +4309,8 @@ a handler that returns a 404). It is also possible to specify the maximum reques
 be terminated.</p>
 </div>
 <div class="paragraph">
-<p>Undertow provides two instances of <code>ProxyClient</code> (there is a third one under development that has mod_cluster support).
+<p>Undertow provides several implementations of <code>ProxyClient</code>, including one with full mod_cluster support
+(<code>io.undertow.server.handlers.proxy.mod_cluster.ModClusterProxyClient</code>).
 Note that all proxy clients use the Undertow HTTP client API. At the moment this provides support for HTTP and AJP
 backends.</p>
 </div>
@@ -4083,7 +4323,8 @@ backends.</p>
 <dd>
 <p>A proxy client that just forwards to another server. It takes the servers URI as a constructor parameter, and then will
 forward all requests to the target server. Connections are maintained on a one to one basis, a connection to the front
-end server results in a new connection to the back end server.</p>
+end server results in a new connection to the back end server. Note that this client is deprecated; use
+<code>LoadBalancingProxyClient</code> with a single host instead.</p>
 </dd>
 <dt class="hdlist1">io.undertow.server.handlers.proxy.LoadBalancingProxyClient</dt>
 <dd>
@@ -4094,7 +4335,7 @@ been enabled in which case requests with a session cookie will always be forward
 </div>
 <div class="paragraph">
 <p>Target servers can be added to the client using the <code>addHost</code> method, which takes the server URI to connect to and an
-optional node ID to use for sticky sessions.</p>
+optional jvmRoute to use for sticky sessions.</p>
 </div>
 <div class="paragraph">
 <p>The load balancing proxy maintain a pool of connections to each backend server. The number of connections in the pool is
@@ -4124,7 +4365,7 @@ which uses the Xnio Channel interface to provide access to the web socket at a l
 <div class="paragraph">
 <p>Most users will want a higher level interface than this, and to that end Undertow also provides a JSR-356
 implementation. This implementation is part of a separate jar, to use it you must make sure that you have the
-<code>undertow-servlet</code> and <code>undertow-websocket-jsr</code> artifacts on your class path. Servlet support is required because the
+<code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> artifacts on your class path. Servlet support is required because the
 JSR-356 API is based on the Servlet API.</p>
 </div>
 <div class="paragraph">
@@ -4143,6 +4384,120 @@ JSR-356 API is based on the Servlet API.</p>
   <span class="tag">&lt;artifactId&gt;</span>undertow-websockets-jsr<span class="tag">&lt;/artifactId&gt;</span>
   <span class="tag">&lt;version&gt;</span>${version.io.undertow}<span class="tag">&lt;/version&gt;</span>
 <span class="tag">&lt;/dependency&gt;</span></code></pre>
+</div>
+</div>
+<div class="sect3">
+<h4 id="the-core-websocket-api"><a class="anchor" href="#the-core-websocket-api"></a>The Core Websocket API</h4>
+<div class="paragraph">
+<p>The core API is provided by <code>undertow-core</code> and does not require the Servlet or JSR-356 artifacts. A websocket
+endpoint is created using the <code>io.undertow.Handlers.websocket(WebSocketConnectionCallback)</code> factory method, which
+returns a <code>WebSocketProtocolHandshakeHandler</code>. The handler performs the websocket handshake and then invokes the
+supplied <code>io.undertow.websockets.WebSocketConnectionCallback</code> once a connection has been established.</p>
+</div>
+<div class="paragraph">
+<p>The callback is given a <code>WebSocketChannel</code>. To receive messages you register a receive listener on the channel and
+then call <code>resumeReceives()</code>. The <code>io.undertow.websockets.core.AbstractReceiveListener</code> class provides a convenient
+base class that assembles complete messages for you (via <code>onFullTextMessage</code> / <code>onFullBinaryMessage</code>). Messages are
+sent using the static methods of <code>io.undertow.websockets.core.WebSockets</code>.</p>
+</div>
+<div class="paragraph">
+<p>The following example echoes back any text message that it receives:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">io.undertow.Undertow</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.WebSocketConnectionCallback</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.AbstractReceiveListener</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.BufferedTextMessage</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.WebSocketChannel</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.WebSockets</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.spi.WebSocketHttpExchange</span>;
+
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">io.undertow.Handlers.path</span>;
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">io.undertow.Handlers.websocket</span>;
+
+Undertow server = Undertow.builder()
+        .addHttpListener(<span class="integer">8080</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+        .setHandler(path()
+                .addPrefixPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>, websocket(<span class="keyword">new</span> WebSocketConnectionCallback() {
+
+                    <span class="annotation">@Override</span>
+                    <span class="directive">public</span> <span class="type">void</span> onConnect(WebSocketHttpExchange exchange, WebSocketChannel channel) {
+                        channel.getReceiveSetter().set(<span class="keyword">new</span> AbstractReceiveListener() {
+
+                            <span class="annotation">@Override</span>
+                            <span class="directive">protected</span> <span class="type">void</span> onFullTextMessage(WebSocketChannel channel, BufferedTextMessage message) {
+                                WebSockets.sendText(message.getData(), channel, <span class="predefined-constant">null</span>);
+                            }
+                        });
+                        channel.resumeReceives();
+                    }
+                })))
+        .build();
+server.start();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="the-jsr-356-api"><a class="anchor" href="#the-jsr-356-api"></a>The JSR-356 API</h4>
+<div class="paragraph">
+<p>Most users will want to use the standard <em>Java API for WebSocket</em> (JSR-356) rather than the low level core API. This
+implementation lives in the <code>undertow-websockets-jsr</code> artifact and is built on top of Undertow&#8217;s Servlet support,
+so both <code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> must be on the class path.</p>
+</div>
+<div class="paragraph">
+<p>JSR-356 endpoints can be defined either by annotating a class with <code>javax.websocket.server.ServerEndpoint</code>, or
+programmatically by providing a <code>javax.websocket.server.ServerEndpointConfig</code>. An annotated endpoint looks like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">javax.websocket.OnMessage</span>;
+<span class="keyword">import</span> <span class="include">javax.websocket.Session</span>;
+<span class="keyword">import</span> <span class="include">javax.websocket.server.ServerEndpoint</span>;
+
+<span class="annotation">@ServerEndpoint</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>)
+<span class="directive">public</span> <span class="type">class</span> <span class="class">ChatEndpoint</span> {
+
+    <span class="annotation">@OnMessage</span>
+    <span class="directive">public</span> <span class="type">void</span> message(<span class="predefined-type">String</span> message, Session session) <span class="directive">throws</span> <span class="exception">IOException</span> {
+        <span class="keyword">for</span> (Session s : session.getOpenSessions()) {
+            s.getBasicRemote().sendText(message);
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Endpoints are registered with a <code>io.undertow.websockets.jsr.WebSocketDeploymentInfo</code>, which is attached to the Servlet
+<code>DeploymentInfo</code> as a servlet context attribute under <code>WebSocketDeploymentInfo.ATTRIBUTE_NAME</code>. Annotated endpoints are
+added with <code>addEndpoint(Class)</code> and programmatic endpoints with <code>addEndpoint(ServerEndpointConfig)</code>. A buffer pool must
+also be supplied via <code>setBuffers(ByteBufferPool)</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">io.undertow.server.DefaultByteBufferPool</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.servlet.api.DeploymentInfo</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.servlet.api.DeploymentManager</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.servlet.api.ServletContainer</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.jsr.WebSocketDeploymentInfo</span>;
+
+<span class="directive">final</span> ServletContainer container = ServletContainer.Factory.newInstance();
+
+DeploymentInfo deployment = <span class="keyword">new</span> DeploymentInfo()
+        .setClassLoader(ChatEndpoint.class.getClassLoader())
+        .setContextPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/</span><span class="delimiter">&quot;</span></span>)
+        .setDeploymentName(<span class="string"><span class="delimiter">&quot;</span><span class="content">chat.war</span><span class="delimiter">&quot;</span></span>)
+        .addServletContextAttribute(WebSocketDeploymentInfo.ATTRIBUTE_NAME,
+                <span class="keyword">new</span> WebSocketDeploymentInfo()
+                        .setBuffers(<span class="keyword">new</span> DefaultByteBufferPool(<span class="predefined-constant">true</span>, <span class="integer">100</span>))
+                        .addEndpoint(ChatEndpoint.class));
+
+DeploymentManager manager = container.addDeployment(deployment);
+manager.deploy();
+
+<span class="comment">// manager.start() returns the HttpHandler for this deployment, which can be</span>
+<span class="comment">// registered with a PathHandler and set as the root handler of the server.</span></code></pre>
+</div>
 </div>
 </div>
 </div>
@@ -4183,7 +4538,7 @@ server.start();</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The basic process is to create a DeploymentInfo structure (this can be done use the <code>io.undertow.servlets.Servlets</code>
+<p>The basic process is to create a DeploymentInfo structure (this can be done use the <code>io.undertow.servlet.Servlets</code>
 utility method), add any Servlets and other information to this structure, and then deploy it to a Servlet container.</p>
 </div>
 <div class="paragraph">
@@ -4402,7 +4757,7 @@ these handlers.
                 <span class="directive">final</span> ResourceHandler resourceHandler = <span class="keyword">new</span> ResourceHandler()
                         .setResourceManager(deploymentInfo.getResourceManager());
 
-                PredicateHandler predicateHandler = <span class="keyword">new</span> PredicateHandler(Predicates.suffixs(<span class="string"><span class="delimiter">&quot;</span><span class="content">.css</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">.js</span><span class="delimiter">&quot;</span></span>), resourceHandler, handler);
+                PredicateHandler predicateHandler = <span class="keyword">new</span> PredicateHandler(Predicates.suffixes(<span class="string"><span class="delimiter">&quot;</span><span class="content">.css</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">.js</span><span class="delimiter">&quot;</span></span>), resourceHandler, handler);
 
                 <span class="keyword">return</span> predicateHandler;
             }
@@ -4452,7 +4807,7 @@ that checks the file extension and delegates accordingly, however Undertow alrea
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight nowrap"><code data-lang="java">PredicateHandler predicateHandler = <span class="keyword">new</span> PredicateHandler(Predicates.suffixs(<span class="string"><span class="delimiter">&quot;</span><span class="content">.css</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">.js</span><span class="delimiter">&quot;</span></span>), resourceHandler, handler);</code></pre>
+<pre class="CodeRay highlight nowrap"><code data-lang="java">PredicateHandler predicateHandler = <span class="keyword">new</span> PredicateHandler(Predicates.suffixes(<span class="string"><span class="delimiter">&quot;</span><span class="content">.css</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">.js</span><span class="delimiter">&quot;</span></span>), resourceHandler, handler);</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -4571,7 +4926,7 @@ mechanism is basic auth, which if passed <code>Collections.singletonMap("silent"
 described above.</p>
 </div>
 <div class="paragraph">
-<p>The built in mechanisms are FORM, DIGEST, CLIENT_CERT and BASIC.</p>
+<p>The built in mechanisms are FORM, DIGEST, CLIENT_CERT, BASIC and EXTERNAL.</p>
 </div>
 </div>
 <div class="sect3">
@@ -4713,17 +5068,17 @@ by adding the JSP servlet to the <em>*.jsp</em> mapping.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight nowrap"><code data-lang="xml">final PathHandler servletPath = new PathHandler();
-final ServletContainer container = ServletContainer.Factory.newInstance();
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="directive">final</span> PathHandler servletPath = <span class="keyword">new</span> PathHandler();
+<span class="directive">final</span> ServletContainer container = ServletContainer.Factory.newInstance();
 
-DeploymentInfo builder = new DeploymentInfo()
+DeploymentInfo builder = <span class="keyword">new</span> DeploymentInfo()
         .setClassLoader(SimpleJspTestCase.class.getClassLoader())
-        .setContextPath(&quot;/servletContext&quot;)
+        .setContextPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/servletContext</span><span class="delimiter">&quot;</span></span>)
         .setClassIntrospecter(TestClassIntrospector.INSTANCE)
-        .setDeploymentName(&quot;servletContext.war&quot;)
-        .setResourceManager(new TestResourceLoader(SimpleJspTestCase.class))
-        .addServlet(JspServletBuilder.createServlet(&quot;Default Jsp Servlet&quot;, &quot;*.jsp&quot;));
-JspServletBuilder.setupDeployment(builder, new HashMap<span class="tag">&lt;String</span><span class="error">,</span> <span class="attribute-name">JspPropertyGroup</span><span class="tag">&gt;</span>(), new HashMap<span class="tag">&lt;String</span><span class="error">,</span> <span class="attribute-name">TagLibraryInfo</span><span class="tag">&gt;</span>(), new MyInstanceManager());
+        .setDeploymentName(<span class="string"><span class="delimiter">&quot;</span><span class="content">servletContext.war</span><span class="delimiter">&quot;</span></span>)
+        .setResourceManager(<span class="keyword">new</span> TestResourceLoader(SimpleJspTestCase.class))
+        .addServlet(JspServletBuilder.createServlet(<span class="string"><span class="delimiter">&quot;</span><span class="content">Default Jsp Servlet</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">*.jsp</span><span class="delimiter">&quot;</span></span>));
+JspServletBuilder.setupDeployment(builder, <span class="keyword">new</span> <span class="predefined-type">HashMap</span>&lt;<span class="predefined-type">String</span>, JspPropertyGroup&gt;(), <span class="keyword">new</span> <span class="predefined-type">HashMap</span>&lt;<span class="predefined-type">String</span>, TagLibraryInfo&gt;(), <span class="keyword">new</span> MyInstanceManager());
 
 DeploymentManager manager = container.addDeployment(builder);
 manager.deploy();
@@ -4780,7 +5135,7 @@ and Java EE backend functionality, allowing you to quickly create a front end in
 all the heavy lifting.</p>
 </div>
 <div class="paragraph">
-<p>An overview of the functionality can be found at <a href="https://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/" class="bare">https://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/</a>.
+<p>An overview of the functionality can be found at <a href="http://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/" class="bare">http://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/</a>.
 Some simple examples can be found at <a href="https://github.com/stuartwdouglas/undertow.js-examples" class="bare">https://github.com/stuartwdouglas/undertow.js-examples</a>.</p>
 </div>
 <div class="sect3">
@@ -4800,7 +5155,7 @@ as Wildfly 10 provides this functionality out of the box. If you are using maven
 </div>
 </div>
 <div class="paragraph">
-<p>Otherwise you can download the jars from https://mvnrepository.com/artifact/io.undertow.js/undertow-js .</p>
+<p>Otherwise you can download the jars from <a href="http://mvnrepository.com/artifact/io.undertow.js/undertow-js" class="bare">http://mvnrepository.com/artifact/io.undertow.js/undertow-js</a>.</p>
 </div>
 <div class="paragraph">
 <p>Once you have Undertow.js you need to tell it where to find your javascript files.
@@ -4828,7 +5183,7 @@ contents:</p>
 <div class="paragraph">
 <p>Accessing the <code>/hello</code> path inside your deployment should now return a <em>Hello World</em> response. Note that this path is
 relative to the context root, so if your deployment is <code>example.war</code> and your server is running on port 8080 the handler
-will be installed at <code>https://localhost:8080/example/hello</code>.</p>
+will be installed at <code>http://localhost:8080/example/hello</code>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -4981,7 +5336,7 @@ wrapper does not meet your needs you can get the underlying java object and invo
 <span class="predefined">$exchange</span>.send(<span class="string"><span class="delimiter">&quot;</span><span class="content">data</span><span class="delimiter">&quot;</span></span>);                             <span class="comment">//sends the given string as the response body, and ends the exchange when done</span>
 <span class="predefined">$exchange</span>.send(<span class="integer">404</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">not found</span><span class="delimiter">&quot;</span></span>);                   <span class="comment">//sets the given response code, and sends the response body, ending the exchange when done</span>
 
-<span class="predefined">$exchange</span>.redirect(<span class="string"><span class="delimiter">&quot;</span><span class="content">https://www.example.org/index.php</span><span class="delimiter">&quot;</span></span>); <span class="comment">//redirects to the given location</span>
+<span class="predefined">$exchange</span>.redirect(<span class="string"><span class="delimiter">&quot;</span><span class="content">http://www.example.org/index.php</span><span class="delimiter">&quot;</span></span>); <span class="comment">//redirects to the given location</span>
 
 <span class="predefined">$exchange</span>.status();                                 <span class="comment">//returns the current status code</span>
 <span class="predefined">$exchange</span>.status(<span class="integer">404</span>);                              <span class="comment">//sets the current status code</span>
@@ -5226,7 +5581,7 @@ as an EJB singleton) and inject this object into your handler.</p>
 <div class="sect3">
 <h4 id="when-will-undertow-be-included-in-jboss-eap"><a class="anchor" href="#when-will-undertow-be-included-in-jboss-eap"></a>When will Undertow be included in JBoss EAP?</h4>
 <div class="paragraph">
-<p>Undertow is currently planned for EAP7, which will be based on a future WildFly release. It can be used today on its own or within WindFly 8.</p>
+<p>Undertow is the web server component of WildFly (since WildFly 8) and of JBoss EAP 7. It can also be used on its own as an embedded or standalone server.</p>
 </div>
 </div>
 <div class="sect3">
@@ -5288,7 +5643,7 @@ might make different choices.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2019-06-24 15:11:30 -03:00
+Last updated 2026-10-31 21:03:10 -02:00
 </div>
 </div>
 </body>

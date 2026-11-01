@@ -8,7 +8,7 @@
 <title>Undertow Handler Authors Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -380,7 +380,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -410,7 +410,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -582,7 +582,7 @@ and as such will set a content length header for us and close the response when 
 <p>(This is also covered in the <a href="undertow-request-lifecycle.html">Request Lifecycle</a> document.)</p>
 </div>
 <div class="paragraph">
-<p>When a client connects to the server Undertow creates a <code>io.undertow.server.HttpServerConnection</code>. When the client sends
+<p>When a client connects to the server Undertow creates a <code>io.undertow.server.protocol.http.HttpServerConnection</code>. When the client sends
 a request it is parsed by the Undertow parser, and then the resulting <code>io.undertow.server.HttpServerExchange</code> is passed
 to the root handler. When the root handler finishes one of 4 things can happen:</p>
 </div>
@@ -653,8 +653,10 @@ are generated.</p>
 <h4 id="the-undertow-buffer-pool"><a class="anchor" href="#the-undertow-buffer-pool"></a>The Undertow Buffer Pool</h4>
 <div class="paragraph">
 <p>As Undertow is based on NIO it uses <code>java.nio.ByteBuffer</code> whenever buffering is needed. These buffers are pooled, and
-should not be allocated on demand as this will severely impact performance. The buffer pool can be obtained by calling
-<code>HttpServerConnection.getBufferPool()</code>.</p>
+should not be allocated on demand as this will severely impact performance. The buffer pool can be obtained from the
+connection (available via <code>HttpServerExchange.getConnection()</code>) by calling
+<code>ServerConnection.getByteBufferPool()</code>, which returns an <code>io.undertow.connector.ByteBufferPool</code>. (The older
+<code>ServerConnection.getBufferPool()</code> method, which returns an <code>org.xnio.Pool</code>, is deprecated in 2.0.x.)</p>
 </div>
 <div class="paragraph">
 <p>Pooled buffers <strong>must</strong> be freed after use, as they will not be cleaned up by the garbage collector. The size of the
@@ -701,7 +703,7 @@ will need to make sure that the request has been dispatched to a worker thread p
 <div class="paragraph">
 <p>To begin blocking IO call <code>HttpServerExchange.startBlocking()</code>. There are two versions of this method, the one which
 does not take any parameters which will use Undertow&#8217;s default stream implementations, and
-<code>HttpServerExchange.startBlocking(BlockingHttpServerExchange blockingExchange)</code> which allows you to customise the
+<code>HttpServerExchange.startBlocking(BlockingHttpExchange blockingExchange)</code> which allows you to customise the
 streams that are in use. For example the servlet implementation uses the second method to replace Undertow&#8217;s default
 streams with Servlet(Input/Output)Stream implementations.</p>
 </div>
@@ -733,7 +735,7 @@ may not be the same time as the first time data is written if buffering is used)
 <h4 id="http-upgrade"><a class="anchor" href="#http-upgrade"></a>HTTP Upgrade</h4>
 <div class="paragraph">
 <p>In order to perform a HTTP upgrade you can call
-<code>HttpServerExchange.upgradeChannel(ExchangeCompletionListener upgradeCompleteListener)</code>, the response code will be set
+<code>HttpServerExchange.upgradeChannel(HttpUpgradeListener upgradeCompleteListener)</code>, the response code will be set
 to 101, and once the exchange is complete your listener will be notified. Your handler is responsible for setting
 any appropriate headers that the upgrade client will be expecting.</p>
 </div>
@@ -742,7 +744,7 @@ any appropriate headers that the upgrade client will be expecting.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2020-04-27 12:21:37 -03:00
+Last updated 2026-10-31 21:19:32 -02:00
 </div>
 </div>
 </body>

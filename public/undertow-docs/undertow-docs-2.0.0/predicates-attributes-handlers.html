@@ -8,7 +8,7 @@
 <title>Predicates Attributes and Handlers</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -380,7 +380,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -410,7 +410,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -519,7 +519,7 @@ based handler configuration format. Some examples are shown below:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code>path-prefix('/reports') -&gt; reverse-proxy({'https://reports1.mydomain.com','https://reports2.mydomain.com'})</code></pre>
+<pre class="CodeRay highlight"><code>path-prefix('/reports') -&gt; reverse-proxy({'http://reports1.mydomain.com','http://reports2.mydomain.com'})</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -803,14 +803,74 @@ attributes provided by Undertow is below:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{SSL_SESSION_ID}</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remote obfuscated IP address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%o</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{REMOTE_OBFUSCATED_IP}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request scheme (http/https)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{SCHEME}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request host and port</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{HOST_AND_PORT}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request path (decoded, without query string)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{REQUEST_PATH}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resolved path (the part of the path that has been matched)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{RESOLVED_PATH}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transport protocol</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{TRANSPORT_PROTOCOL}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authentication type</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{AUTHENTICATION_TYPE}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the request was made over a secure channel</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{SECURE}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response reason phrase</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{RESPONSE_REASON_PHRASE}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cookie value</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{c,cookie_name}</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request cookie value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{req-cookie,cookie_name}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response cookie value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{resp-cookie,cookie_name}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Query parameter</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{q,query_param_name}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path parameter</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{p,path_param_name}</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Request header</p></td>
@@ -969,6 +1029,12 @@ a regex with a match group rather than a path template.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">value: attribute</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Only usable within the scope of Servlet deployment</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">idempotent</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">True if the request method is idempotent (GET, HEAD, PUT, DELETE, OPTIONS)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">max-content-size</p></td>
@@ -1739,6 +1805,39 @@ by default.</p>
 </div>
 </div>
 <div class="sect2">
+<h3 id="jdbc-access-log-handler"><a class="anchor" href="#jdbc-access-log-handler"></a>JDBC Access Log Handler</h3>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jdbc-access-log</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Class:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">io.undertow.server.handlers.JDBCLogHandler</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parameters:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">datasource: String (required), format: String, tableName: String, remoteHostField: String,
+userField: String, timestampField: String, virtualHostField: String, methodField: String, queryField: String,
+statusField: String, bytesField: String, refererField: String, userAgentField: String</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default Parameter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">datasource</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A handler that logs access information to a database, using a configured JNDI datasource. The names of the
+columns used to store each piece of access information can be customised via the various <code>*Field</code> parameters.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="jvm-route-handler"><a class="anchor" href="#jvm-route-handler"></a>JVM Route Handler</h3>
 <table class="tableblock frame-all grid-all spread">
 <colgroup>
@@ -2502,7 +2601,7 @@ use this handler request decoding must be disabled on the listener.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2019-06-24 15:11:30 -03:00
+Last updated 2026-10-31 21:07:49 -02:00
 </div>
 </div>
 </body>

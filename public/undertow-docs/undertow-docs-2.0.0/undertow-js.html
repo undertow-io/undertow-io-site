@@ -8,7 +8,7 @@
 <title>Undertow.js</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -380,7 +380,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -410,7 +410,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -545,7 +545,7 @@ and Java EE backend functionality, allowing you to quickly create a front end in
 all the heavy lifting.</p>
 </div>
 <div class="paragraph">
-<p>An overview of the functionality can be found at <a href="https://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/" class="bare">https://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/</a>.
+<p>An overview of the functionality can be found at <a href="http://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/" class="bare">http://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/</a>.
 Some simple examples can be found at <a href="https://github.com/stuartwdouglas/undertow.js-examples" class="bare">https://github.com/stuartwdouglas/undertow.js-examples</a>.</p>
 </div>
 <div class="sect3">
@@ -565,7 +565,7 @@ as Wildfly 10 provides this functionality out of the box. If you are using maven
 </div>
 </div>
 <div class="paragraph">
-<p>Otherwise you can download the jars from https://mvnrepository.com/artifact/io.undertow.js/undertow-js .</p>
+<p>Otherwise you can download the jars from <a href="http://mvnrepository.com/artifact/io.undertow.js/undertow-js" class="bare">http://mvnrepository.com/artifact/io.undertow.js/undertow-js</a>.</p>
 </div>
 <div class="paragraph">
 <p>Once you have Undertow.js you need to tell it where to find your javascript files.
@@ -593,7 +593,7 @@ contents:</p>
 <div class="paragraph">
 <p>Accessing the <code>/hello</code> path inside your deployment should now return a 'Hello World' response. Note that this path is
 relative to the context root, so if your deployment is <code>example.war</code> and your server is running on port 8080 the handler
-will be installed at <code><a href="https://localhost:8080/example/hello" class="bare">https://localhost:8080/example/hello</a></code>.</p>
+will be installed at <code><a href="http://localhost:8080/example/hello" class="bare">http://localhost:8080/example/hello</a></code>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -746,7 +746,7 @@ wrapper does not meet your needs you can get the underlying java object and invo
 <span class="predefined">$exchange</span>.send(<span class="string"><span class="delimiter">&quot;</span><span class="content">data</span><span class="delimiter">&quot;</span></span>);                             <span class="comment">//sends the given string as the response body, and ends the exchange when done</span>
 <span class="predefined">$exchange</span>.send(<span class="integer">404</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">not found</span><span class="delimiter">&quot;</span></span>);                   <span class="comment">//sets the given response code, and sends the response body, ending the exchange when done</span>
 
-<span class="predefined">$exchange</span>.redirect(<span class="string"><span class="delimiter">&quot;</span><span class="content">https://www.example.org/index.php</span><span class="delimiter">&quot;</span></span>); <span class="comment">//redirects to the given location</span>
+<span class="predefined">$exchange</span>.redirect(<span class="string"><span class="delimiter">&quot;</span><span class="content">http://www.example.org/index.php</span><span class="delimiter">&quot;</span></span>); <span class="comment">//redirects to the given location</span>
 
 <span class="predefined">$exchange</span>.status();                                 <span class="comment">//returns the current status code</span>
 <span class="predefined">$exchange</span>.status(<span class="integer">404</span>);                              <span class="comment">//sets the current status code</span>
@@ -960,7 +960,7 @@ as an EJB singleton) and inject this object into your handler.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2020-04-27 12:21:37 -03:00
+Last updated 2026-10-31 21:18:00 -02:00
 </div>
 </div>
 </body>

@@ -8,7 +8,7 @@
 <title>Built in Handlers</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -380,7 +380,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -410,7 +410,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -611,13 +611,59 @@ will see that actual clients peer address, rather than that of the proxy.</p>
 <p>Handler that limits the number of concurrent requests. If the number exceeds the limit requests are queued. If the
 queue fills up then requests are rejected.</p>
 </dd>
+<dt class="hdlist1">Routing</dt>
+<dd>
+<p>A handler that routes requests based on the HTTP method and a path template, created via <code>Handlers.routing()</code>. It is a
+more capable alternative to the path template handler that can dispatch to a different handler per method, and supports
+fall through to a configurable fallback handler.</p>
+</dd>
+<dt class="hdlist1">Reverse Proxy</dt>
+<dd>
+<p>A handler that acts as a load balancing reverse proxy, created via <code>Handlers.proxyHandler(ProxyClient)</code>. It forwards
+requests to one or more back end servers using a <code>ProxyClient</code>. See the <a href="reverse-proxy.html">reverse proxy guide</a>
+for details.</p>
+</dd>
+<dt class="hdlist1">Request Dumping</dt>
+<dd>
+<p>A handler that dumps all the details of a request and response to the log, created via <code>Handlers.requestDump()</code>. This
+is intended for debugging purposes only.</p>
+</dd>
+<dt class="hdlist1">Server Sent Events</dt>
+<dd>
+<p>A handler that handles Server-Sent Event (SSE) connections, created via <code>Handlers.serverSentEvents()</code>. Incoming
+connections are passed to a <code>ServerSentEventConnectionCallback</code>.</p>
+</dd>
+<dt class="hdlist1">Exception</dt>
+<dd>
+<p>A handler that maps exceptions thrown by later handlers to additional handlers, created via <code>Handlers.exceptionHandler()</code>.
+The exception is available as an attachment under <code>ExceptionHandler.THROWABLE</code>.</p>
+</dd>
+<dt class="hdlist1">Disable Cache</dt>
+<dd>
+<p>A handler that sets the response headers that disable caching of the response, created via <code>Handlers.disableCache()</code>.</p>
+</dd>
+<dt class="hdlist1">Response Rate Limiting</dt>
+<dd>
+<p>A handler that limits the download speed to a set number of bytes per time period, created via
+<code>Handlers.responseRateLimitingHandler()</code>.</p>
+</dd>
+<dt class="hdlist1">Learning Push</dt>
+<dd>
+<p>A handler that automatically learns which resources to HTTP/2 push based on the <code>Referer</code> header, created via
+<code>Handlers.learningPushHandler()</code>.</p>
+</dd>
+<dt class="hdlist1">JVM Route</dt>
+<dd>
+<p>A handler that appends the configured JVM route to the session cookie value, created via <code>Handlers.jvmRoute()</code>. This is
+typically used for sticky session load balancing.</p>
+</dd>
 </dl>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2020-04-27 12:21:46 -03:00
+Last updated 2026-10-31 21:18:59 -02:00
 </div>
 </div>
 </body>
