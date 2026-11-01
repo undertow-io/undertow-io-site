@@ -11,7 +11,7 @@ revision: 0.1
 Undertow is a flexible performant web server written in java, providing both blocking and non-blocking API's based on NIO.
 
 Undertow has a composition-based architecture that allows you to build a web server by combining small single purpose
-handlers. This design gives you the flexibility to choose between a full Java EE servlet 4.0 container, or a low-level non-blocking
+handlers. This design gives you the flexibility to choose between a full Jakarta EE servlet container, or a low-level non-blocking
 handler, to anything in between.
 
 Undertow is designed to be fully embeddable, with easy-to-use fluent builder APIs. Undertow's lifecycle is completely
@@ -28,10 +28,10 @@ HTTP Upgrade Support::
 Support for HTTP upgrade, to allow multiple protocols to be multiplexed over the HTTP port.
 
 Web Socket Support::
-Undertow provides full support for Web Sockets, including JSR-356 support.
+Undertow provides full support for Web Sockets, including Jakarta WebSocket (JSR-356) support.
 
-Servlet 4.0::
-Undertow provides support for Servlet 4.0, including support for embedded servlet. It is also possible to mix both
+Jakarta Servlet::
+Undertow provides support for Jakarta Servlet, including support for embedded servlet. It is also possible to mix both
 Servlets and native undertow non-blocking handlers in the same deployment.
 
 Embeddable::
