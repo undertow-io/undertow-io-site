@@ -1,12 +1,17 @@
 /*
 
-Original style from softwaremaniacs.org (c) Ivan Sagalaev <Maniac@SoftwareManiacs.Org>
+Modern code block styling
+Based on original style from softwaremaniacs.org (c) Ivan Sagalaev <Maniac@SoftwareManiacs.Org>
+Updated with modern colors and improved contrast
 
 */
 
 pre code {
-  display: block; padding: 0.5em;
-  background: #F0F0F0;
+  display: block;
+  padding: 0;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  overflow-x: auto;
 }
 
 pre code,
@@ -42,7 +47,7 @@ pre .tex .command,
 pre .tex .special,
 pre .erlang_repl .function_or_atom,
 pre .markdown .header {
-  color: #800;
+  color: #032f62;
 }
 
 pre .comment,
@@ -51,7 +56,8 @@ pre .template_comment,
 pre .diff .header,
 pre .chunk,
 pre .markdown .blockquote {
-  color: #888;
+  color: #6a737d;
+  font-style: italic;
 }
 
 pre .number,
@@ -64,7 +70,7 @@ pre .go .constant,
 pre .change,
 pre .markdown .bullet,
 pre .markdown .link_url {
-  color: #080;
+  color: #005cc5;
 }
 
 pre .label,
@@ -91,7 +97,7 @@ pre .markdown .link_label,
 pre .vhdl .attribute,
 pre .clojure .attribute,
 pre .coffeescript .property {
-  color: #88F
+  color: #6f42c1;
 }
 
 pre .keyword,
