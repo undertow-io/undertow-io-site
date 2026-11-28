@@ -1,0 +1,88 @@
+/*
+ * Modern Typography Improvements
+ * - System font stack for better performance and native feel
+ * - Improved line-height and letter-spacing for better readability
+ * - Maintains existing visual hierarchy
+ */
+
+/* Modern system font stack - fallback order for different OS */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Better code font stack */
+code, pre, kbd, samp {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Improved headings with better spacing and weight */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Better paragraph spacing */
+p {
+  margin-bottom: 1.25em;
+  line-height: 1.65;
+}
+
+/* Improved list spacing */
+ul, ol {
+  margin-bottom: 1.25em;
+  line-height: 1.6;
+}
+
+li {
+  margin-bottom: 0.5em;
+}
+
+/* Better link readability */
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Definition list improvements (used in "Why Undertow" section) */
+dt {
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.25em;
+}
+
+dd {
+  margin-left: 0;
+  margin-bottom: 1em;
+  line-height: 1.6;
+}
+
+/* Improved code block readability */
+pre {
+  line-height: 1.5;
+  border-radius: 4px;
+}
+
+pre code {
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* Better inline code readability */
+code {
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+}
