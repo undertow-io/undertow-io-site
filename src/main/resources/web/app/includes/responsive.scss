@@ -1,0 +1,92 @@
+/*
+ * Better Responsive Breakpoints
+ * - Modern standard breakpoints instead of awkward 651px
+ * - Improved mobile experience
+ * - Better tablet and desktop layouts
+ */
+
+/* Modern breakpoint variables */
+$mobile: 480px;
+$tablet: 768px;
+$desktop: 1024px;
+
+/* Banner responsiveness improvements - images are set in the template */
+@media (min-width: $tablet) {
+  .banner {
+    height: 110px;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+}
+
+@media (max-width: #{$tablet - 1px}) {
+  .banner {
+    width: 200px;
+    margin: 0 auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 60px;
+    background-size: contain;
+  }
+}
+
+/* Mobile improvements */
+@media (max-width: $mobile) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Reduce padding on mobile for more content space */
+  #content.container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  /* Improve code block scrolling on mobile */
+  pre {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Desktop improvements - optimize for larger screens */
+@media (min-width: $desktop) {
+  #content.container {
+    max-width: 1200px;
+  }
+
+  /* Better spacing on large screens */
+  .sect1 h2 {
+    font-size: 2rem;
+  }
+
+  pre code {
+    font-size: 0.95em;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .banner,
+  #companyfooter {
+    display: none;
+  }
+
+  pre {
+    border: 1px solid #000;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
