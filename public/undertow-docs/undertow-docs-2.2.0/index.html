@@ -516,6 +516,7 @@ table.CodeRay td.code>pre{padding:0}
 <ul class="sectlevel2">
 <li><a href="#introduction-to-undertow">Introduction to Undertow</a></li>
 <li><a href="#getting-undertow">Getting Undertow</a></li>
+<li><a href="#undertow-2-2-x-releases">Undertow 2.2.x Releases</a></li>
 </ul>
 </li>
 <li><a href="#undertow-core">Undertow Core</a>
@@ -770,6 +771,105 @@ just let the tests run the first time.
 </td>
 </tr>
 </table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="undertow-2-2-x-releases"><a class="anchor" href="#undertow-2-2-x-releases"></a>Undertow 2.2.x Releases</h3>
+<div class="paragraph">
+<p>This page lists the releases in the Undertow 2.2.x line. The 2.2.x line is a maintenance branch
+for Servlet 4.0 / Java EE 8 applications running on JDK 8+.</p>
+</div>
+<div class="sect3">
+<h4 id="latest-release"><a class="anchor" href="#latest-release"></a>Latest Release</h4>
+<div class="paragraph">
+<p>The latest release in the 2.2.x line is <strong>2.2.41.Final</strong>, released on October 20, 2026.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
+    <span class="tag">&lt;groupId&gt;</span>io.undertow<span class="tag">&lt;/groupId&gt;</span>
+    <span class="tag">&lt;artifactId&gt;</span>undertow-core<span class="tag">&lt;/artifactId&gt;</span>
+    <span class="tag">&lt;version&gt;</span>2.2.41.Final<span class="tag">&lt;/version&gt;</span>
+<span class="tag">&lt;/dependency&gt;</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="recent-releases"><a class="anchor" href="#recent-releases"></a>Recent Releases</h4>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 33%;">
+<col style="width: 66%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Version</th>
+<th class="tableblock halign-left valign-top">Release Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.41.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">October 20, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.40.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">June 26, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.39.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">January 30, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.38.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">October 11, 2025</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.37.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">October 16, 2024</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="where-to-download"><a class="anchor" href="#where-to-download"></a>Where to Download</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Maven Central</dt>
+<dd>
+<p>Undertow artifacts are available from <a href="https://central.sonatype.com/artifact/io.undertow/undertow-core">Maven Central</a>.</p>
+</dd>
+<dt class="hdlist1">GitHub</dt>
+<dd>
+<p>Source code and release tags are available at <a href="https://github.com/undertow-io/undertow">GitHub</a>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect3">
+<h4 id="version-notes"><a class="anchor" href="#version-notes"></a>Version Notes</h4>
+<div class="paragraph">
+<p>The 2.2.x line provides:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Servlet 4.0 support (javax.servlet namespace)</p>
+</li>
+<li>
+<p>JSR-356 WebSocket support (javax.websocket namespace)</p>
+</li>
+<li>
+<p>JDK 8+ compatibility</p>
+</li>
+<li>
+<p>Security updates and bug fixes</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For Jakarta EE 9+ applications, use Undertow 2.3.x (Jakarta EE 10) or 2.4.x (Jakarta EE 10/11).</p>
 </div>
 </div>
 </div>
@@ -5760,7 +5860,7 @@ might make different choices.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-10-31 21:28:13 -02:00
+Last updated 2026-12-04 06:45:52 -02:00
 </div>
 </div>
 </body>
