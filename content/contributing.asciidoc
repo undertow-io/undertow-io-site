@@ -1,0 +1,197 @@
+---
+layout: project
+title: Contributing Guide
+link: contributing.html
+---
+
+== Contributing to Undertow
+
+Thank you for your interest in contributing to Undertow! This guide will help you get started with building, testing, and contributing to the project.
+
+=== Project Structure
+
+The Undertow project is organized into multiple repositories:
+
+* **https://github.com/undertow-io/undertow[undertow]** - Core HTTP server implementation with non-blocking IO
+* **https://github.com/undertow-io/undertow-ee[undertow-ee]** - Jakarta Servlet and Jakarta WebSocket implementations
+
+For servlet and websocket development, you'll need to work with the **undertow-ee** project, which provides the enterprise edition features built on top of the core Undertow HTTP server.
+
+=== Prerequisites
+
+==== Java Version
+
+Different Undertow branches require specific JDK versions:
+
+* **Undertow 2.2.x**: JDK 8
+* **Undertow 2.3.x**: JDK 11
+* **Undertow 2.4.x**: JDK 17 or JDK 21
+
+Ensure `JAVA_HOME` points to a compatible JDK before running Maven. You can verify your Java version:
+
+[source,bash]
+----
+java -version
+----
+
+**Tip:** If you regularly switch between multiple Java versions on macOS or Linux, tools like https://sdkman.io/[SDKMAN!], https://github.com/jenv/jenv[jenv], or https://github.com/jdx/mise[mise] make it easy to install and switch JDKs locally. Windows users can manage JDKs through their IDE or use https://adoptium.net/[Eclipse Temurin] installers.
+
+==== Maven
+
+Undertow uses Apache Maven for building. Ensure you have Maven 3.6 or later installed:
+
+[source,bash]
+----
+mvn --version
+----
+
+=== Building the Projects
+
+==== Building Core Undertow
+
+[source,bash]
+----
+# Clone the repository
+git clone https://github.com/undertow-io/undertow.git
+cd undertow
+
+# Verify you're using the correct JDK version (e.g., JDK 17 for 2.4.x)
+java -version
+
+# Build the project
+mvn clean install
+
+# Build without running tests (faster)
+mvn clean install -DskipTests
+
+# Run tests only
+mvn test
+----
+
+==== Building Undertow EE
+
+For servlet and websocket development:
+
+[source,bash]
+----
+# Clone the repository
+git clone https://github.com/undertow-io/undertow-ee.git
+cd undertow-ee
+
+# Verify you're using the correct JDK version
+java -version
+
+# Build the project
+mvn clean install
+
+# Run specific tests
+mvn test -Dtest=YourTestClass
+----
+
+=== Running Examples and Tests
+
+==== Running the Examples
+
+The Undertow examples demonstrate various features:
+
+[source,bash]
+----
+cd examples
+mvn clean compile exec:java -Dexec.mainClass="io.undertow.examples.helloworld.HelloWorldServer"
+----
+
+==== Running Servlet Examples with Undertow EE
+
+[source,bash]
+----
+cd undertow-ee/servlet
+mvn clean install
+# Check the examples directory for servlet-based samples
+----
+
+=== Making Contributions
+
+==== Before You Start
+
+1. **Check existing issues**: Browse https://redhat.atlassian.net/browse/UNDERTOW[Jira] for existing issues or create a new one
+2. **Discuss your approach**: For significant changes, discuss your plans in the Jira ticket, on https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[Zulip chat], or in the https://groups.google.com/g/undertow-dev/[Google Group]
+3. **Look for good first issues**: New contributors should check https://redhat.atlassian.net/issues/?jql=project%20%3D%20UNDERTOW%20AND%20labels%20%3D%20good-first-issue[good-first-issue] tickets
+
+**Important login note for Jira:**
+
+* Create a free Atlassian account using a personal (non-corporate) email address
+* After signing up, visit https://redhat.atlassian.net/jira/for-you to complete authentication with Red Hat Jira before attempting to create or comment on an issue (logging into a generic Atlassian account alone is not sufficient)
+* If you still cannot create an issue or assign one to yourself, reach out in the https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[#undertow stream on WildFly Zulip] and a maintainer will help
+
+==== Fork and Clone
+
+[source,bash]
+----
+# Fork the repository on GitHub (click Fork button)
+
+# Clone your fork
+git clone https://github.com/YOUR-USERNAME/undertow.git
+cd undertow
+
+# Add upstream remote
+git remote add upstream https://github.com/undertow-io/undertow.git
+----
+
+==== Making Changes
+
+[source,bash]
+----
+# Create a topic branch
+git checkout -b UNDERTOW-XXXX-my-fix
+
+# Make your changes and test them
+mvn clean verify
+
+# Commit your changes
+git commit -m "UNDERTOW-XXXX: Brief description of your change
+
+Detailed explanation of what this change does and why.
+Include any relevant background information."
+
+# Keep your branch up to date
+git pull --rebase upstream main
+
+# Push to your fork
+git push origin UNDERTOW-XXXX-my-fix
+----
+
+==== Pull Request Guidelines
+
+Your pull request should:
+
+* **Reference a Jira issue**: Include the UNDERTOW-XXXX ticket number
+* **Include tests**: Add test cases unless existing tests cover your changes
+* **Follow code style**: Match the style of existing code
+* **Have clear commit messages**: Explain what and why, not just what files changed
+* **Pass CI**: Ensure all tests pass (except known failures tracked in https://redhat.atlassian.net/browse/UNDERTOW-1523[UNDERTOW-1523])
+* **Include license headers**: Add Apache License 2.0 headers to all new files
+
+For detailed PR review criteria and the development workflow, see:
+
+* https://github.com/undertow-io/undertow/blob/main/CONTRIBUTING.md[Core Undertow CONTRIBUTING.md]
+* https://github.com/undertow-io/undertow-ee/blob/main/CONTRIBUTING.md[Undertow EE CONTRIBUTING.md]
+
+=== Project Team
+
+* **Project Lead**: Flavia Rainone (https://github.com/fl4via[@fl4via], frainone@ibm.com)
+* **Core Contributors**: Richard Opalka (https://github.com/ropalka[@ropalka], ropalka@ibm.com), Bartosz Baranowski (https://github.com/baranowb[@baranowb])
+* **Project Founder**: Stuart Douglas (https://github.com/stuartwdouglas[@stuartwdouglas])
+
+=== Getting Help
+
+* **Zulip Chat**: https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[#undertow stream]
+* **Google Group**: https://groups.google.com/g/undertow-dev/[undertow-dev]
+* **Jira**: https://redhat.atlassian.net/browse/UNDERTOW[Undertow project]
+
+=== Code of Conduct
+
+We expect all contributors to follow our https://github.com/undertow-io/undertow/blob/main/CODE_OF_CONDUCT.md[Code of Conduct] when participating in the project.
+
+=== Legal
+
+All contributions are licensed under the Apache License 2.0 and are subject to the https://developercertificate.org/[Developer Certificate of Origin (DCO)].
