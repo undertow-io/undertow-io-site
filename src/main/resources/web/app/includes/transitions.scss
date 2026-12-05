@@ -1,0 +1,87 @@
+/*
+ * Subtle Hover Effects and Transitions
+ * - Smooth transitions for a polished, modern feel
+ * - Subtle hover states without being distracting
+ */
+
+/* Smooth transitions for all interactive elements */
+a,
+button,
+.btn,
+.navbar .nav > li > a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Link hover effects */
+a {
+  transition: color 0.15s ease-in-out, text-decoration 0.15s ease-in-out;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* Navbar link hover effects */
+.navbar .nav > li > a:hover,
+.navbar .nav > li > a:focus {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.navbar .nav > .active > a,
+.navbar .nav > .active > a:hover,
+.navbar .nav > .active > a:focus {
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Button hover effects */
+.btn {
+  transition: all 0.2s ease-in-out !important;
+}
+
+.btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Code block hover - subtle highlight */
+pre {
+  transition: box-shadow 0.2s ease-in-out !important;
+}
+
+pre:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Footer link hover */
+#companyfooter a {
+  transition: opacity 0.15s ease-in-out;
+}
+
+#companyfooter a:hover {
+  opacity: 0.75;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility - modern outline */
+a:focus,
+button:focus,
+.btn:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* Remove default focus outline on mouse click but keep for keyboard */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+.btn:focus:not(:focus-visible) {
+  outline: none;
+}

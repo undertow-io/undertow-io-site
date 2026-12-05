@@ -1,0 +1,127 @@
+{@io.quarkiverse.roq.frontmatter.runtime.model.NormalPage page}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{page.description}">
+        <meta name="author" content="\{page.data.author}">
+        <title>{page.title} · {site.title}</title>
+        {#seo page site /}
+        {#rss site /}
+
+        {#bundle /}
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+        <link href="https://static.jboss.org/theme/css/bootstrap-community/2.3.1.1/bootstrap-community.min.css" rel="stylesheet" media="screen">
+        <script type="text/javascript" src="{site.url('/javascripts/highlight.pack.js')}"></script>
+        <script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+        <script type="text/javascript" src="{site.url('/javascripts/code-copy.js')}"></script>
+        <script type="text/javascript" src="{site.url('/javascripts/feature-cards.js')}"></script>
+        <script type="text/javascript" src="{site.url('/javascripts/code-tabs.js')}"></script>
+
+        <link rel="shortcut icon" href="{site.url('images/undertow_icon_16px.png')}">
+        <style>
+            @media (min-width: 768px) {
+                .banner { background-image: url({site.url('/images/undertow_banner.png')}); }
+            }
+            @media (max-width: 767px) {
+                .banner { background-image: url({site.url('/images/undertow_icon_16px.png')}); }
+            }
+        </style>
+
+        <script src="https://static.jboss.org/theme/js/libs/jquery/jquery-1.9.1.min.js"></script>
+        <script src="https://static.jboss.org/theme/js/libs/bootstrap-community/2.3.1.1/bootstrap-community.min.js"></script>
+    </head>
+    <body>
+        <div class="container" id="content">
+            <div class="dropup">
+                <a id="tab" class="tabnav-closed" href="https://www.redhat.com">Red Hat</a>
+            </div>
+
+            <div class="banner">
+                <span class="banner-badge">A Commonhaus Foundation Project</span>
+            </div>
+
+            <div class="navbar navbar-inverse" id="navbar-fix">
+                <div class="navbar-inner">
+                    <div class="container">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <div class="nav-collapse collapse">
+                            <ul class="nav">
+                                <li class="{page.url.path.equals("/") ? 'active' : ''}">
+                                    <a href="{site.url}">Home</a>
+                                </li>
+                                <li class="{page.url.path.startsWith('/blog') ? 'active' : ''}">
+                                    <a href="{site.url('/blog')}">News</a>
+                                </li>
+                                <li class="{page.url.path.startsWith('/downloads') ? 'active' : ''}">
+                                    <a href="{site.url('/downloads.html')}">Download</a>
+                                </li>
+                                <li class="dropdown {page.url.path.startsWith('/documentation') || page.url.path.startsWith('/undertow-docs') || page.url.path.startsWith('/javadoc') ? 'active' : ''}">
+                                    <a href="{site.url('/undertow-docs/latest/index.html')}" class="dropdown-toggle" data-toggle="dropdown">Documentation <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/undertow-docs/latest/index.html')}">Latest Guide</a></li>
+                                        <li><a href="{site.url('/javadoc/latest/index.html')}">Latest Javadoc (core)</a></li>
+                                        <li><a href="{site.url('/javadoc/undertow-ee/latest/index.html')}">Latest Javadoc (EE)</a></li>
+                                        <li class="divider"></li>
+                                        <li><a href="{site.url('/documentation.html')}">All Versions & Archives</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown {page.url.path.startsWith('/contributing') || page.url.path.startsWith('/get-involved') ? 'active' : ''}">
+                                    <a href="{site.url('/contributing.html')}" class="dropdown-toggle" data-toggle="dropdown">Community <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/contributing.html')}">Contributing</a></li>
+                                        <li><a href="https://wildfly.zulipchat.com/#narrow/stream/174183-undertow" target="_blank">Zulip Chat</a></li>
+                                        <li><a href="https://groups.google.com/g/undertow-dev" target="_blank">Google Group</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown {page.url.path.startsWith('/security') || page.url.path.startsWith('/report-security-issue') ? 'active' : ''}">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Security <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/security.html')}">Security Advisories</a></li>
+                                        <li><a href="{site.url('/report-security-issue.html')}">Report Security Issue</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">GitHub <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="https://github.com/undertow-io/undertow" target="_blank">undertow</a></li>
+                                        <li><a href="https://github.com/undertow-io/undertow-ee" target="_blank">undertow-ee</a></li>
+                                    </ul>
+                                </li>
+                                <li class="divider"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {#insert /}
+
+            {#include partials/latest-blog-highlight.html /}
+
+            <div id="companyfooter-placeholder"></div>
+        </div>
+        <div class="container" id="companyfooter">
+            {#include partials/commonhaus-footer.html /}
+        </div>
+
+        <script>
+            (function(i,s,o,g,r,a,m)\{i['GoogleAnalyticsObject']=r;i[r]=i[r]||function()\{
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+            ga('create', 'UA-61374382-1', 'auto');
+            ga('send', 'pageview');
+        </script>
+    </body>
+</html>

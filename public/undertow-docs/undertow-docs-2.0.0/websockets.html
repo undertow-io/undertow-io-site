@@ -8,7 +8,7 @@
 <title>Websockets</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -380,7 +380,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -410,7 +410,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -514,7 +514,7 @@ which uses the Xnio Channel interface to provide access to the web socket at a l
 <div class="paragraph">
 <p>Most users will want a higher level interface than this, and to that end Undertow also provides a JSR-356
 implementation. This implementation is part of a separate jar, to use it you must make sure that you have the
-<code>undertow-servlet</code> and <code>undertow-websocket-jsr</code> artifacts on your class path. Servlet support is required because the
+<code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> artifacts on your class path. Servlet support is required because the
 JSR-356 API is based on the Servlet API.</p>
 </div>
 <div class="paragraph">
@@ -535,11 +535,125 @@ JSR-356 API is based on the Servlet API.</p>
 <span class="tag">&lt;/dependency&gt;</span></code></pre>
 </div>
 </div>
+<div class="sect3">
+<h4 id="the-core-websocket-api"><a class="anchor" href="#the-core-websocket-api"></a>The Core Websocket API</h4>
+<div class="paragraph">
+<p>The core API is provided by <code>undertow-core</code> and does not require the Servlet or JSR-356 artifacts. A websocket
+endpoint is created using the <code>io.undertow.Handlers.websocket(WebSocketConnectionCallback)</code> factory method, which
+returns a <code>WebSocketProtocolHandshakeHandler</code>. The handler performs the websocket handshake and then invokes the
+supplied <code>io.undertow.websockets.WebSocketConnectionCallback</code> once a connection has been established.</p>
+</div>
+<div class="paragraph">
+<p>The callback is given a <code>WebSocketChannel</code>. To receive messages you register a receive listener on the channel and
+then call <code>resumeReceives()</code>. The <code>io.undertow.websockets.core.AbstractReceiveListener</code> class provides a convenient
+base class that assembles complete messages for you (via <code>onFullTextMessage</code> / <code>onFullBinaryMessage</code>). Messages are
+sent using the static methods of <code>io.undertow.websockets.core.WebSockets</code>.</p>
+</div>
+<div class="paragraph">
+<p>The following example echoes back any text message that it receives:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">io.undertow.Undertow</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.WebSocketConnectionCallback</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.AbstractReceiveListener</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.BufferedTextMessage</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.WebSocketChannel</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.core.WebSockets</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.spi.WebSocketHttpExchange</span>;
+
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">io.undertow.Handlers.path</span>;
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">io.undertow.Handlers.websocket</span>;
+
+Undertow server = Undertow.builder()
+        .addHttpListener(<span class="integer">8080</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+        .setHandler(path()
+                .addPrefixPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>, websocket(<span class="keyword">new</span> WebSocketConnectionCallback() {
+
+                    <span class="annotation">@Override</span>
+                    <span class="directive">public</span> <span class="type">void</span> onConnect(WebSocketHttpExchange exchange, WebSocketChannel channel) {
+                        channel.getReceiveSetter().set(<span class="keyword">new</span> AbstractReceiveListener() {
+
+                            <span class="annotation">@Override</span>
+                            <span class="directive">protected</span> <span class="type">void</span> onFullTextMessage(WebSocketChannel channel, BufferedTextMessage message) {
+                                WebSockets.sendText(message.getData(), channel, <span class="predefined-constant">null</span>);
+                            }
+                        });
+                        channel.resumeReceives();
+                    }
+                })))
+        .build();
+server.start();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="the-jsr-356-api"><a class="anchor" href="#the-jsr-356-api"></a>The JSR-356 API</h4>
+<div class="paragraph">
+<p>Most users will want to use the standard 'Java API for WebSocket' (JSR-356) rather than the low level core API. This
+implementation lives in the <code>undertow-websockets-jsr</code> artifact and is built on top of Undertow&#8217;s Servlet support,
+so both <code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> must be on the class path.</p>
+</div>
+<div class="paragraph">
+<p>JSR-356 endpoints can be defined either by annotating a class with <code>javax.websocket.server.ServerEndpoint</code>, or
+programmatically by providing a <code>javax.websocket.server.ServerEndpointConfig</code>. An annotated endpoint looks like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">javax.websocket.OnMessage</span>;
+<span class="keyword">import</span> <span class="include">javax.websocket.Session</span>;
+<span class="keyword">import</span> <span class="include">javax.websocket.server.ServerEndpoint</span>;
+
+<span class="annotation">@ServerEndpoint</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>)
+<span class="directive">public</span> <span class="type">class</span> <span class="class">ChatEndpoint</span> {
+
+    <span class="annotation">@OnMessage</span>
+    <span class="directive">public</span> <span class="type">void</span> message(<span class="predefined-type">String</span> message, Session session) <span class="directive">throws</span> <span class="exception">IOException</span> {
+        <span class="keyword">for</span> (Session s : session.getOpenSessions()) {
+            s.getBasicRemote().sendText(message);
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Endpoints are registered with a <code>io.undertow.websockets.jsr.WebSocketDeploymentInfo</code>, which is attached to the Servlet
+<code>DeploymentInfo</code> as a servlet context attribute under <code>WebSocketDeploymentInfo.ATTRIBUTE_NAME</code>. Annotated endpoints are
+added with <code>addEndpoint(Class)</code> and programmatic endpoints with <code>addEndpoint(ServerEndpointConfig)</code>. A buffer pool must
+also be supplied via <code>setBuffers(ByteBufferPool)</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">io.undertow.server.DefaultByteBufferPool</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.servlet.api.DeploymentInfo</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.servlet.api.DeploymentManager</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.servlet.api.ServletContainer</span>;
+<span class="keyword">import</span> <span class="include">io.undertow.websockets.jsr.WebSocketDeploymentInfo</span>;
+
+<span class="directive">final</span> ServletContainer container = ServletContainer.Factory.newInstance();
+
+DeploymentInfo deployment = <span class="keyword">new</span> DeploymentInfo()
+        .setClassLoader(ChatEndpoint.class.getClassLoader())
+        .setContextPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/</span><span class="delimiter">&quot;</span></span>)
+        .setDeploymentName(<span class="string"><span class="delimiter">&quot;</span><span class="content">chat.war</span><span class="delimiter">&quot;</span></span>)
+        .addServletContextAttribute(WebSocketDeploymentInfo.ATTRIBUTE_NAME,
+                <span class="keyword">new</span> WebSocketDeploymentInfo()
+                        .setBuffers(<span class="keyword">new</span> DefaultByteBufferPool(<span class="predefined-constant">true</span>, <span class="integer">100</span>))
+                        .addEndpoint(ChatEndpoint.class));
+
+DeploymentManager manager = container.addDeployment(deployment);
+manager.deploy();
+
+<span class="comment">// manager.start() returns the HttpHandler for this deployment, which can be</span>
+<span class="comment">// registered with a PathHandler and set as the root handler of the server.</span></code></pre>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2019-06-24 15:11:30 -03:00
+Last updated 2026-10-31 21:25:49 -02:00
 </div>
 </div>
 </body>

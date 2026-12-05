@@ -8,7 +8,7 @@
 <title>Listeners</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
-/* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
 /* Remove the comments around the @import statement below when using this as a custom stylesheet */
 /*@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400";*/
 article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}
@@ -380,7 +380,7 @@ p{margin-bottom:1.25rem}
 *{-webkit-box-shadow:none!important;box-shadow:none!important;text-shadow:none!important}
 a{color:inherit!important;text-decoration:underline!important}
 a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="https:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+a[href^="http:"]:not(.bare):after,a[href^="https:"]:not(.bare):after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
 abbr[title]:after{content:" (" attr(title) ")"}
 pre,blockquote,tr,img{page-break-inside:avoid}
 thead{display:table-header-group}
@@ -410,7 +410,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css">
 <style>
-/* Stylesheet for CodeRay to match GitHub theme | MIT License | https://foundation.zurb.com */
+/* Stylesheet for CodeRay to match GitHub theme | MIT License | http://foundation.zurb.com */
 /*pre.CodeRay {background-color:#f7f7f8;}*/
 .CodeRay .line-numbers{border-right:1px solid #d8d8d8;padding:0 0.5em 0 .25em}
 .CodeRay span.line-numbers{display:inline-block;margin-right:.5em;color:rgba(0,0,0,.3)}
@@ -518,7 +518,7 @@ with an SSL enabled connection.</p>
 </div>
 <div class="paragraph">
 <p>Undertow also supports version 1 of the proxy protocol, which can be combined with any of the above listener types by
-setting <code>useProxyProtocol</code> to true on the listener builder.</p>
+calling <code>setUseProxyProtocol(true)</code> on the <code>Undertow.ListenerBuilder</code> (then added via <code>Undertow.Builder.addListener(ListenerBuilder)</code>).</p>
 </div>
 <div class="sect3">
 <h4 id="options"><a class="anchor" href="#options"></a>Options</h4>
@@ -584,7 +584,7 @@ options with the <code>Undertow.Builder.setServerOption</code>:</p>
 <dt class="hdlist1">MAX_HEADER_SIZE</dt>
 <dd>
 <p>The maximum size of a HTTP header block, in bytes. If a client sends more data that this as part of the request header
-then the connection will be closed. Defaults to 50k.</p>
+then the connection will be closed. Defaults to 1MB (1,048,576 bytes).</p>
 </dd>
 <dt class="hdlist1">MAX_ENTITY_SIZE</dt>
 <dd>
@@ -629,7 +629,7 @@ is. If this is set url encoded characters will be decoded to the charset specifi
 <dt class="hdlist1">ALLOW_ENCODED_SLASH</dt>
 <dd>
 <p>If a request comes in with encoded / characters (i.e. %2F), will these be decoded.
-This can cause security problems (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0450) if a front end
+This can cause security problems (link:http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0450) if a front end
 proxy does not perform the same decoding, and as a result this is disabled by default.</p>
 </dd>
 <dt class="hdlist1">ALLOW_EQUALS_IN_COOKIE_VALUE</dt>
@@ -678,10 +678,64 @@ of a request are read, and finishes once all the headers have been parsed.</p>
 <dd>
 <p>The amount of time a connection can sit idle without processing a request, before it is closed by the server.</p>
 </dd>
-<dt class="hdlist1">ENABLE_CONNECTOR_STATISTICS</dt>
+<dt class="hdlist1">ENABLE_STATISTICS</dt>
 <dd>
 <p>If this is true then the connector will record statistics such as requests processed and bytes sent/received. This has
-a performance impact, although it should not be noticeable in most cases.</p>
+a performance impact, although it should not be noticeable in most cases. (The older name <code>ENABLE_CONNECTOR_STATISTICS</code>
+is deprecated in 2.0.x and is simply an alias for <code>ENABLE_STATISTICS</code>.)</p>
+</dd>
+<dt class="hdlist1">BUFFER_PIPELINED_DATA</dt>
+<dd>
+<p>If the server should buffer pipelined requests, so that multiple pipelined requests can be written out in a single
+write operation. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">ENABLE_RFC6265_COOKIE_VALIDATION</dt>
+<dd>
+<p>If this is true then Undertow performs RFC6265 compliant cookie validation for the <code>Set-Cookie</code> header, instead of the
+legacy, backwards compatible behaviour. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">ALLOW_UNKNOWN_PROTOCOLS</dt>
+<dd>
+<p>If unknown protocols should be allowed. The known protocols are HTTP/0.9, HTTP/1.0, HTTP/1.1 and HTTP/2.0. If this is
+false then requests that specify any other protocol will be rejected with a 400. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">REQUIRE_HOST_HTTP11</dt>
+<dd>
+<p>If this is true then HTTP/1.1 requests that do not include a <code>Host</code> header will be rejected. Defaults to false.</p>
+</dd>
+<dt class="hdlist1">MAX_CACHED_HEADER_SIZE</dt>
+<dd>
+<p>The maximum size of a header name + value combination that is cached in the per connection header cache. Defaults to
+150.</p>
+</dd>
+<dt class="hdlist1">HTTP_HEADERS_CACHE_SIZE</dt>
+<dd>
+<p>The maximum number of headers that are cached per connection. If this is set to zero the cache is disabled. Defaults to
+15.</p>
+</dd>
+<dt class="hdlist1">SSL_USER_CIPHER_SUITES_ORDER</dt>
+<dd>
+<p>If the <code>SSLEngine</code> should prefer the server&#8217;s cipher suite order rather than the client&#8217;s. Only applicable on JDK 8 and
+above.</p>
+</dd>
+<dt class="hdlist1">ALLOW_UNESCAPED_CHARACTERS_IN_URL</dt>
+<dd>
+<p>If this is true then Undertow will accept unescaped characters in the URL that are not permitted by the HTTP
+specification. This can be a security risk and is disabled by default.</p>
+</dd>
+<dt class="hdlist1">ENDPOINT_IDENTIFICATION_ALGORITHM</dt>
+<dd>
+<p>The endpoint identification algorithm to use for SSL connections. See
+<code>javax.net.ssl.SSLParameters.setEndpointIdentificationAlgorithm(String)</code>.</p>
+</dd>
+<dt class="hdlist1">SHUTDOWN_TIMEOUT</dt>
+<dd>
+<p>The server shutdown timeout in milliseconds, after which the executor will be forcefully shut down, interrupting tasks
+that are still executing. There is no timeout by default.</p>
+</dd>
+<dt class="hdlist1">ENABLE_SPDY</dt>
+<dd>
+<p>Deprecated. SPDY is no longer supported; use HTTP/2 (<code>ENABLE_HTTP2</code>) instead.</p>
 </dd>
 </dl>
 </div>
@@ -706,7 +760,7 @@ which should also perform better than the JDK SSL implementation.</p>
 </div>
 <div class="paragraph">
 <p>Another option is to use Jetty ALPN, however it is not recommended as it is no longer tested as part of the Undertow
-test suite. For more information see the <a href="https://eclipse.org/jetty/documentation/current/alpn-chapter.html">Jetty ALPN documentation</a>.</p>
+test suite. For more information see the <a href="http://eclipse.org/jetty/documentation/current/alpn-chapter.html">Jetty ALPN documentation</a>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -738,13 +792,20 @@ protocol that is slightly more efficient protocol than HTTP, as some common stri
 end load balancer supports it then it is recommended to use HTTP2 instead, as it is both a standard protocol and more efficient.</p>
 </div>
 <div class="paragraph">
-<p>This listener has one specific option:</p>
+<p>This listener has the following specific options:</p>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1">MAX_AJP_PACKET_SIZE</dt>
 <dd>
-<p>Controls the maximum size of an AJP packet. This setting must match on both the load balancer and backend server.</p>
+<p>Controls the maximum size of an AJP packet. This setting must match on both the load balancer and backend server.
+Defaults to 8192 bytes.</p>
+</dd>
+<dt class="hdlist1">AJP_ALLOWED_REQUEST_ATTRIBUTES_PATTERN</dt>
+<dd>
+<p>The AJP protocol supports passing arbitrary request attributes. Unrecognised request attributes are ignored unless the
+entire attribute name matches this regular expression. If not specified, the default value is null (no unrecognised
+attributes are accepted).</p>
 </dd>
 </dl>
 </div>
@@ -814,7 +875,38 @@ decrease the amount of data that is sent over the wire. Defaults to 4096.</p>
 </dd>
 <dt class="hdlist1">HTTP2_SETTINGS_MAX_HEADER_LIST_SIZE</dt>
 <dd>
-<p>The maximum size of the headers that this server is prepared to accept.</p>
+<p>The maximum size of the headers that this server is prepared to accept. This option is deprecated in 2.0.x as it is
+effectively a duplicate of <code>MAX_HEADER_SIZE</code>.</p>
+</dd>
+<dt class="hdlist1">HTTP2_PADDING_SIZE</dt>
+<dd>
+<p>The maximum amount of padding to send in a HTTP/2 frame. The actual amount is randomly determined. Defaults to zero.</p>
+</dd>
+<dt class="hdlist1">HTTP2_HUFFMAN_CACHE_SIZE</dt>
+<dd>
+<p>Undertow keeps an LRU cache of common Huffman encodings. This sets the maximum size of that cache; setting it to 0
+disables the caching.</p>
+</dd>
+<dt class="hdlist1">MAX_CONCURRENT_REQUESTS_PER_CONNECTION</dt>
+<dd>
+<p>The maximum number of concurrent requests that will be processed at a time. Unlike <code>HTTP2_SETTINGS_MAX_CONCURRENT_STREAMS</code>
+this value is not sent to the remote client; requests in excess of this number are queued and processed using a priority
+queue based on HTTP/2 stream priority. If this is less than or equal to zero then the maximum concurrent streams value
+determines how many streams can run at once.</p>
+</dd>
+<dt class="hdlist1">MAX_QUEUED_READ_BUFFERS</dt>
+<dd>
+<p>The maximum number of buffers that will be queued before reads are paused in framed protocols (such as HTTP/2).
+Defaults to 10.</p>
+</dd>
+<dt class="hdlist1">QUEUED_FRAMES_HIGH_WATER_MARK</dt>
+<dd>
+<p>The maximum number of frames that can be queued before writes are suspended. Once this number is reached writes will not
+be resumed until the queue drops to <code>QUEUED_FRAMES_LOW_WATER_MARK</code>. Defaults to 50.</p>
+</dd>
+<dt class="hdlist1">QUEUED_FRAMES_LOW_WATER_MARK</dt>
+<dd>
+<p>The point at which frame writes will resume after hitting the high water mark. Defaults to 10.</p>
 </dd>
 </dl>
 </div>
@@ -823,7 +915,7 @@ decrease the amount of data that is sent over the wire. Defaults to 4096.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2020-04-27 12:21:37 -03:00
+Last updated 2026-10-31 21:24:41 -02:00
 </div>
 </div>
 </body>

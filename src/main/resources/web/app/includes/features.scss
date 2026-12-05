@@ -1,0 +1,132 @@
+/*
+ * Features Card Grid
+ * - Modern 3-column × 2-row layout for feature highlights
+ * - Subtle card styling with borders and backgrounds
+ * - Responsive stacking on mobile
+ * - Each dt+dd pair becomes one complete card by placing them in the same grid cell
+ */
+
+.features-grid {
+  margin-bottom: 2rem;
+
+  /* The definition list container */
+  .dlist {
+    margin-top: 2rem;
+  }
+
+  /* Make the dl element a 3-column, 2-row grid */
+  .dlist dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 1.5rem;
+    margin: 0;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: 1rem;
+    }
+  }
+
+  /* Base card styling for all dt elements - top part of card */
+  .dlist dt.hdlist1 {
+    background-color: #f8fafc;
+    border-left: 1px solid #e1e8ed;
+    border-right: 1px solid #e1e8ed;
+    border-top: 3px solid #3b5978;
+    border-bottom: none; /* Remove bottom border to merge with dd */
+    border-radius: 4px 4px 0 0;
+    padding: 1.5rem 1.5rem 0.75rem 1.5rem;
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1em;
+    color: #1e293b;
+    align-self: start;
+    z-index: 2; /* Higher z-index so it's on top */
+    transition: all 0.2s ease;
+  }
+
+  /* Base styling for all dd elements - bottom part of card */
+  .dlist dd {
+    background-color: #f8fafc;
+    border-left: 1px solid #e1e8ed;
+    border-right: 1px solid #e1e8ed;
+    border-bottom: 1px solid #e1e8ed;
+    border-top: none; /* No top border to merge with dt */
+    border-radius: 0 0 4px 4px;
+    padding: 0.75rem 1.5rem 1.5rem 1.5rem;
+    margin: 0;
+    margin-top: -1px; /* Pull up slightly to ensure no gap */
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #475569;
+    align-self: start;
+    z-index: 1; /* Lower z-index so dt overlaps it */
+    transition: all 0.2s ease;
+  }
+
+  /* Explicit grid placement for each dt+dd pair */
+  /* First pair - Row 1, Column 1 */
+  .dlist dt.hdlist1:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+  .dlist dd:nth-of-type(1) { grid-column: 1; grid-row: 1; padding-top: 4.5em; }
+
+  /* Second pair - Row 1, Column 2 */
+  .dlist dt.hdlist1:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+  .dlist dd:nth-of-type(2) { grid-column: 2; grid-row: 1; padding-top: 4.5em; }
+
+  /* Third pair - Row 1, Column 3 */
+  .dlist dt.hdlist1:nth-of-type(3) { grid-column: 3; grid-row: 1; }
+  .dlist dd:nth-of-type(3) { grid-column: 3; grid-row: 1; padding-top: 4.5em; }
+
+  /* Fourth pair - Row 2, Column 1 */
+  .dlist dt.hdlist1:nth-of-type(4) { grid-column: 1; grid-row: 2; }
+  .dlist dd:nth-of-type(4) { grid-column: 1; grid-row: 2; padding-top: 4.5em; }
+
+  /* Fifth pair - Row 2, Column 2 */
+  .dlist dt.hdlist1:nth-of-type(5) { grid-column: 2; grid-row: 2; }
+  .dlist dd:nth-of-type(5) { grid-column: 2; grid-row: 2; padding-top: 4.5em; }
+
+  /* Sixth pair - Row 2, Column 3 */
+  .dlist dt.hdlist1:nth-of-type(6) { grid-column: 3; grid-row: 2; }
+  .dlist dd:nth-of-type(6) { grid-column: 3; grid-row: 2; padding-top: 4.5em; }
+
+  /* Mobile responsive - stack vertically */
+  @media (max-width: 768px) {
+    .dlist dt.hdlist1:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+    .dlist dd:nth-of-type(1) { grid-column: 1; grid-row: 1; padding-top: 4.5em; }
+
+    .dlist dt.hdlist1:nth-of-type(2) { grid-column: 1; grid-row: 2; }
+    .dlist dd:nth-of-type(2) { grid-column: 1; grid-row: 2; padding-top: 4.5em; }
+
+    .dlist dt.hdlist1:nth-of-type(3) { grid-column: 1; grid-row: 3; }
+    .dlist dd:nth-of-type(3) { grid-column: 1; grid-row: 3; padding-top: 4.5em; }
+
+    .dlist dt.hdlist1:nth-of-type(4) { grid-column: 1; grid-row: 4; }
+    .dlist dd:nth-of-type(4) { grid-column: 1; grid-row: 4; padding-top: 4.5em; }
+
+    .dlist dt.hdlist1:nth-of-type(5) { grid-column: 1; grid-row: 5; }
+    .dlist dd:nth-of-type(5) { grid-column: 1; grid-row: 5; padding-top: 4.5em; }
+
+    .dlist dt.hdlist1:nth-of-type(6) { grid-column: 1; grid-row: 6; }
+    .dlist dd:nth-of-type(6) { grid-column: 1; grid-row: 6; padding-top: 4.5em; }
+  }
+
+  /* Hover effects - using .card-hover class applied by JavaScript */
+  /* Apply transform and background to both parts */
+  .dlist dt.hdlist1.card-hover,
+  .dlist dd.card-hover {
+    transform: translateY(-2px);
+    background-color: #ffffff;
+  }
+
+  /* Apply shadow only to dt (top part) so it appears as one unified shadow */
+  .dlist dt.hdlist1.card-hover {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0); /* No shadow on dt to avoid seam */
+  }
+
+  /* Apply the full card shadow only to dd (bottom part) */
+  .dlist dd.card-hover {
+    box-shadow: 0 4px 12px rgba(59, 89, 120, 0.15);
+  }
+}

@@ -6,15 +6,41 @@ link: get-involved.html
 
 == Get Involved
 
-Undertow is open source and developed on https://github.com/undertow-io[Github]. Contributions are always welcome.
+Undertow is open source and developed on https://github.com/undertow-io[GitHub]. We welcome community participation and contributions!
 
 === Get In Contact
 
-Most discussion takes place on the mailing list
-https://lists.jboss.org/mailman/listinfo/undertow-dev[https://lists.jboss.org/mailman/listinfo/undertow-dev].
+==== Zulip Chat
 
-We also hang out on Freenode in #undertow.
+Join us on https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[Zulip chat] in the #undertow stream for real-time discussions, questions, and community support.
 
-=== Report a bug
+==== Mailing Lists
 
-Bug reports can be submitted in the Undertow https://issues.jboss.org/browse/UNDERTOW[JIRA].
+* **Undertow Dev Google Group**: https://groups.google.com/g/undertow-dev/[https://groups.google.com/g/undertow-dev/]
+* **Archived discussions** from the old undertow-dev mailing list are available http://lists.jboss.org/mailman/listinfo/undertow-dev[here]
+
+=== Report a Bug
+
+Bug reports and feature requests can be submitted in the Undertow https://redhat.atlassian.net/browse/UNDERTOW[Jira project].
+
+To create a new issue, comment on an existing issue, or assign an issue to yourself, you'll need to first create a Jira account.
+
+**Important login note for contributors:**
+
+1. Create a free Atlassian account using a personal (non-corporate) email address
+2. After signing up, visit https://redhat.atlassian.net/jira/for-you to complete authentication with Red Hat Jira before attempting to create or comment on an issue (logging into a generic Atlassian account alone is not sufficient)
+3. If you still cannot create an issue or assign one to yourself, reach out in the https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[#undertow stream on WildFly Zulip] and a maintainer will help get it filed or assigned
+
+==== Good First Issues
+
+New to Undertow and want to contribute? Check out our https://redhat.atlassian.net/issues/?jql=project%20%3D%20UNDERTOW%20AND%20labels%20%3D%20good-first-issue[good-first-issue] tickets - these are carefully selected issues that are great for getting started.
+
+=== Report a Security Vulnerability
+
+If you discover a security vulnerability, please follow our link:security.html[security reporting guidelines].
+
+**Important:** Do not report security vulnerabilities in public spaces (Jira, GitHub issues, chat rooms, mailing lists). Use private email communication as described in our security policy.
+
+=== Contributing Code
+
+Ready to contribute? Check out our link:contributing.html[Contributing Guide] to learn how to build the project, submit pull requests, and get your changes merged.

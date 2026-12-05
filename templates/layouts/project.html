@@ -16,18 +16,20 @@
         <link href="https://static.jboss.org/theme/css/bootstrap-community/2.3.1.1/bootstrap-community.min.css" rel="stylesheet" media="screen">
         <script type="text/javascript" src="{site.url('/javascripts/highlight.pack.js')}"></script>
         <script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+        <script type="text/javascript" src="{site.url('/javascripts/code-copy.js')}"></script>
 
         <link rel="shortcut icon" href="{site.url('images/undertow_icon_16px.png')}">
         <style>
-            @media (min-width: 651px) {
-                .banner { background-image: url({site.url('/images/undertow_banner.png')}); height: 110px;  }
+            @media (min-width: 768px) {
+                .banner { background-image: url({site.url('/images/undertow_banner.png')}); }
             }
-            @media (max-width: 650px) {
-                .banner { width: 200px; margin: 0px auto; }
+            @media (max-width: 767px) {
+                .banner { background-image: url({site.url('/images/undertow_icon_16px.png')}); }
             }
         </style>
 
         <script src="https://static.jboss.org/theme/js/libs/jquery/jquery-1.9.1.min.js"></script>
+        <script src="https://static.jboss.org/theme/js/libs/bootstrap-community/2.3.1.1/bootstrap-community.min.js"></script>
     </head>
     <body>
         <div class="container" id="content">
@@ -35,7 +37,9 @@
                 <a id="tab" class="tabnav-closed" href="https://www.redhat.com">Red Hat</a>
             </div>
 
-            <div class="banner"></div>
+            <div class="banner">
+                <span class="banner-badge">A Commonhaus Foundation Project</span>
+            </div>
 
             <div class="navbar navbar-inverse" id="navbar-fix">
                 <div class="navbar-inner">
@@ -51,16 +55,42 @@
                                     <a href="{site.url}">Home</a>
                                 </li>
                                 <li class="{page.url.path.startsWith('/blog') ? 'active' : ''}">
-                                    <a href="{site.url('/blog')}">Blog</a>
+                                    <a href="{site.url('/blog')}">News</a>
                                 </li>
                                 <li class="{page.url.path.startsWith('/downloads') ? 'active' : ''}">
                                     <a href="{site.url('/downloads.html')}">Download</a>
                                 </li>
-                                <li class="{page.url.path.startsWith('/documentation.html') ? 'active' : ''}">
-                                    <a href="{site.url('/documentation.html')}">Documentation</a>
+                                <li class="dropdown {page.url.path.startsWith('/documentation') || page.url.path.startsWith('/undertow-docs') || page.url.path.startsWith('/javadoc') ? 'active' : ''}">
+                                    <a href="{site.url('/undertow-docs/latest/index.html')}" class="dropdown-toggle" data-toggle="dropdown">Documentation <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/undertow-docs/latest/index.html')}">Latest Guide</a></li>
+                                        <li><a href="{site.url('/javadoc/latest/index.html')}">Latest Javadoc (core)</a></li>
+                                        <li><a href="{site.url('/javadoc/undertow-ee/latest/index.html')}">Latest Javadoc (EE)</a></li>
+                                        <li class="divider"></li>
+                                        <li><a href="{site.url('/documentation.html')}">All Versions & Archives</a></li>
+                                    </ul>
                                 </li>
-                                <li class="{page.url.path.startsWith('/get-involved') ? 'active' : ''}">
-                                    <a href="{site.url('/get-involved.html')}">Get Involved</a>
+                                <li class="dropdown {page.url.path.startsWith('/contributing') || page.url.path.startsWith('/get-involved') ? 'active' : ''}">
+                                    <a href="{site.url('/contributing.html')}" class="dropdown-toggle" data-toggle="dropdown">Community <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/contributing.html')}">Contributing</a></li>
+                                        <li><a href="https://wildfly.zulipchat.com/#narrow/stream/174183-undertow" target="_blank">Zulip Chat</a></li>
+                                        <li><a href="https://groups.google.com/g/undertow-dev" target="_blank">Google Group</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown {page.url.path.startsWith('/security') || page.url.path.startsWith('/report-security-issue') ? 'active' : ''}">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Security <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/security.html')}">Security Advisories</a></li>
+                                        <li><a href="{site.url('/report-security-issue.html')}">Report Security Issue</a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">GitHub <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="https://github.com/undertow-io/undertow" target="_blank">undertow</a></li>
+                                        <li><a href="https://github.com/undertow-io/undertow-ee" target="_blank">undertow-ee</a></li>
+                                    </ul>
                                 </li>
                                 <li class="divider"></li>
                             </ul>
