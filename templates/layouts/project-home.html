@@ -13,9 +13,15 @@
 
         {#bundle /}
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
         <link href="https://static.jboss.org/theme/css/bootstrap-community/2.3.1.1/bootstrap-community.min.css" rel="stylesheet" media="screen">
         <script type="text/javascript" src="{site.url('/javascripts/highlight.pack.js')}"></script>
         <script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+        <script type="text/javascript" src="{site.url('/javascripts/code-copy.js')}"></script>
+        <script type="text/javascript" src="{site.url('/javascripts/feature-cards.js')}"></script>
 
         <link rel="shortcut icon" href="{site.url('images/undertow_icon_16px.png')}">
         <style>
@@ -36,7 +42,9 @@
                 <a id="tab" class="tabnav-closed" href="https://www.redhat.com">Red Hat</a>
             </div>
 
-            <div class="banner"></div>
+            <div class="banner">
+                <span class="banner-badge">A Commonhaus Foundation Project</span>
+            </div>
 
             <div class="navbar navbar-inverse" id="navbar-fix">
                 <div class="navbar-inner">

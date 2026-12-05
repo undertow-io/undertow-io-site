@@ -16,6 +16,7 @@ Undertow is a https://www.commonhaus.org/[Commonhaus Foundation] project and pow
 
 link:undertow-docs/latest/index.html[Get Started,role="btn btn-primary"] link:downloads.html[Download,role="btn"]
 
+[.features-grid]
 == Why Undertow
 
 Lightweight & High Performance::
