@@ -28,6 +28,7 @@
         </style>
 
         <script src="https://static.jboss.org/theme/js/libs/jquery/jquery-1.9.1.min.js"></script>
+        <script src="https://static.jboss.org/theme/js/libs/bootstrap-community/2.3.1.1/bootstrap-community.min.js"></script>
     </head>
     <body>
         <div class="container" id="content">
@@ -67,6 +68,13 @@
                                 </li>
                                 <li class="{page.url.path.startsWith('/contributing') ? 'active' : ''}">
                                     <a href="{site.url('/contributing.html')}">Contributing</a>
+                                </li>
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">GitHub <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="https://github.com/undertow-io/undertow" target="_blank">undertow</a></li>
+                                        <li><a href="https://github.com/undertow-io/undertow-ee" target="_blank">undertow-ee</a></li>
+                                    </ul>
                                 </li>
                                 <li class="divider"></li>
                             </ul>
