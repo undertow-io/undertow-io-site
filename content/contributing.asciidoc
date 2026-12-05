@@ -60,9 +60,11 @@ For servlet and websocket development, you'll need to work with the **undertow-e
 
 Different Undertow branches require specific JDK versions:
 
-* **Undertow 2.2.x**: JDK 8
-* **Undertow 2.3.x**: JDK 11
-* **Undertow 2.4.x**: JDK 17 or JDK 21
+* **Undertow 2.2.x**: JDK 8+
+* **Undertow 2.3.x**: JDK 11+
+* **Undertow 2.4.x**: JDK 17+ (JDK 21 recommended)
+* **undertow-ee 1.0.x** (Jakarta EE 10): JDK 17+
+* **undertow-ee 2.0.x** (Jakarta EE 11): JDK 17+
 
 Ensure `JAVA_HOME` points to a compatible JDK before running Maven. You can verify your Java version:
 
