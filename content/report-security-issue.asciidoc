@@ -12,7 +12,7 @@ If you discover a security vulnerability in Undertow, please send a single email
 * *CC:* Flavia Rainone (Project Lead) - frainone@ibm.com
 * *CC:* Richard Opalka (Maintainer) - ropalka@ibm.com
 
-+++<p><a href="mailto:secalert@redhat.com,security@wildfly.org?cc=frainone@ibm.com,ropalka@ibm.com&subject=Undertow%20Security%20Vulnerability%20Report" class="btn btn-primary btn-lg">Report a Security Vulnerability</a></p>+++
++++<p><a href="mailto:secalert@redhat.com,security@wildfly.org?cc=frainone@ibm.com,ropalka@ibm.com&subject=Undertow%20Security%20Vulnerability%20Report" class="btn btn-primary btn-lg">Open Pre-filled Security Email</a></p>+++
 
 This will ensure the bug is properly handled without causing unnecessary negative impacts for Undertow's user base.
 
