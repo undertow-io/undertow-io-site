@@ -46,8 +46,14 @@
   margin: 0;
 }
 
+/* Spacing between nav items via margin on li, not padding on a */
+.navbar .nav > li {
+  margin-right: 24px;
+}
+
+/* Remove horizontal padding so underline matches text width exactly */
 .navbar .nav > li > a {
-  padding: 8px 15px !important;
+  padding: 8px 0 !important;
   line-height: 20px;
   margin: 0;
 }
