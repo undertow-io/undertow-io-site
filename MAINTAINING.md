@@ -40,9 +40,9 @@ undertow-io-site/
 │       └── commonhaus-footer.html
 ├── public/                       # Static assets
 │   ├── undertow-docs/           # Documentation archives
-│   │   ├── latest -> undertow-docs-2.4.0  # Symlink to current version
-│   │   ├── undertow-docs-2.4.0/
-│   │   ├── undertow-docs-2.3.0/
+│   │   ├── latest -> undertow-docs-2.4  # Symlink to current version
+│   │   ├── undertow-docs-2.4/
+│   │   ├── undertow-docs-2.3/
 │   │   └── ...
 │   ├── javadoc/                 # Javadoc archives
 │   │   ├── latest -> 2.4.x      # Symlink to current version
@@ -133,7 +133,8 @@ When a new Undertow version is released, the documentation and Javadoc need to b
 1. **Generate and add documentation**:
    ```bash
    # Place generated docs in public/undertow-docs/
-   cp -r path/to/undertow-docs-X.Y.Z public/undertow-docs/
+   # Use Major.Minor format for directory names (e.g., 2.4, not 2.4.0)
+   cp -r path/to/undertow-docs-X.Y.Z public/undertow-docs/undertow-docs-X.Y/
    
    # Place Javadoc in public/javadoc/
    cp -r path/to/javadoc public/javadoc/X.Y.x/
@@ -152,7 +153,8 @@ When a new Undertow version is released, the documentation and Javadoc need to b
    - name: Copy Latest Docs & Javadocs (No Symlinks for GitHub Pages)
      run: |
        # Update these paths when releasing a new version
-       cp -r target/roq/undertow-docs/undertow-docs-X.Y.Z target/roq/undertow-docs/latest
+       # Note: Use Major.Minor format for docs (e.g., 2.4, not 2.4.0)
+       cp -r target/roq/undertow-docs/undertow-docs-X.Y target/roq/undertow-docs/latest
        cp -r target/roq/javadoc/X.Y.x target/roq/javadoc/latest
        cp -r target/roq/javadoc/undertow-ee/X.Y.x target/roq/javadoc/undertow-ee/latest
    ```
