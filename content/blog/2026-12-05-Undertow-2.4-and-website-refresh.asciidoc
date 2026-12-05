@@ -51,7 +51,16 @@ Only the core artifact is required. Add the `undertow-ee` artifacts if you need 
 <!-- Jakarta Servlet support (undertow-ee) -->
 <dependency>
     <groupId>io.undertow.ee</groupId>
-    <artifact
+    <artifactId>undertow-servlet</artifactId>
+    <version>2.0.3.Final</version> <!-- or 1.0.3.Final for Jakarta EE 10 -->
+</dependency>
+
+<!-- Jakarta WebSocket support (undertow-ee) -->
+<dependency>
+    <groupId>io.undertow.ee</groupId>
+    <artifactId>undertow-websockets</artifactId>
+    <version>2.0.3.Final</version> <!-- or 1.0.3.Final for Jakarta EE 10 -->
+</dependency>
 ----
 
 The programming model remains unchanged. `DeploymentInfo`, `Servlets`, `ServletExtension`, annotated and programmatic WebSocket endpoints, and the Java package names (`+io.undertow.servlet.*+`, `+io.undertow.websockets.jsr.*+`) remain exactly as before. Existing applications can move to the new artifacts with minimal effort. The primary change is in the Maven coordinates.
