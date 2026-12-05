@@ -12,7 +12,7 @@ Undertow is a lightweight, high-performance web server written in Java, providin
 
 Designed around a modular, composition-based architecture, Undertow lets you build anything from a minimal non-blocking handler chain to a full Jakarta Servlet container—or mix both in the same deployment. It is fully embeddable with a fluent builder API, giving your application complete lifecycle control.
 
-Undertow is a Commonhaus Foundation project and powers the web layer of WildFly and thousands of cloud-native Java microservices.
+Undertow is a https://www.commonhaus.org/[Commonhaus Foundation] project and powers the web layer of https://www.wildfly.org/[WildFly] and thousands of cloud-native Java microservices.
 
 == Why Undertow
 
