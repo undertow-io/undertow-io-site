@@ -26,8 +26,8 @@ jobs:
       - name: Copy Latest Docs & Javadocs (No Symlinks for GitHub Pages)
         run: |
           # Copy undertow-docs latest (GitHub Pages doesn't support symlinks)
-          cp -r target/roq/undertow-docs/undertow-docs-2.4.0 target/roq/undertow-docs/latest
-          echo "Created undertow-docs/latest (copy of 2.4.0)"
+          cp -r target/roq/undertow-docs/undertow-docs-2.4 target/roq/undertow-docs/latest
+          echo "Created undertow-docs/latest (copy of 2.4)"
 
           # Copy core javadoc latest
           cp -r target/roq/javadoc/2.4.x target/roq/javadoc/latest
