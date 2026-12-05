@@ -14,14 +14,14 @@ revision: 0.1
 Undertow 2.4 is the latest version, featuring a modular architecture with separate core and EE components.
 
 [.btn-group]
-link:undertow-docs/undertow-docs-2.4.0/index.html[Read Online,role="btn btn-primary"] link:javadoc/2.4.x/index.html[Core Javadoc,role="btn"] link:javadoc/undertow-ee/2.0.x/index.html[EE 2.0 Javadoc,role="btn"] link:undertow-docs/undertow-docs-2.4.0.zip[Download PDF,role="btn"]
+link:undertow-docs/undertow-docs-2.4/index.html[Read Online,role="btn btn-primary"] link:javadoc/2.4.x/index.html[Core Javadoc,role="btn"] link:javadoc/undertow-ee/2.0.x/index.html[EE 2.0 Javadoc,role="btn"] link:undertow-docs/undertow-docs-2.4.zip[Download PDF,role="btn"]
 
 *Undertow EE Documentation:*
 
 * link:javadoc/undertow-ee/2.0.x/index.html[Undertow EE 2.0.x Javadoc] - Jakarta EE 11 (Servlet 6.1, WebSocket 2.2)
 * link:javadoc/undertow-ee/1.0.x/index.html[Undertow EE 1.0.x Javadoc] - Jakarta EE 10 (Servlet 6.0, WebSocket 2.1)
 
-NOTE: Starting with Undertow 2.4, Jakarta Servlet and WebSocket implementations have been moved to the separate https://github.com/undertow-io/undertow-ee[undertow-ee] project.
+NOTE: Starting with Undertow 2.4, Jakarta Servlet and WebSocket implementations have been moved to the separate https://github.com/undertow-io/undertow-ee[Undertow EE] project.
 
 '''
 
@@ -34,15 +34,15 @@ The following versions are still maintained and receive security updates. For th
 |Version |Documentation |Javadoc |Offline |Status
 
 |2.3.x
-|link:undertow-docs/undertow-docs-2.3.0/index.html[Online Guide]
+|link:undertow-docs/undertow-docs-2.3/index.html[Online Guide]
 |link:javadoc/2.3.x/index.html[API Docs]
-|link:undertow-docs/undertow-docs-2.3.0.zip[Download]
+|link:undertow-docs/undertow-docs-2.3.zip[Download]
 |✓ Supported
 
 |2.2.x
-|link:undertow-docs/undertow-docs-2.2.0/index.html[Online Guide]
+|link:undertow-docs/undertow-docs-2.2/index.html[Online Guide]
 |link:javadoc/2.2.x/index.html[API Docs]
-|link:undertow-docs/undertow-docs-2.2.0.zip[Download]
+|link:undertow-docs/undertow-docs-2.2.zip[Download]
 |✓ Supported
 
 |2.1.x

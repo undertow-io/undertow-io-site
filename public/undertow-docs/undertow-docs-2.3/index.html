@@ -5,7 +5,7 @@
 <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 1.5.2">
-<meta name="author" content="Stuart Douglas (Project Founder)">
+<meta name="author" content="Stuart Douglas (Project Founder); Flavia Rainone (Project Lead)">
 <title>Undertow</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
@@ -506,7 +506,7 @@ table.CodeRay td.code>pre{padding:0}
 <div id="header">
 <h1>Undertow</h1>
 <div class="details">
-<span id="author" class="author">Stuart Douglas (Project Founder)</span><br>
+<span id="author" class="author">Stuart Douglas (Project Founder); Flavia Rainone (Project Lead)</span><br>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -515,6 +515,7 @@ table.CodeRay td.code>pre{padding:0}
 <ul class="sectlevel2">
 <li><a href="#introduction-to-undertow">Introduction to Undertow</a></li>
 <li><a href="#getting-undertow">Getting Undertow</a></li>
+<li><a href="#undertow-2-3-x-releases">Undertow 2.3.x Releases</a></li>
 </ul>
 </li>
 <li><a href="#undertow-core">Undertow Core</a>
@@ -568,11 +569,14 @@ table.CodeRay td.code>pre{padding:0}
 <li><a href="#reverse-proxy-handler">Reverse Proxy Handler</a></li>
 <li><a href="#rewrite-handler">Rewrite Handler</a></li>
 <li><a href="#set-attribute-handler">Set Attribute Handler</a></li>
+<li><a href="#set-error-handler">Set Error Handler</a></li>
+<li><a href="#samesite-cookie-handler">SameSite Cookie Handler</a></li>
 <li><a href="#secure-cookie-handler">Secure Cookie Handler</a></li>
 <li><a href="#ssl-headers-handler">SSL Headers Handler</a></li>
 <li><a href="#store-response-header">Store Response Header</a></li>
 <li><a href="#stuck-thread-detection-handler">Stuck Thread Detection Handler</a></li>
 <li><a href="#trace-handler">Trace Handler</a></li>
+<li><a href="#track-request-handler">Track Request Handler</a></li>
 <li><a href="#uncompress-handler">Uncompress Handler</a></li>
 <li><a href="#url-decoding-handler">URL Decoding Handler</a></li>
 <li><a href="#reverse-proxy">Reverse Proxy</a></li>
@@ -621,7 +625,7 @@ features are:</p>
 <p>Embeddable</p>
 </li>
 <li>
-<p>Servlet 4.0</p>
+<p>Jakarta Servlet 6.0</p>
 </li>
 <li>
 <p>Web Sockets</p>
@@ -667,18 +671,18 @@ then you already have Undertow.</p>
 </dd>
 <dt class="hdlist1">Servlet</dt>
 <dd>
-<p>Support for Servlet 4.0</p>
+<p>Support for Jakarta Servlet 6.0</p>
 </dd>
 <dt class="hdlist1">Websockets JSR</dt>
 <dd>
-<p>Support for the <em>Java API for Websockets (JSR-356)</em> standard</p>
+<p>Support for the <em>Jakarta WebSocket 2.1</em> standard (formerly known as JSR-356)</p>
 </dd>
 </dl>
 </div>
 <div class="paragraph">
 <p>In order to use Undertow in your maven projects just include the following section in your pom.xml, and set the <code>undertow.version</code>
 property to whatever version of Undertow you wish to use. Only the core artifact is required, if you are not using
-Servlet or JSR-356 then those artifacts are not required.</p>
+Servlet or Jakarta WebSocket then those artifacts are not required.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -721,7 +725,7 @@ which will need to be downloaded as well.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>JDK8 or higher</p>
+<p>JDK 11 or higher</p>
 </li>
 <li>
 <p>Maven 3.1</p>
@@ -767,6 +771,106 @@ just let the tests run the first time.
 </td>
 </tr>
 </table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="undertow-2-3-x-releases"><a class="anchor" href="#undertow-2-3-x-releases"></a>Undertow 2.3.x Releases</h3>
+<div class="paragraph">
+<p>This page lists the releases in the Undertow 2.3.x line. The 2.3.x line provides Jakarta EE 10 support
+(Jakarta Servlet 6.0 / Jakarta WebSocket 2.1) and requires JDK 11+.</p>
+</div>
+<div class="sect3">
+<h4 id="latest-release"><a class="anchor" href="#latest-release"></a>Latest Release</h4>
+<div class="paragraph">
+<p>The latest release in the 2.3.x line is <strong>2.3.27.Final</strong>, released on October 20, 2026.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
+    <span class="tag">&lt;groupId&gt;</span>io.undertow<span class="tag">&lt;/groupId&gt;</span>
+    <span class="tag">&lt;artifactId&gt;</span>undertow-core<span class="tag">&lt;/artifactId&gt;</span>
+    <span class="tag">&lt;version&gt;</span>2.3.27.Final<span class="tag">&lt;/version&gt;</span>
+<span class="tag">&lt;/dependency&gt;</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="recent-releases"><a class="anchor" href="#recent-releases"></a>Recent Releases</h4>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 33%;">
+<col style="width: 66%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Version</th>
+<th class="tableblock halign-left valign-top">Release Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.3.27.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">October 20, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.3.26.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">July 9, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.3.25.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">June 26, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.3.24.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">March 20, 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.3.23.Final</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">February 5, 2026</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="where-to-download"><a class="anchor" href="#where-to-download"></a>Where to Download</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Maven Central</dt>
+<dd>
+<p>Undertow artifacts are available from <a href="https://central.sonatype.com/artifact/io.undertow/undertow-core">Maven Central</a>.</p>
+</dd>
+<dt class="hdlist1">GitHub</dt>
+<dd>
+<p>Source code and release tags are available at <a href="https://github.com/undertow-io/undertow">GitHub</a>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect3">
+<h4 id="version-notes"><a class="anchor" href="#version-notes"></a>Version Notes</h4>
+<div class="paragraph">
+<p>The 2.3.x line provides:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Jakarta Servlet 6.0 support (jakarta.servlet namespace)</p>
+</li>
+<li>
+<p>Jakarta WebSocket 2.1 support (jakarta.websocket namespace)</p>
+</li>
+<li>
+<p>JDK 11+ compatibility</p>
+</li>
+<li>
+<p>Security updates and bug fixes</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For Java EE 8 applications with JDK 8, use Undertow 2.2.x. For Jakarta EE 11 applications or more flexible
+Jakarta EE version selection, use Undertow 2.4.x with the separate undertow-ee project.</p>
 </div>
 </div>
 </div>
@@ -1190,6 +1294,13 @@ is. If this is set url encoded characters will be decoded to the charset specifi
 This can cause security problems (link:http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0450) if a front end
 proxy does not perform the same decoding, and as a result this is disabled by default.</p>
 </dd>
+<dt class="hdlist1">DECODE_SLASH</dt>
+<dd>
+<p>Controls whether encoded slash characters (<code>%2F</code>) in the request path are decoded. If this option is set explicitly it
+takes precedence over <code>ALLOW_ENCODED_SLASH</code>. As with <code>ALLOW_ENCODED_SLASH</code>, decoding slashes can cause security problems
+if a front end proxy does not perform the same decoding (see
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0450">CVE-2007-0450</a>). Defaults to true.</p>
+</dd>
 <dt class="hdlist1">ALLOW_EQUALS_IN_COOKIE_VALUE</dt>
 <dd>
 <p>If this is true then Undertow will allow non-escaped equals characters in unquoted cookie values. Unquoted cookie
@@ -1242,6 +1353,11 @@ of a request are read, and finishes once all the headers have been parsed.</p>
 a performance impact, although it should not be noticeable in most cases. (The older name <code>ENABLE_CONNECTOR_STATISTICS</code>
 is deprecated in 2.0.x and is simply an alias for <code>ENABLE_STATISTICS</code>.)</p>
 </dd>
+<dt class="hdlist1">TRACK_ACTIVE_REQUESTS</dt>
+<dd>
+<p>If active request tracking should be enabled, allowing the requests currently being processed to be inspected. This has a
+slight performance impact and is only honoured if <code>ENABLE_STATISTICS</code> is also enabled. Defaults to false.</p>
+</dd>
 <dt class="hdlist1">BUFFER_PIPELINED_DATA</dt>
 <dd>
 <p>If the server should buffer pipelined requests, so that multiple pipelined requests can be written out in a single
@@ -1273,8 +1389,7 @@ false then requests that specify any other protocol will be rejected with a 400.
 </dd>
 <dt class="hdlist1">SSL_USER_CIPHER_SUITES_ORDER</dt>
 <dd>
-<p>If the <code>SSLEngine</code> should prefer the server&#8217;s cipher suite order rather than the client&#8217;s. Only applicable on JDK 8 and
-above.</p>
+<p>If the <code>SSLEngine</code> should prefer the server&#8217;s cipher suite order rather than the client&#8217;s.</p>
 </dd>
 <dt class="hdlist1">ALLOW_UNESCAPED_CHARACTERS_IN_URL</dt>
 <dd>
@@ -1285,6 +1400,12 @@ specification. This can be a security risk and is disabled by default.</p>
 <dd>
 <p>The endpoint identification algorithm to use for SSL connections. See
 <code>javax.net.ssl.SSLParameters.setEndpointIdentificationAlgorithm(String)</code>.</p>
+</dd>
+<dt class="hdlist1">SSL_SNI_HOSTNAME</dt>
+<dd>
+<p>Forces <code>UndertowXnioSsl</code> to use a specific name as the <code>javax.net.ssl.SNIHostName</code> for a client connection. If this is
+not set, the URL hostname is used when available. This is useful when connecting via IP address but an SNI hostname value
+is still required.</p>
 </dd>
 <dt class="hdlist1">SHUTDOWN_TIMEOUT</dt>
 <dd>
@@ -1307,18 +1428,12 @@ that are still executing. There is no timeout by default.</p>
 <p>The HTTP/2 connector requires the use of ALPN when running over SSL.</p>
 </div>
 <div class="paragraph">
-<p>As of Java 9 the JDK supports ALPN natively, however on previous JDKs different approaches need to be used.</p>
-</div>
-<div class="paragraph">
-<p>If you are using OpenJDK/Oracle JDK then Undertow contains a workaround that should allow ALPN to work out of the box.</p>
+<p>Undertow 2.3 requires JDK 11 or higher, and all supported JDKs provide native ALPN support, so ALPN works out of the box
+with the JDK SSL implementation.</p>
 </div>
 <div class="paragraph">
 <p>Alternatively you can use the <a href="https://github.com/wildfly/wildfly-openssl">Wildfly OpenSSL</a> project to provide ALPN,
-which should also perform better than the JDK SSL implementation.</p>
-</div>
-<div class="paragraph">
-<p>Another option is to use Jetty ALPN, however it is not recommended as it is no longer tested as part of the Undertow
-test suite. For more information see the <a href="http://eclipse.org/jetty/documentation/current/alpn-chapter.html">Jetty ALPN documentation</a>.</p>
+which may perform better than the JDK SSL implementation.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1402,8 +1517,7 @@ will initiate a HTTP/2 connection, and send back the response to the initial req
 support will be automatically added for all HTTP and HTTPS listeners.</p>
 </div>
 <div class="paragraph">
-<p>If JDK8 is in use then Undertow will use a reflection based implementation of ALPN that should work with OpenJDK/Oracle
-JDK. If JDK9+ is in use then Undertow will use the ALPN implementation provided by the JDK.</p>
+<p>Undertow uses the ALPN implementation provided natively by the JDK (Undertow 2.3 requires JDK 11 or higher).</p>
 </div>
 <div class="paragraph">
 <p>The following options are supported:</p>
@@ -1465,6 +1579,18 @@ be resumed until the queue drops to <code>QUEUED_FRAMES_LOW_WATER_MARK</code>. D
 <dt class="hdlist1">QUEUED_FRAMES_LOW_WATER_MARK</dt>
 <dd>
 <p>The point at which frame writes will resume after hitting the high water mark. Defaults to 10.</p>
+</dd>
+<dt class="hdlist1">MAX_RST_FRAMES_PER_WINDOW</dt>
+<dd>
+<p>The maximum number of HTTP/2 <code>RST_STREAM</code> frames the server will accept within <code>RST_FRAMES_TIME_WINDOW</code>. If more than
+this many are received during the window the server sends a <code>GO_AWAY</code> frame with error code 11 (<code>ENHANCE_YOUR_CALM</code>) and
+closes the connection. This mitigates the HTTP/2 "Rapid Reset" denial of service attack
+(<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-44487">CVE-2023-44487</a>). Defaults to 200.</p>
+</dd>
+<dt class="hdlist1">RST_FRAMES_TIME_WINDOW</dt>
+<dd>
+<p>The window of time, in milliseconds, over which received HTTP/2 <code>RST_STREAM</code> frames are counted against
+<code>MAX_RST_FRAMES_PER_WINDOW</code>. Defaults to 30000 (30 seconds).</p>
 </dd>
 </dl>
 </div>
@@ -1621,6 +1747,11 @@ The exception is available as an attachment under <code>ExceptionHandler.THROWAB
 <dd>
 <p>A handler that appends the configured JVM route to the session cookie value, created via <code>Handlers.jvmRoute()</code>. This is
 typically used for sticky session load balancing.</p>
+</dd>
+<dt class="hdlist1">Host Header</dt>
+<dd>
+<p>A handler that checks that the <code>Host</code> header is present and well formed, created via <code>Handlers.hostHeaderHandler()</code>.
+Requests with a missing, duplicated or malformed <code>Host</code> header are rejected.</p>
 </dd>
 </dl>
 </div>
@@ -2783,6 +2914,18 @@ a regex with a match group rather than a path template.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Match groups under number</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">request-larger-than</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">size: Long (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">True if the request content length is larger than the given size</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">request-smaller-than</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">size: Long (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">True if the request content length is smaller than the given size</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secure</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -3622,7 +3765,7 @@ for load balancers that support it.</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>A handler that will mark a request as secure. This means that <code>javax.servlet.ServletRequest#isSecure()</code>
+<p>A handler that will mark a request as secure. This means that <code>jakarta.servlet.ServletRequest#isSecure()</code>
 will return true, and the security layer will consider the request as being sent over a confidential
 channel.</p>
 </div>
@@ -4054,6 +4197,79 @@ that it will not end up on the restart handler before calling restart.</p>
 </div>
 </div>
 <div class="sect2">
+<h3 id="set-error-handler"><a class="anchor" href="#set-error-handler"></a>Set Error Handler</h3>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">set-error</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Class:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">io.undertow.server.handlers.SetErrorHandler</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parameters:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-code: Integer (required)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default Parameter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-code</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A handler that sets the specified response code on the exchange and then passes control to the next handler.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="samesite-cookie-handler"><a class="anchor" href="#samesite-cookie-handler"></a>SameSite Cookie Handler</h3>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">samesite-cookie</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Class:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">io.undertow.server.handlers.SameSiteCookieHandler</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parameters:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mode: String (required), cookie-pattern: String, case-sensitive: Boolean,
+enable-client-checker: Boolean, add-secure-for-none: Boolean</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default Parameter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mode</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A handler that will add the <code>SameSite</code> attribute to all cookies that match a pattern.
+If the pattern is omitted, it will add the attribute to all cookies. The value of
+the added attribute is specified by the <code>mode</code> parameter.</p>
+</div>
+<div class="paragraph">
+<p>If <code>mode</code> is <code>None</code> and add-secure-for-none is <code>true</code> or unspecified, a <code>Secure</code> attribute is also added
+to the cookie.</p>
+</div>
+<div class="paragraph">
+<p>By default, this handler checks if the client supports <code>SameSite=None</code> when mode is <code>None</code> (see
+<a href="https://www.chromium.org/updates/same-site/incompatible-clients" class="bare">https://www.chromium.org/updates/same-site/incompatible-clients</a>). If the client is not
+compatible, the attribute is not added. This check can be disabled by setting the <code>enable-client-checker</code>
+parameter to <code>false</code>.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="secure-cookie-handler"><a class="anchor" href="#secure-cookie-handler"></a>Secure Cookie Handler</h3>
 <table class="tableblock frame-all grid-all spread">
 <colgroup>
@@ -4234,6 +4450,38 @@ to complete.</p>
 </div>
 </div>
 <div class="sect2">
+<h3 id="track-request-handler"><a class="anchor" href="#track-request-handler"></a>Track Request Handler</h3>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">track-request</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Class:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">io.undertow.server.handlers.ActiveRequestTrackerHandler</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parameters:</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default Parameter</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A handler that tracks the requests that are currently being processed by the server, so that they can be inspected via
+the connector statistics. This is only honoured when statistics are enabled (see the <code>ENABLE_STATISTICS</code> and
+<code>TRACK_ACTIVE_REQUESTS</code> options).</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="uncompress-handler"><a class="anchor" href="#uncompress-handler"></a>Uncompress Handler</h3>
 <table class="tableblock frame-all grid-all spread">
 <colgroup>
@@ -4362,10 +4610,10 @@ connections to not count towards the backend connection limit.</p>
 which uses the Xnio Channel interface to provide access to the web socket at a low level.</p>
 </div>
 <div class="paragraph">
-<p>Most users will want a higher level interface than this, and to that end Undertow also provides a JSR-356
-implementation. This implementation is part of a separate jar, to use it you must make sure that you have the
-<code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> artifacts on your class path. Servlet support is required because the
-JSR-356 API is based on the Servlet API.</p>
+<p>Most users will want a higher level interface than this, and to that end Undertow also provides a Jakarta WebSocket
+(formerly JSR-356) implementation. This implementation is part of a separate jar, to use it you must make sure that you
+have the <code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> artifacts on your class path. Servlet support is required
+because the Jakarta WebSocket API is based on the Servlet API.</p>
 </div>
 <div class="paragraph">
 <p>For maven users the following snippet should be added to your pom.xml:</p>
@@ -4388,7 +4636,7 @@ JSR-356 API is based on the Servlet API.</p>
 <div class="sect3">
 <h4 id="the-core-websocket-api"><a class="anchor" href="#the-core-websocket-api"></a>The Core Websocket API</h4>
 <div class="paragraph">
-<p>The core API is provided by <code>undertow-core</code> and does not require the Servlet or JSR-356 artifacts. A websocket
+<p>The core API is provided by <code>undertow-core</code> and does not require the Servlet or Jakarta WebSocket artifacts. A websocket
 endpoint is created using the <code>io.undertow.Handlers.websocket(WebSocketConnectionCallback)</code> factory method, which
 returns a <code>WebSocketProtocolHandshakeHandler</code>. The handler performs the websocket handshake and then invokes the
 supplied <code>io.undertow.websockets.WebSocketConnectionCallback</code> once a connection has been established.</p>
@@ -4438,21 +4686,21 @@ server.start();</code></pre>
 </div>
 </div>
 <div class="sect3">
-<h4 id="the-jsr-356-api"><a class="anchor" href="#the-jsr-356-api"></a>The JSR-356 API</h4>
+<h4 id="the-jakarta-websocket-jsr-356-api"><a class="anchor" href="#the-jakarta-websocket-jsr-356-api"></a>The Jakarta WebSocket (JSR-356) API</h4>
 <div class="paragraph">
-<p>Most users will want to use the standard <em>Java API for WebSocket</em> (JSR-356) rather than the low level core API. This
-implementation lives in the <code>undertow-websockets-jsr</code> artifact and is built on top of Undertow&#8217;s Servlet support,
-so both <code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> must be on the class path.</p>
+<p>Most users will want to use the standard Jakarta WebSocket API (formerly <em>Java API for WebSocket</em>, JSR-356) rather than
+the low level core API. This implementation lives in the <code>undertow-websockets-jsr</code> artifact and is built on top of
+Undertow&#8217;s Servlet support, so both <code>undertow-servlet</code> and <code>undertow-websockets-jsr</code> must be on the class path.</p>
 </div>
 <div class="paragraph">
-<p>JSR-356 endpoints can be defined either by annotating a class with <code>javax.websocket.server.ServerEndpoint</code>, or
-programmatically by providing a <code>javax.websocket.server.ServerEndpointConfig</code>. An annotated endpoint looks like this:</p>
+<p>Jakarta WebSocket endpoints can be defined either by annotating a class with <code>jakarta.websocket.server.ServerEndpoint</code>, or
+programmatically by providing a <code>jakarta.websocket.server.ServerEndpointConfig</code>. An annotated endpoint looks like this:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">javax.websocket.OnMessage</span>;
-<span class="keyword">import</span> <span class="include">javax.websocket.Session</span>;
-<span class="keyword">import</span> <span class="include">javax.websocket.server.ServerEndpoint</span>;
+<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">jakarta.websocket.OnMessage</span>;
+<span class="keyword">import</span> <span class="include">jakarta.websocket.Session</span>;
+<span class="keyword">import</span> <span class="include">jakarta.websocket.server.ServerEndpoint</span>;
 
 <span class="annotation">@ServerEndpoint</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>)
 <span class="directive">public</span> <span class="type">class</span> <span class="class">ChatEndpoint</span> {
@@ -4665,7 +4913,7 @@ a servlet deployment before it is deployed, including wrapping the servlet handl
 <span class="keyword">import</span> <span class="include">io.undertow.servlet.ServletExtension</span>;
 <span class="keyword">import</span> <span class="include">io.undertow.servlet.api.DeploymentInfo</span>;
 
-<span class="keyword">import</span> <span class="include">javax.servlet.ServletContext</span>;
+<span class="keyword">import</span> <span class="include">jakarta.servlet.ServletContext</span>;
 
 <span class="directive">public</span> <span class="type">class</span> <span class="class">NonBlockingHandlerExtension</span> <span class="directive">implements</span> ServletExtension {
     <span class="annotation">@Override</span>
@@ -5568,7 +5816,10 @@ as an EJB singleton) and inject this object into your handler.</p>
 <p>Undertow 1.4 and earlier require Java 7 or later.</p>
 </div>
 <div class="paragraph">
-<p>Undertow 2.0 requires Java 8 or later.</p>
+<p>Undertow 2.0, 2.1 and 2.2 require Java 8 or later.</p>
+</div>
+<div class="paragraph">
+<p>Undertow 2.3 and later require Java 11 or later.</p>
 </div>
 </div>
 <div class="sect3">
@@ -5642,7 +5893,7 @@ might make different choices.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-04 16:59:50 -02:00
+Last updated 2026-12-05 17:28:32 -02:00
 </div>
 </div>
 </body>

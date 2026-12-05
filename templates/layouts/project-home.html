@@ -26,11 +26,9 @@
 
         <link rel="shortcut icon" href="{site.url('images/undertow_icon_16px.png')}">
         <style>
-            @media (min-width: 768px) {
-                .banner { background-image: url({site.url('/images/undertow_banner.png')}); }
-            }
-            @media (max-width: 767px) {
-                .banner { background-image: url({site.url('/images/undertow_icon_16px.png')}); }
+            .banner {
+                background-color: #111820;
+                background-image: url({site.url('/images/undertow_banner.png')});
             }
         </style>
 
@@ -39,12 +37,14 @@
     </head>
     <body>
         <div class="container" id="content">
-            <div class="dropup">
-                <a id="tab" class="tabnav-closed" href="https://www.redhat.com">Red Hat</a>
-            </div>
-
             <div class="banner">
-                <span class="banner-badge">A Commonhaus Foundation Project</span>
+                <a href="https://www.commonhaus.org/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="banner-badge"
+                   aria-label="A Commonhaus Foundation Project (opens in a new tab)">
+                    A Commonhaus Foundation Project
+                </a>
             </div>
 
             <div class="navbar navbar-inverse" id="navbar-fix">

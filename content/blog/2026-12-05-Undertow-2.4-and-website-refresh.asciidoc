@@ -1,23 +1,23 @@
 ---
 layout: project-blog
-title: "Project Update: Undertow 2.4, undertow-ee, Security Improvements, and a Refreshed Website"
+title: "Undertow Today: 2.4, Undertow EE, Security, and a Refreshed Website"
 author: Flavia Rainone
 email: frainone@ibm.com
 date: "2026-12-05"
 revision: "1.0"
 ---
 
-The Undertow project has had a busy year. We are pleased to announce the availability of *Undertow 2.4*, introduce the new *undertow-ee* project for Jakarta EE 10 and 11 support, and unveil a refreshed undertow.io website featuring updated documentation, online Javadocs, and dedicated security advisory resources.
+The Undertow website has received a significant refresh and is now back on an automated publishing pipeline, with up-to-date documentation, online Javadocs, downloads, and security resources across all maintained release lines.
+
+Since the site could not be updated when some of these changes originally landed, this is also a good opportunity to catch up on the project's recent evolution. In particular, we would like to highlight the Undertow 2.4 release line, the introduction of the new *Undertow EE* project for Jakarta EE 10 and 11 support, ongoing maintenance and security work across supported releases, and several improvements to the information and resources available on undertow.io.
 
 Undertow continues to serve as the web runtime foundation for production systems across the Java ecosystem and remains under active development and maintenance.
 
-Together, these updates represent our ongoing investment in keeping Undertow modern, secure, well-documented, and easier to adopt and operate.
-
-== Undertow and undertow-ee
+== The evolution of Undertow 2.4
 
 Up to and including Undertow 2.3, a single project shipped everything: the non-blocking server, the Servlet implementation, and the WebSocket implementation, all under the `io.undertow` groupId.
 
-With the *Undertow 2.4* release line, the Jakarta EE implementations now live in a separate project, https://github.com/undertow-io/undertow-ee[undertow-ee], published under the `io.undertow.ee` groupId.
+With the *Undertow 2.4* release line, the Jakarta EE implementations now live in a separate project, https://github.com/undertow-io/undertow-ee[Undertow EE], published under the `io.undertow.ee` groupId.
 
 The `undertow-core` artifact keeps its original coordinates and continues to provide the high-performance networking infrastructure at the heart of Undertow:
 
@@ -27,18 +27,18 @@ The non-blocking HTTP/1.1, HTTP/2, and AJP listeners, the handler-based architec
 undertow-ee (`io.undertow.ee`)::
 The Jakarta Servlet and Jakarta WebSocket implementations. The WebSocket artifact, formerly `undertow-websockets-jsr`, is now `undertow-websockets`. The Jakarta EE layer is versioned independently and runs on top of `undertow-core` 2.4.x.
 
-This structure allows Jakarta EE support to evolve independently while continuing to share the same underlying Undertow foundation. There are currently two active `undertow-ee` release lines:
+This structure allows Jakarta EE support to evolve independently while continuing to share the same underlying Undertow foundation. There are currently two active Undertow EE release lines:
 
 [frame="topbot",options="header"]
 |===
-| undertow-ee | Jakarta EE | Jakarta Servlet | Jakarta WebSocket | JDK
+| Undertow EE | Jakarta EE | Jakarta Servlet | Jakarta WebSocket | JDK
 | 1.0.x | Jakarta EE 10 | 6.0 | 2.1 | 17+
 | 2.0.x | Jakarta EE 11 | 6.1 | 2.2 | 17+
 |===
 
 == Using it
 
-Only the core artifact is required. Add the `undertow-ee` artifacts if you need Servlet or WebSocket support, choosing the version line that matches the Jakarta EE specification you target:
+Only the core artifact is required. Add the Undertow EE artifacts if you need Servlet or WebSocket support, choosing the version line that matches the Jakarta EE specification you target:
 
 [source,xml]
 ----
@@ -48,14 +48,14 @@ Only the core artifact is required. Add the `undertow-ee` artifacts if you need 
     <version>2.4.4.Final</version>
 </dependency>
 
-<!-- Jakarta Servlet support (undertow-ee) -->
+<!-- Jakarta Servlet support (Undertow EE) -->
 <dependency>
     <groupId>io.undertow.ee</groupId>
     <artifactId>undertow-servlet</artifactId>
     <version>2.0.3.Final</version> <!-- or 1.0.3.Final for Jakarta EE 10 -->
 </dependency>
 
-<!-- Jakarta WebSocket support (undertow-ee) -->
+<!-- Jakarta WebSocket support (Undertow EE) -->
 <dependency>
     <groupId>io.undertow.ee</groupId>
     <artifactId>undertow-websockets</artifactId>
@@ -90,17 +90,17 @@ The refresh also reflects Undertow's home within the Commonhaus Foundation and o
 
 Highlights include:
 
-* *Up-to-date Documentation and Javadocs:* The link:/documentation.html[documentation] page now hosts rebuilt reference guides and online Javadocs for Undertow 2.2, 2.3, and 2.4. For the first time, dedicated Javadocs are also available for `undertow-ee` 1.0.x and 2.0.x, cross-linked to the core APIs and available through stable `/latest/` URLs.
+* *Up-to-date Documentation and Javadocs:* The link:/documentation.html[documentation] page now hosts rebuilt reference guides and online Javadocs for Undertow 2.2, 2.3, and 2.4. For the first time, dedicated Javadocs are also available for Undertow EE 1.0.x and 2.0.x, cross-linked to the core APIs and available through stable `/latest/` URLs.
 * *Clearer Downloads and Examples:* The link:/downloads.html[downloads] page and homepage examples now provide copy-ready Maven coordinates and runnable examples for non-blocking handlers, Jakarta Servlet applications, and reverse proxy deployments.
 * *Security Resources:* Dedicated link:/security.html[Security Advisories] and link:/report-security-issue.html[Security Issue Reporting] pages make it easier to stay informed about security updates and report potential vulnerabilities responsibly.
 * *Community Hub:* The link:/community.html[Community] page now brings together our Zulip chat, Google Group, issue tracking, and contribution resources in a single place.
 
 == Looking ahead
 
-Whether you are building directly on Undertow, using Jakarta Servlet through `undertow-ee`, or continuing on an established release line, we hope these improvements make Undertow easier to adopt, operate, and maintain.
+Whether you are building directly on Undertow, using Jakarta Servlet through Undertow EE, or continuing on an established release line, we hope these improvements make Undertow easier to adopt, operate, and maintain.
 
 Thank you to everyone who has contributed code, reported issues, reviewed pull requests, improved documentation, participated in discussions, and helped shape the project.
 
-These updates are only part of the work completed across the project over the past year, and we look forward to sharing more in the near future.
+These updates are only part of the work completed across the project recently, and we look forward to sharing more in the near future.
 
 Happy coding!

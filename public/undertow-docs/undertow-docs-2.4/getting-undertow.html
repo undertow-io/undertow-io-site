@@ -5,7 +5,7 @@
 <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 1.5.2">
-<title>JSP</title>
+<title>Getting Undertow</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
 /* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
@@ -506,50 +506,179 @@ table.CodeRay td.code>pre{padding:0}
 </div>
 <div id="content">
 <div class="sect2">
-<h3 id="jsp"><a class="anchor" href="#jsp"></a>JSP</h3>
+<h3 id="getting-undertow"><a class="anchor" href="#getting-undertow"></a>Getting Undertow</h3>
 <div class="paragraph">
-<p>JSP can be used in Undertow through the use of the <a href="https://github.com/undertow-io/jastow">Jastow</a> project, which is
-a fork of Apache Jasper for use in Undertow (note that 'fork' is used very loosely here, it is basically just Jasper with
-its Tomcat dependencies removed).</p>
+<p>There are a few ways to get Undertow.</p>
+</div>
+<div class="sect3">
+<h4 id="wildfly"><a class="anchor" href="#wildfly"></a>Wildfly</h4>
+<div class="paragraph">
+<p>Since version 8.0 Undertow has been the web server component of <a href="http://wildfly.org">Wildfly</a>. If you are using Wildfly
+then you already have Undertow.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="maven"><a class="anchor" href="#maven"></a>Maven</h4>
+<div class="paragraph">
+<p>Undertow is built using maven, and is synced to maven central.</p>
 </div>
 <div class="paragraph">
-<p>Jasper provides all its functionality though a Servlet, as a result can be added to a standard Undertow servlet deployment
-by adding the JSP servlet to the '*.jsp' mapping.</p>
+<p>As of Undertow 2.4, the Jakarta EE implementations (Servlet and WebSocket) have been extracted from Undertow into
+a separate project, <strong>Undertow EE</strong>, published under the <code>io.undertow.ee</code> groupId. Undertow core itself (the non blocking
+handlers and the low level web socket API) remains under the <code>io.undertow</code> groupId.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Core</dt>
+<dd>
+<p><code>io.undertow:undertow-core</code> - Undertow core, which provides support for non blocking handlers and the low level
+web socket API.</p>
+</dd>
+<dt class="hdlist1">Servlet</dt>
+<dd>
+<p><code>io.undertow.ee:undertow-servlet</code> - Jakarta Servlet support (provided by the Undertow EE project).</p>
+</dd>
+<dt class="hdlist1">WebSockets</dt>
+<dd>
+<p><code>io.undertow.ee:undertow-websockets</code> - Jakarta WebSocket support (provided by the Undertow EE project).
+Formerly published as <code>undertow-websockets-jsr</code> under <code>io.undertow</code>.</p>
+</dd>
+</dl>
 </div>
 <div class="paragraph">
-<p>There are also some additional context parameters that JSP requires, and Jastow provides a helper class to set these up.</p>
+<p>The Undertow EE project is versioned independently of Undertow, and there are two active lines, each targeting a
+different Jakarta EE version. Both run on top of Undertow 2.4.x and require JDK 17:</p>
 </div>
+<table class="tableblock frame-topbot grid-all spread">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Undertow EE</th>
+<th class="tableblock halign-left valign-top">Jakarta EE</th>
+<th class="tableblock halign-left valign-top">Jakarta Servlet</th>
+<th class="tableblock halign-left valign-top">Jakarta WebSocket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jakarta EE 10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.0.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jakarta EE 11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2</p></td>
+</tr>
+</tbody>
+</table>
 <div class="paragraph">
-<p>An example of how to set up a JSP deployment is shown below:</p>
+<p>In order to use Undertow in your maven projects just include the following section in your pom.xml, setting the
+<code>undertow.version</code> property to the version of Undertow you wish to use, and the <code>undertow.ee.version</code> property to
+the version of Undertow EE you wish to use. Only the core artifact is required, if you are not using Servlet or Jakarta
+WebSocket then those artifacts are not required.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="directive">final</span> PathHandler servletPath = <span class="keyword">new</span> PathHandler();
-<span class="directive">final</span> ServletContainer container = ServletContainer.Factory.newInstance();
-
-DeploymentInfo builder = <span class="keyword">new</span> DeploymentInfo()
-        .setClassLoader(SimpleJspTestCase.class.getClassLoader())
-        .setContextPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/servletContext</span><span class="delimiter">&quot;</span></span>)
-        .setClassIntrospecter(TestClassIntrospector.INSTANCE)
-        .setDeploymentName(<span class="string"><span class="delimiter">&quot;</span><span class="content">servletContext.war</span><span class="delimiter">&quot;</span></span>)
-        .setResourceManager(<span class="keyword">new</span> TestResourceLoader(SimpleJspTestCase.class))
-        .addServlet(JspServletBuilder.createServlet(<span class="string"><span class="delimiter">&quot;</span><span class="content">Default Jsp Servlet</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">*.jsp</span><span class="delimiter">&quot;</span></span>));
-JspServletBuilder.setupDeployment(builder, <span class="keyword">new</span> <span class="predefined-type">HashMap</span>&lt;<span class="predefined-type">String</span>, JspPropertyGroup&gt;(), <span class="keyword">new</span> <span class="predefined-type">HashMap</span>&lt;<span class="predefined-type">String</span>, TagLibraryInfo&gt;(), <span class="keyword">new</span> MyInstanceManager());
-
-DeploymentManager manager = container.addDeployment(builder);
-manager.deploy();
-servletPath.addPrefixPath(builder.getContextPath(), manager.start());</code></pre>
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
+        <span class="tag">&lt;groupId&gt;</span>io.undertow<span class="tag">&lt;/groupId&gt;</span>
+        <span class="tag">&lt;artifactId&gt;</span>undertow-core<span class="tag">&lt;/artifactId&gt;</span>
+        <span class="tag">&lt;version&gt;</span>${undertow.version}<span class="tag">&lt;/version&gt;</span>
+<span class="tag">&lt;/dependency&gt;</span>
+<span class="tag">&lt;dependency&gt;</span>
+        <span class="tag">&lt;groupId&gt;</span>io.undertow.ee<span class="tag">&lt;/groupId&gt;</span>
+        <span class="tag">&lt;artifactId&gt;</span>undertow-servlet<span class="tag">&lt;/artifactId&gt;</span>
+        <span class="tag">&lt;version&gt;</span>${undertow.ee.version}<span class="tag">&lt;/version&gt;</span>
+<span class="tag">&lt;/dependency&gt;</span>
+<span class="tag">&lt;dependency&gt;</span>
+        <span class="tag">&lt;groupId&gt;</span>io.undertow.ee<span class="tag">&lt;/groupId&gt;</span>
+        <span class="tag">&lt;artifactId&gt;</span>undertow-websockets<span class="tag">&lt;/artifactId&gt;</span>
+        <span class="tag">&lt;version&gt;</span>${undertow.ee.version}<span class="tag">&lt;/version&gt;</span>
+<span class="tag">&lt;/dependency&gt;</span></code></pre>
 </div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="direct-download"><a class="anchor" href="#direct-download"></a>Direct Download</h4>
+<div class="paragraph">
+<p>Undertow can also be directly downloaded from the <a href="http://mvnrepository.com/search?q=io.undertow">maven repository</a>.</p>
 </div>
 <div class="paragraph">
-<p>Note that JSP tags are created using an instance of the Jasper <code>InstanceManager</code> interface. If you do not require injection
-into tags then this interface can simply create a new instance using reflection.</p>
+<p>Undertow depends on <a href="http://xnio.jboss.org">XNIO</a> and <a href="https://github.com/jboss-logging/jboss-logging">JBoss Logging</a>,
+which will need to be downloaded as well.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="build-it-yourself"><a class="anchor" href="#build-it-yourself"></a>Build it yourself</h4>
+<div class="paragraph">
+<p>In order to get the most up to date code you can build Undertow yourself.</p>
+</div>
+<div class="paragraph">
+<p><strong>Prerequisites</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>JDK 17 or higher</p>
+</li>
+<li>
+<p>Maven 3.1</p>
+</li>
+<li>
+<p>git</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Building Undertow is easy, just follow these steps:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Configure Maven</dt>
+<dd>
+<p>Follow the instructions <a href="https://developer.jboss.org/wiki/MavenGettingStarted-Users">here</a> to configure Maven to use
+the JBoss Maven repository.</p>
+</dd>
+<dt class="hdlist1">Clone the git repo</dt>
+<dd>
+<p><code>git clone <a href="https://github.com/undertow-io/undertow.git" class="bare">https://github.com/undertow-io/undertow.git</a></code></p>
+</dd>
+<dt class="hdlist1">Build Undertow</dt>
+<dd>
+<p><code>cd undertow &amp;&amp; mvn install</code></p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The build should run all tests and complete without errors.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+If you attempt to build with <code>-Dmaven.test.skip=true</code> for your initial build the build will fail, as the core test
+jar will not be built and the Servlet module has a test scoped dependency on this jar. Either use <code>-DskipTests</code>, or
+just let the tests run the first time.
+</td>
+</tr>
+</table>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-10-31 21:18:15 -02:00
+Last updated 2026-12-05 11:34:45 -02:00
 </div>
 </div>
 </body>

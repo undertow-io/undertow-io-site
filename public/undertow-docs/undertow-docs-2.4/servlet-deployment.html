@@ -5,7 +5,7 @@
 <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 1.5.2">
-<title>Bootstrapping Undertow</title>
+<title>Creating a Servlet Deployment</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
 /* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
@@ -506,163 +506,126 @@ table.CodeRay td.code>pre{padding:0}
 </div>
 <div id="content">
 <div class="sect2">
-<h3 id="bootstrapping-undertow"><a class="anchor" href="#bootstrapping-undertow"></a>Bootstrapping Undertow</h3>
-<div class="paragraph">
-<p>There are two ways to bootstrap Undertow. The first and most simple is to use the <code>io.undertow.Undertow</code> builder API.
-The second is to assemble a server using XNIO and the Undertow listener classes directly. This second approach requires
-more code, but gives more flexibility. It is anticipated that for most use cases the builder API will be sufficient.</p>
+<h3 id="creating-a-servlet-deployment"><a class="anchor" href="#creating-a-servlet-deployment"></a>Creating a Servlet Deployment</h3>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+As of Undertow 2.4, Jakarta Servlet support is provided by the separate <strong>Undertow EE</strong> project
+(<code>io.undertow.ee:undertow-servlet</code>) rather than by Undertow. The API described in this chapter is unchanged; only
+the Maven coordinates differ. See <a href="getting-undertow.html">Getting Undertow</a> for the coordinates and the available
+Undertow EE versions.
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
-<p>One thing that it is important to understand about Undertow is that there is not really any concept of an Undertow
-container. Undertow applications are assembled from multiple handler classes, and it is up to the embedding application
-to manage the lifecycle of all the these handlers. This was a deliberate design decision in order to give the embedding
-application as much control as possible. This is generally only an issue if you have handlers that hold resources that
-need to be cleaned up at server stop.</p>
-</div>
-<div class="sect3">
-<h4 id="the-builder-api"><a class="anchor" href="#the-builder-api"></a>The Builder API</h4>
-<div class="paragraph">
-<p>The builder API is accessed using the <code>io.undertow.Undertow</code> class. We will start by looking at a simple example:</p>
+<p>A simple example of how to create a Servlet deployment is the servlet example from the Undertow examples:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight nowrap"><code data-lang="java"><span class="keyword">import</span> <span class="include">io.undertow.Undertow</span>;
-<span class="keyword">import</span> <span class="include">io.undertow.server.HttpHandler</span>;
-<span class="keyword">import</span> <span class="include">io.undertow.server.HttpServerExchange</span>;
-<span class="keyword">import</span> <span class="include">io.undertow.util.Headers</span>;
+<pre class="CodeRay highlight nowrap"><code data-lang="java">DeploymentInfo servletBuilder = Servlets.deployment()
+        .setClassLoader(ServletServer.class.getClassLoader())
+        .setContextPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>)
+        .setDeploymentName(<span class="string"><span class="delimiter">&quot;</span><span class="content">test.war</span><span class="delimiter">&quot;</span></span>)
+        .addServlets(
+                Servlets.servlet(<span class="string"><span class="delimiter">&quot;</span><span class="content">MessageServlet</span><span class="delimiter">&quot;</span></span>, MessageServlet.class)
+                        .addInitParam(<span class="string"><span class="delimiter">&quot;</span><span class="content">message</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Hello World</span><span class="delimiter">&quot;</span></span>)
+                        .addMapping(<span class="string"><span class="delimiter">&quot;</span><span class="content">/*</span><span class="delimiter">&quot;</span></span>),
+                Servlets.servlet(<span class="string"><span class="delimiter">&quot;</span><span class="content">MyServlet</span><span class="delimiter">&quot;</span></span>, MessageServlet.class)
+                        .addInitParam(<span class="string"><span class="delimiter">&quot;</span><span class="content">message</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">MyServlet</span><span class="delimiter">&quot;</span></span>)
+                        .addMapping(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myservlet</span><span class="delimiter">&quot;</span></span>));
 
-<span class="directive">public</span> <span class="type">class</span> <span class="class">HelloWorldServer</span> {
+DeploymentManager manager = Servlets.defaultContainer().addDeployment(servletBuilder);
+manager.deploy();
+PathHandler path = Handlers.path(Handlers.redirect(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>))
+        .addPrefixPath(<span class="string"><span class="delimiter">&quot;</span><span class="content">/myapp</span><span class="delimiter">&quot;</span></span>, manager.start());
 
-    <span class="directive">public</span> <span class="directive">static</span> <span class="type">void</span> main(<span class="directive">final</span> <span class="predefined-type">String</span><span class="type">[]</span> args) {
-        Undertow server = Undertow.builder()
-                .addHttpListener(<span class="integer">8080</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
-                .setHandler(<span class="keyword">new</span> HttpHandler() {
-                    <span class="annotation">@Override</span>
-                    <span class="directive">public</span> <span class="type">void</span> handleRequest(<span class="directive">final</span> HttpServerExchange exchange) <span class="directive">throws</span> <span class="exception">Exception</span> {
-                        exchange.getResponseHeaders().put(Headers.CONTENT_TYPE, <span class="string"><span class="delimiter">&quot;</span><span class="content">text/plain</span><span class="delimiter">&quot;</span></span>);
-                        exchange.getResponseSender().send(<span class="string"><span class="delimiter">&quot;</span><span class="content">Hello World</span><span class="delimiter">&quot;</span></span>);
-                    }
-                }).build();
-        server.start();
-    }
-}</code></pre>
+Undertow server = Undertow.builder()
+        .addHttpListener(<span class="integer">8080</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+        .setHandler(path)
+        .build();
+server.start();</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The above example starts a simple server that returns 'Hello World' to all requests. The server will listen on the
-<code>localhost</code> address on port 8080 until the <code>server.stop()</code> method is called. When requests arrive they will be handled
-by the first (and only) handler in the handler chain, which in this case simply sets a header and writes some content
-(more information on handlers can be found in the <a href="undertow-handler-guide.html">handlers guide</a>).</p>
+<p>The basic process is to create a DeploymentInfo structure (this can be done use the <code>io.undertow.servlet.Servlets</code>
+utility method), add any Servlets and other information to this structure, and then deploy it to a Servlet container.</p>
 </div>
 <div class="paragraph">
-<p>The builder will try and pick sensible defaults for all performance related parameters such as number of threads and
-buffer sizes, however all these can be overridden directly using the builder. These options and their effects are
-detailed in the <a href="listeners.html">listeners guide</a>, and will not be repeated here.</p>
+<p>After this is deployed you can call the <code>start()</code> method on the <code>DeploymentManager</code> which returns a <code>HttpHandler</code> than
+can then be installed in an Undertow server handler chain.</p>
+</div>
+<div class="paragraph">
+<p>The <code>DeploymentInfo</code> structure has a lot of data, and most of it directly corresponds to data in web.xml so it will
+not be covered in this guide, instead this will focus on the elements that are Undertow specific.</p>
+</div>
+<div class="sect3">
+<h4 id="handler-chain-wrappers"><a class="anchor" href="#handler-chain-wrappers"></a>Handler Chain Wrappers</h4>
+<div class="paragraph">
+<p>Hander chain wrappers allow you to insert additional <code>HttpHandlers</code> into the Servlet chain, there are three methods that
+allow you to do this:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">addInitialHandlerChainWrapper()</dt>
+<dd>
+<p>This allows you to add a handler that is run before all other Servlet handlers. If
+this handler does not delegate to the next handler in the chain it can effectively bypass the Servlet deployment.</p>
+</dd>
+<dt class="hdlist1">addOuterHandlerChainWrapper()</dt>
+<dd>
+<p>This handler is run after the servlet request context has been setup, but before any
+other handlers.</p>
+</dd>
+<dt class="hdlist1">addInnerHandlerChainWrapper()</dt>
+<dd>
+<p>This handler is run after the security handlers, just before the request is dispatched to
+deployment code.</p>
+</dd>
+</dl>
 </div>
 </div>
 <div class="sect3">
-<h4 id="assembling-a-server-manually"><a class="anchor" href="#assembling-a-server-manually"></a>Assembling a Server Manually</h4>
+<h4 id="thread-setup-actions"><a class="anchor" href="#thread-setup-actions"></a>Thread Setup Actions</h4>
 <div class="paragraph">
-<p>If you do not want to use the builder API then there are a few steps that you need to follow to create a server:</p>
+<p>Thread setup actions can be added using the <code>addThreadSetupAction()</code> method, these actions will be run before a request
+is dispatched to a thread, so any thread local data can be setup.</p>
 </div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Create an XNIO Worker. This worker manages both the IO and Worker threads for the server.</p>
-</li>
-<li>
-<p>Create an XNIO SSL instance (optional, only required if HTTPS is in use)</p>
-</li>
-<li>
-<p>Create an instance of the relevant Undertow listener class</p>
-</li>
-<li>
-<p>Open a server socket using XNIO and set its accept listener</p>
-</li>
-</ol>
 </div>
+<div class="sect3">
+<h4 id="the-resource-manager"><a class="anchor" href="#the-resource-manager"></a>The Resource Manager</h4>
 <div class="paragraph">
-<p>The code for HTTP, HTTPS and AJP listeners is shown below:</p>
+<p>The <code>ResourceManager</code> is used by the default servlet to serve all static resources. By modifying the resource manager
+in use it is possible to pick where static resource are served from.</p>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight nowrap"><code data-lang="java">Xnio xnio = Xnio.getInstance();
-
-XnioWorker worker = xnio.createWorker(OptionMap.builder()
-        .set(Options.WORKER_IO_THREADS, ioThreads)
-        .set(Options.WORKER_TASK_CORE_THREADS, workerThreads)
-        .set(Options.WORKER_TASK_MAX_THREADS, workerThreads)
-        .set(Options.TCP_NODELAY, <span class="predefined-constant">true</span>)
-        .getMap());
-
-OptionMap socketOptions = OptionMap.builder()
-        .set(Options.WORKER_IO_THREADS, ioThreads)
-        .set(Options.TCP_NODELAY, <span class="predefined-constant">true</span>)
-        .set(Options.REUSE_ADDRESSES, <span class="predefined-constant">true</span>)
-        .getMap();
-
-ByteBufferPool buffers = <span class="keyword">new</span> DefaultByteBufferPool(<span class="predefined-constant">true</span>, bufferSize);
-
-
-<span class="keyword">if</span> (listener.type == ListenerType.AJP) {
-    AjpOpenListener openListener = <span class="keyword">new</span> AjpOpenListener(buffers, serverOptions);
-    openListener.setRootHandler(rootHandler);
-    ChannelListener&lt;AcceptingChannel&lt;StreamConnection&gt;&gt; acceptListener = ChannelListeners.openListenerAdapter(openListener);
-    AcceptingChannel&lt;? <span class="directive">extends</span> StreamConnection&gt; server = worker.createStreamConnectionServer(<span class="keyword">new</span> <span class="predefined-type">InetSocketAddress</span>(<span class="predefined-type">Inet4Address</span>.getByName(listener.host), listener.port), acceptListener, socketOptions);
-    server.resumeAccepts();
-} <span class="keyword">else</span> <span class="keyword">if</span> (listener.type == ListenerType.HTTP) {
-    HttpOpenListener openListener = <span class="keyword">new</span> HttpOpenListener(buffers, OptionMap.builder().set(UndertowOptions.BUFFER_PIPELINED_DATA, <span class="predefined-constant">true</span>).addAll(serverOptions).getMap());
-    openListener.setRootHandler(rootHandler);
-    ChannelListener&lt;AcceptingChannel&lt;StreamConnection&gt;&gt; acceptListener = ChannelListeners.openListenerAdapter(openListener);
-    AcceptingChannel&lt;? <span class="directive">extends</span> StreamConnection&gt; server = worker.createStreamConnectionServer(<span class="keyword">new</span> <span class="predefined-type">InetSocketAddress</span>(<span class="predefined-type">Inet4Address</span>.getByName(listener.host), listener.port), acceptListener, socketOptions);
-    server.resumeAccepts();
-} <span class="keyword">else</span> <span class="keyword">if</span> (listener.type == ListenerType.HTTPS){
-    HttpOpenListener openListener = <span class="keyword">new</span> HttpOpenListener(buffers, OptionMap.builder().set(UndertowOptions.BUFFER_PIPELINED_DATA, <span class="predefined-constant">true</span>).addAll(serverOptions).getMap());
-    openListener.setRootHandler(rootHandler);
-    ChannelListener&lt;AcceptingChannel&lt;StreamConnection&gt;&gt; acceptListener = ChannelListeners.openListenerAdapter(openListener);
-    XnioSsl xnioSsl;
-    <span class="keyword">if</span>(listener.sslContext != <span class="predefined-constant">null</span>) {
-        xnioSsl = <span class="keyword">new</span> UndertowXnioSsl(xnio, OptionMap.create(Options.USE_DIRECT_BUFFERS, <span class="predefined-constant">true</span>), listener.sslContext);
-    } <span class="keyword">else</span> {
-        xnioSsl = xnio.getSslProvider(listener.keyManagers, listener.trustManagers, OptionMap.create(Options.USE_DIRECT_BUFFERS, <span class="predefined-constant">true</span>));
-    }
-    AcceptingChannel &lt;SslConnection&gt; sslServer = xnioSsl.createSslConnectionServer(worker, <span class="keyword">new</span> <span class="predefined-type">InetSocketAddress</span>(<span class="predefined-type">Inet4Address</span>.getByName(listener.host), listener.port), (ChannelListener) acceptListener, socketOptions);
-    sslServer.resumeAccepts();
-}</code></pre>
 </div>
+<div class="sect3">
+<h4 id="authentication-mechanisms"><a class="anchor" href="#authentication-mechanisms"></a>Authentication Mechanisms</h4>
+<div class="paragraph">
+<p>The authentication mechanism to use is determined by the <code>LoginConfig</code> object. This maintains a list of mechanism names
+and the mechanisms will be tried in order.</p>
 </div>
 <div class="paragraph">
-<p>As you can see it is quite a bit more code than just using the builder, however it does provide some flexibility that
-the builder does not:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Complete control over all options</p>
-</li>
-<li>
-<p>Ability to use different buffer pools and workers for each listener</p>
-</li>
-<li>
-<p>XnioWorker instances can be shared between different server instances</p>
-</li>
-<li>
-<p>Buffer pools can be shared between different server instances</p>
-</li>
-<li>
-<p>Listeners can be given different root handlers</p>
-</li>
-</ul>
+<p>In addition to the built in mechanisms it is possible to add custom authentication mechanisms using the
+<code>addFirstAuthenticationMechanism()</code> <code>addLastAuthenticationMechanism()</code> and <code>addAuthenticationMechanism()</code> methods.</p>
 </div>
 <div class="paragraph">
-<p>In most cases this level of control is not necessary, and it is better to simply use the builder API.</p>
+<p>The first and last versions of this method will both add a mechanism and add it to the <code>LoginConfig</code> object,
+while the <code>addAuthenticationMechanism()</code> simply registers a factory for the given mechanism name. If you are trying
+to create a general purpose authentication mechanism via a Servlet extension this is the method you should use, as it
+means you can install your extension into a server for all deployments, and it will only be active for deployments
+where the user has specifically selected your mechanism name in web.xml.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-10-31 21:18:23 -02:00
+Last updated 2026-12-05 11:34:55 -02:00
 </div>
 </div>
 </body>
