@@ -1,14 +1,51 @@
 ---
 layout: project
-title: Contributing Guide
+title: Community
 link: contributing.html
 ---
 
-== Contributing to Undertow
+== Community
 
-Thank you for your interest in contributing to Undertow! This guide will help you get started with building, testing, and contributing to the project.
+Undertow is open source and developed on https://github.com/undertow-io[GitHub]. We welcome community participation and contributions!
 
-=== Project Structure
+=== Communication Channels
+
+==== Zulip Chat
+
+Join us on https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[Zulip chat] in the #undertow stream for real-time discussions, questions, and community support.
+
+==== Mailing Lists
+
+* **Undertow Dev Google Group**: https://groups.google.com/g/undertow-dev/[https://groups.google.com/g/undertow-dev/]
+* **Archived discussions** from the old undertow-dev mailing list are available http://lists.jboss.org/mailman/listinfo/undertow-dev[here]
+
+=== Reporting Issues
+
+==== Report a Bug or Feature Request
+
+Bug reports and feature requests can be submitted in the Undertow https://redhat.atlassian.net/browse/UNDERTOW[Jira project].
+
+To create a new issue, comment on an existing issue, or assign an issue to yourself, you'll need to first create a Jira account.
+
+**Important login note for Jira:**
+
+1. Create a free Atlassian account using a personal (non-corporate) email address
+2. After signing up, visit https://redhat.atlassian.net/jira/for-you to complete authentication with Red Hat Jira before attempting to create or comment on an issue (logging into a generic Atlassian account alone is not sufficient)
+3. If you still cannot create an issue or assign one to yourself, reach out in the https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[#undertow stream on WildFly Zulip] and a maintainer will help
+
+==== Good First Issues
+
+New to Undertow and want to contribute? Check out our https://redhat.atlassian.net/issues/?jql=project%20%3D%20UNDERTOW%20AND%20labels%20%3D%20good-first-issue[good-first-issue] tickets - these are carefully selected issues that are great for getting started.
+
+==== Report a Security Vulnerability
+
+If you discover a security vulnerability, please follow our link:/report-security-issue.html[security reporting guidelines].
+
+**Important:** Do not report security vulnerabilities in public spaces (Jira, GitHub issues, chat rooms, mailing lists). Use private email communication as described in our security policy.
+
+=== Contributing Code
+
+==== Project Structure
 
 The Undertow project is organized into multiple repositories:
 
@@ -17,9 +54,9 @@ The Undertow project is organized into multiple repositories:
 
 For servlet and websocket development, you'll need to work with the **undertow-ee** project, which provides the enterprise edition features built on top of the core Undertow HTTP server.
 
-=== Prerequisites
+==== Prerequisites
 
-==== Java Version
+===== Java Version
 
 Different Undertow branches require specific JDK versions:
 
@@ -36,7 +73,7 @@ java -version
 
 **Tip:** If you regularly switch between multiple Java versions on macOS or Linux, tools like https://sdkman.io/[SDKMAN!], https://github.com/jenv/jenv[jenv], or https://github.com/jdx/mise[mise] make it easy to install and switch JDKs locally. Windows users can manage JDKs through their IDE or use https://adoptium.net/[Eclipse Temurin] installers.
 
-==== Maven
+===== Maven
 
 Undertow uses Apache Maven for building. Ensure you have Maven 3.6 or later installed:
 
@@ -45,9 +82,9 @@ Undertow uses Apache Maven for building. Ensure you have Maven 3.6 or later inst
 mvn --version
 ----
 
-=== Building the Projects
+==== Building the Projects
 
-==== Building Core Undertow
+===== Building Core Undertow
 
 [source,bash]
 ----
@@ -68,7 +105,7 @@ mvn clean install -DskipTests
 mvn test
 ----
 
-==== Building Undertow EE
+===== Building Undertow EE
 
 For servlet and websocket development:
 
@@ -88,9 +125,9 @@ mvn clean install
 mvn test -Dtest=YourTestClass
 ----
 
-=== Running Examples and Tests
+==== Running Examples
 
-==== Running the Examples
+===== Running Core Examples
 
 The Undertow examples demonstrate various features:
 
@@ -100,7 +137,7 @@ cd examples
 mvn clean compile exec:java -Dexec.mainClass="io.undertow.examples.helloworld.HelloWorldServer"
 ----
 
-==== Running Servlet Examples with Undertow EE
+===== Running Servlet Examples with Undertow EE
 
 [source,bash]
 ----
@@ -109,21 +146,15 @@ mvn clean install
 # Check the examples directory for servlet-based samples
 ----
 
-=== Making Contributions
+==== Submitting Changes
 
-==== Before You Start
+===== Before You Start
 
 1. **Check existing issues**: Browse https://redhat.atlassian.net/browse/UNDERTOW[Jira] for existing issues or create a new one
 2. **Discuss your approach**: For significant changes, discuss your plans in the Jira ticket, on https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[Zulip chat], or in the https://groups.google.com/g/undertow-dev/[Google Group]
 3. **Look for good first issues**: New contributors should check https://redhat.atlassian.net/issues/?jql=project%20%3D%20UNDERTOW%20AND%20labels%20%3D%20good-first-issue[good-first-issue] tickets
 
-**Important login note for Jira:**
-
-* Create a free Atlassian account using a personal (non-corporate) email address
-* After signing up, visit https://redhat.atlassian.net/jira/for-you to complete authentication with Red Hat Jira before attempting to create or comment on an issue (logging into a generic Atlassian account alone is not sufficient)
-* If you still cannot create an issue or assign one to yourself, reach out in the https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[#undertow stream on WildFly Zulip] and a maintainer will help
-
-==== Fork and Clone
+===== Fork and Clone
 
 [source,bash]
 ----
@@ -137,7 +168,7 @@ cd undertow
 git remote add upstream https://github.com/undertow-io/undertow.git
 ----
 
-==== Making Changes
+===== Making Changes
 
 [source,bash]
 ----
@@ -160,7 +191,7 @@ git pull --rebase upstream main
 git push origin UNDERTOW-XXXX-my-fix
 ----
 
-==== Pull Request Guidelines
+===== Pull Request Guidelines
 
 Your pull request should:
 
@@ -181,12 +212,6 @@ For detailed PR review criteria and the development workflow, see:
 * **Project Lead**: Flavia Rainone (https://github.com/fl4via[@fl4via], frainone@ibm.com)
 * **Core Contributors**: Richard Opalka (https://github.com/ropalka[@ropalka], ropalka@ibm.com), Bartosz Baranowski (https://github.com/baranowb[@baranowb])
 * **Project Founder**: Stuart Douglas (https://github.com/stuartwdouglas[@stuartwdouglas])
-
-=== Getting Help
-
-* **Zulip Chat**: https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[#undertow stream]
-* **Google Group**: https://groups.google.com/g/undertow-dev/[undertow-dev]
-* **Jira**: https://redhat.atlassian.net/browse/UNDERTOW[Undertow project]
 
 === Code of Conduct
 
