@@ -203,12 +203,12 @@ pre .xml .cdata {
   opacity: 0.6;
 }
 
-/* Inline code */
+/* Inline code - light pill style for readability in body text */
 code:not(pre code) {
-  background: #334155;
-  color: #e2e8f0;
+  background-color: #f1f5f9;
+  color: #0f172a;
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 0.9em;
-  border: 1px solid #475569;
+  border: 1px solid #cbd5e1;
 }
