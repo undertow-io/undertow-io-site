@@ -1,0 +1,44 @@
+/*
+ * Banner Badge
+ * - Small, understated pill badge for "Proof of Life"
+ * - Positioned on right side of header banner for visual balance
+ */
+
+.banner {
+  position: relative;
+}
+
+.banner-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.banner-badge:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Responsive: adjust position on smaller screens */
+@media (max-width: 768px) {
+  .banner-badge {
+    position: static;
+    display: inline-block;
+    margin: 10px;
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+}
