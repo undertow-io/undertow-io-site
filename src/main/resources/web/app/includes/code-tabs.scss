@@ -1,0 +1,83 @@
+/*
+ * Code Tabs
+ * - Lightweight tabs for switching between code examples
+ * - Clean, modern design matching the overall aesthetic
+ */
+
+.code-tabs {
+  margin: 2rem 0;
+}
+
+.code-tabs-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  border-bottom: 2px solid #e1e8ed;
+}
+
+.code-tab-button {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: -2px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.code-tab-button:hover {
+  color: #3b5978;
+  background-color: rgba(59, 89, 120, 0.05);
+}
+
+.code-tab-button.active {
+  color: #3b5978;
+  border-bottom-color: #3b5978;
+  font-weight: 600;
+}
+
+.code-tab-content {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.code-tab-content.active {
+  display: block;
+}
+
+/* Ensure code blocks inside tabs have no extra top margin */
+.code-tab-content .listingblock {
+  margin-top: 0;
+}
+
+.code-tab-content pre {
+  margin-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .code-tabs-nav {
+    flex-wrap: wrap;
+  }
+
+  .code-tab-button {
+    font-size: 13px;
+    padding: 0.6rem 1rem;
+  }
+}

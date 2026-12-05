@@ -41,6 +41,17 @@ Production-ready reverse proxy and load-balancing handlers with connection pooli
 
 Build and start a non-blocking HTTP server in a few lines of Java:
 
+++++
+<div class="code-tabs">
+  <div class="code-tabs-nav">
+    <button class="code-tab-button active" data-tab="nonblocking">Non-Blocking Handler</button>
+    <button class="code-tab-button" data-tab="servlet">Jakarta Servlet</button>
+    <button class="code-tab-button" data-tab="proxy">Reverse Proxy</button>
+  </div>
+
+  <div class="code-tab-content active" id="tab-nonblocking">
+++++
+
 [source,java]
 ----
 public class HelloWorldServer {
@@ -57,3 +68,71 @@ public class HelloWorldServer {
     }
 }
 ----
+
+++++
+  </div>
+
+  <div class="code-tab-content" id="tab-servlet">
+++++
+
+[source,java]
+----
+@WebServlet("/hello")
+public class HelloServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        resp.setContentType("text/plain");
+        resp.getWriter().write("Hello from Jakarta Servlet");
+    }
+}
+
+// Deploy with embedded Servlet container
+DeploymentInfo deployment = Servlets.deployment()
+    .setClassLoader(HelloServlet.class.getClassLoader())
+    .setContextPath("/")
+    .setDeploymentName("hello.war")
+    .addServlets(Servlets.servlet("HelloServlet", HelloServlet.class)
+        .addMapping("/hello"));
+
+DeploymentManager manager = Servlets.defaultContainer().addDeployment(deployment);
+manager.deploy();
+
+Undertow server = Undertow.builder()
+    .addHttpListener(8080, "localhost")
+    .setHandler(manager.start())
+    .build();
+server.start();
+----
+
+++++
+  </div>
+
+  <div class="code-tab-content" id="tab-proxy">
+++++
+
+[source,java]
+----
+public class ReverseProxyServer {
+
+    public static void main(String[] args) throws Exception {
+        LoadBalancingProxyClient proxyClient = new LoadBalancingProxyClient()
+            .addHost(new URI("http://backend1:8080"))
+            .addHost(new URI("http://backend2:8080"));
+
+        Undertow server = Undertow.builder()
+            .addHttpListener(8080, "localhost")
+            .setHandler(ProxyHandler.builder()
+                .setProxyClient(proxyClient)
+                .build())
+            .build();
+        server.start();
+    }
+}
+----
+
+++++
+  </div>
+</div>
+++++

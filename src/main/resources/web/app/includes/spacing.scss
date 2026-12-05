@@ -31,6 +31,9 @@
 .navbar {
   margin-bottom: 2rem;
   min-height: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* Standard Bootstrap navbar stacking layer - prevent cards from overlapping */
 }
 
 /* Reduce navbar height to be more compact - override Bootstrap defaults */
