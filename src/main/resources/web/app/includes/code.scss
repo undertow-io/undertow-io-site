@@ -212,3 +212,24 @@ code:not(pre code) {
   font-size: 0.9em;
   border: 1px solid #cbd5e1;
 }
+
+/* Blog post fixes: prevent Bootstrap .tag badge collision and allow full code block height */
+
+/* 1. Prevent Bootstrap's .tag badge style from turning XML tags purple */
+pre code .tag,
+pre code .hljs-tag,
+pre code .nt {
+  background-color: transparent !important;
+  color: #7dd3fc !important; /* Clean light sky-blue for XML tags */
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+/* 2. Allow multi-line code blocks in blog posts to expand to their full height */
+.post-content pre,
+article pre,
+pre {
+  max-height: none !important;
+  overflow-x: auto;
+  overflow-y: visible !important;
+}
