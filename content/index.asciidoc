@@ -8,38 +8,31 @@ revision: 0.1
 
 == Undertow
 
-Undertow is a flexible performant web server written in java, providing both blocking and non-blocking API's based on NIO.
+Undertow is a lightweight, high-performance web server written in Java, providing both blocking and non-blocking APIs built on NIO.
 
-Undertow has a composition-based architecture that allows you to build a web server by combining small single purpose
-handlers. This design gives you the flexibility to choose between a full Jakarta EE servlet container, or a low-level non-blocking
-handler, to anything in between.
+Designed around a modular, composition-based architecture, Undertow lets you build anything from a minimal non-blocking handler chain to a full Jakarta Servlet container—or mix both in the same deployment. It is fully embeddable with a fluent builder API, giving your application complete lifecycle control.
 
-Undertow is designed to be fully embeddable, with easy-to-use fluent builder APIs. Undertow's lifecycle is completely
-controlled by the embedding application.
-
-Undertow is sponsored by JBoss and is the default web server in the https://github.com/wildfly/wildfly[WildFly Application Server].
+Undertow is a Commonhaus Foundation project and powers the web layer of WildFly and thousands of cloud-native Java microservices.
 
 == Why Undertow
 
-HTTP/2 Support::
-Undertow supports HTTP/2 out of the box, no overriding the boot class path required.
+Lightweight & High Performance::
+Built on XNIO with a minimal memory footprint and low-overhead handler chains, delivering high throughput without paying for features you don't use.
 
-HTTP Upgrade Support::
-Support for HTTP upgrade, to allow multiple protocols to be multiplexed over the HTTP port.
+Jakarta Servlet Support::
+Full support for modern Jakarta Servlet specifications (including embedded Servlet), with the unique ability to mix Servlets and native non-blocking handlers side by side.
 
-Web Socket Support::
-Undertow provides full support for Web Sockets, including Jakarta WebSocket (JSR-356) support.
+Composable Handler Architecture::
+Configure servers by chaining small, single-purpose HttpHandler components together—giving you complete control over routing, security, compression, and lifecycle.
 
-Jakarta Servlet::
-Undertow provides support for Jakarta Servlet, including support for embedded servlet. It is also possible to mix both
-Servlets and native undertow non-blocking handlers in the same deployment.
+Embeddable by Design::
+Embed Undertow in any JVM application or run it standalone in just a few lines of code using clean, fluent builder APIs.
 
-Embeddable::
-Undertow can be embedded in an application or run standalone with just a few lines of code.
+HTTP/2 & WebSockets::
+Native, out-of-the-box support for HTTP/2, HTTP Upgrade multiplexing, and full Jakarta WebSocket standards.
 
-Flexible::
-An Undertow server is configured by chaining handlers together. It is possible to add as much or as little functionality
-as you need, so you don't pay for what you are not using.
+Built-in Reverse Proxy::
+Production-ready reverse proxy and load-balancing handlers with connection pooling, health checks, and protocol bridging right out of the box.
 
 == Show me the code
 
