@@ -1,28 +1,87 @@
 /*
+ * Dark Slate Code Block Theme
+ * - Echoes header banner with dark slate background (#1e293b)
+ * - Improved contrast for syntax highlighting
+ * - Copy button integration
+ */
 
-Modern code block styling
-Based on original style from softwaremaniacs.org (c) Ivan Sagalaev <Maniac@SoftwareManiacs.Org>
-Updated with modern colors and improved contrast
-
-*/
-
-pre code {
-  display: block;
-  padding: 0;
-  background: #f6f8fa;
-  border: 1px solid #e1e4e8;
-  overflow-x: auto;
+/* Code block container with copy button wrapper */
+.listingblock {
+  position: relative;
+  margin: 2rem 0;
 }
 
+pre {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Force dark background on pre and code - override Bootstrap */
+pre,
+pre code {
+  display: block;
+  padding: 1.25rem;
+  background: #1b2836 !important;
+  background-color: #1b2836 !important;
+  border: 1px solid #2d3e50;
+  overflow-x: auto;
+  color: #e2e8f0 !important;
+  line-height: 1.6;
+}
+
+/* Brighten all code text including unhighlighted identifiers */
+.code-tabs-content pre code,
+.code-tab-content pre code,
+pre code {
+  color: #f1f5f9 !important;
+}
+
+/* Copy button - styled for dark surface */
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+  font-family: 'Inter', sans-serif;
+}
+
+.copy-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.copy-button:active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.copy-button.copied {
+  background: #0ea5e9;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+/* Dark theme syntax highlighting */
 pre code,
 pre .subst,
 pre .tag .title,
 pre .lisp .title,
 pre .clojure .built_in,
 pre .nginx .title {
-  color: black;
+  color: #e2e8f0;
 }
 
+/* Strings - cyan/teal */
 pre .string,
 pre .title,
 pre .constant,
@@ -30,7 +89,6 @@ pre .parent,
 pre .tag .value,
 pre .rules .value,
 pre .rules .value .number,
-pre .preprocessor,
 pre .ruby .symbol,
 pre .ruby .symbol .string,
 pre .aggregate,
@@ -43,23 +101,24 @@ pre .stream,
 pre .bash .variable,
 pre .apache .tag,
 pre .apache .cbracket,
-pre .tex .command,
 pre .tex .special,
 pre .erlang_repl .function_or_atom,
 pre .markdown .header {
-  color: #032f62;
+  color: #5eead4;
 }
 
+/* Comments - slate grey */
 pre .comment,
 pre .annotation,
 pre .template_comment,
 pre .diff .header,
 pre .chunk,
 pre .markdown .blockquote {
-  color: #6a737d;
+  color: #94a3b8;
   font-style: italic;
 }
 
+/* Numbers and literals - sky blue */
 pre .number,
 pre .date,
 pre .regexp,
@@ -70,12 +129,12 @@ pre .go .constant,
 pre .change,
 pre .markdown .bullet,
 pre .markdown .link_url {
-  color: #005cc5;
+  color: #7dd3fc;
 }
 
+/* Annotations and special - purple */
 pre .label,
 pre .javadoc,
-pre .ruby .string,
 pre .decorator,
 pre .filter .argument,
 pre .localvars,
@@ -97,29 +156,33 @@ pre .markdown .link_label,
 pre .vhdl .attribute,
 pre .clojure .attribute,
 pre .coffeescript .property {
-  color: #6f42c1;
+  color: #c084fc;
 }
 
+/* Keywords - orange/amber */
 pre .keyword,
 pre .id,
 pre .phpdoc,
-pre .title,
 pre .built_in,
-pre .aggregate,
 pre .css .tag,
 pre .javadoctag,
-pre .phpdoc,
 pre .yardoctag,
 pre .smalltalk .class,
 pre .winutils,
-pre .bash .variable,
 pre .apache .tag,
 pre .go .typename,
 pre .tex .command,
-pre .markdown .strong,
 pre .request,
 pre .status {
-  font-weight: bold;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+/* Class names and types - emerald */
+pre .title,
+pre .preprocessor {
+  color: #6ee7b7;
+  font-weight: 600;
 }
 
 pre .markdown .emphasis {
@@ -137,5 +200,15 @@ pre .xml .javascript,
 pre .xml .vbscript,
 pre .xml .css,
 pre .xml .cdata {
-  opacity: 0.5;
+  opacity: 0.6;
+}
+
+/* Inline code */
+code:not(pre code) {
+  background: #334155;
+  color: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+  border: 1px solid #475569;
 }
