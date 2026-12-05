@@ -1,0 +1,26 @@
+/*
+ * Table Styling Improvements
+ * - Left-align all table headers and cells for consistency
+ * - Remove default center alignment from AsciiDoc tables
+ */
+
+/* Left-align all table headers */
+table th {
+  text-align: left !important;
+}
+
+/* Ensure table cells are left-aligned (usually default but make explicit) */
+table td {
+  text-align: left;
+}
+
+/* Optional: improve table spacing and readability */
+table {
+  margin: 1.5rem 0;
+}
+
+table th,
+table td {
+  padding: 0.75rem;
+  vertical-align: top;
+}
