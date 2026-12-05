@@ -5,7 +5,7 @@
 <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 1.5.2">
-<title>Undertow.js</title>
+<title>Introduction to Undertow</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400">
 <style>
 /* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
@@ -506,461 +506,45 @@ table.CodeRay td.code>pre{padding:0}
 </div>
 <div id="content">
 <div class="sect2">
-<h3 id="undertow-js"><a class="anchor" href="#undertow-js"></a>Undertow.js</h3>
+<h3 id="introduction-to-undertow"><a class="anchor" href="#introduction-to-undertow"></a>Introduction to Undertow</h3>
 <div class="paragraph">
-<p>Undertow.js is a standalone project that makes it easy to write server side Javascript with Undertow. It supports the
-following:</p>
+<p>Undertow is a web server designed to be used for both blocking and non-blocking tasks. Some of its main
+features are:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Java EE integration, including dependency injection</p>
+<p>High Performance</p>
 </li>
 <li>
-<p>REST</p>
+<p>Embeddable</p>
 </li>
 <li>
-<p>Templates</p>
+<p>Jakarta Servlet 6.0 / 6.1 (provided by the separate Undertow EE project)</p>
 </li>
 <li>
-<p>Declarative security</p>
+<p>Web Sockets</p>
 </li>
 <li>
-<p>Filters</p>
-</li>
-<li>
-<p>Websockets</p>
-</li>
-<li>
-<p>Hot reload</p>
-</li>
-<li>
-<p>JDBC</p>
+<p>Reverse Proxy</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The functionality is intended to be used as part of a Servlet deployment. It is designed to make it easy to mix Javascript
-and Java EE backend functionality, allowing you to quickly create a front end in Javascript while still using Java EE for
-all the heavy lifting.</p>
+<p>There are two main ways that Undertow can be used, either by directly embedding it in your code, or as part of the
+<a href="http://wildfly.org">Wildfly Application Server</a>. This guide mostly focuses on the embedded API&#8217;s, although a lot
+of the content is still relevant if you are using Wildfly, it is just that the relevant functionality will generally
+be exposed via XML configuration rather than programatic configuration.</p>
 </div>
 <div class="paragraph">
-<p>An overview of the functionality can be found at <a href="http://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/" class="bare">http://wildfly.org/news/2015/08/10/Javascript-Support-In-Wildfly/</a>.
-Some simple examples can be found at <a href="https://github.com/stuartwdouglas/undertow.js-examples" class="bare">https://github.com/stuartwdouglas/undertow.js-examples</a>.</p>
-</div>
-<div class="sect3">
-<h4 id="getting-started"><a class="anchor" href="#getting-started"></a>Getting Started</h4>
-<div class="paragraph">
-<p>First you need to include the latest Undertow.js in your application. If you are using Wildfly 10 this is not necessary,
-as Wildfly 10 provides this functionality out of the box. If you are using maven you can include the following in your
-<code>pom.xml</code> :</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
-        <span class="tag">&lt;groupId&gt;</span>io.undertow.js<span class="tag">&lt;/groupId&gt;</span>
-        <span class="tag">&lt;artifactId&gt;</span>undertow-js<span class="tag">&lt;/artifactId&gt;</span>
-        <span class="tag">&lt;version&gt;</span>1.0.0.Alpha3<span class="tag">&lt;/version&gt;</span>
-<span class="tag">&lt;/dependency&gt;</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Otherwise you can download the jars from <a href="http://mvnrepository.com/artifact/io.undertow.js/undertow-js" class="bare">http://mvnrepository.com/artifact/io.undertow.js/undertow-js</a>.</p>
-</div>
-<div class="paragraph">
-<p>Once you have Undertow.js you need to tell it where to find your javascript files.
-To do this we create a file <code>WEB-INF/undertow-scripts.conf</code>. In this file you list your server side JavaScript files,
-one per line. These files will be executed in the order specified.</p>
-</div>
-<div class="paragraph">
-<p>Note that even though the server JavaScript files are located in the web context, the JavaScript integration will
-not allow them to be served. If a user requests a server side JS file a 404 will be returned instead.</p>
-</div>
-<div class="paragraph">
-<p>We can now create a simple endpoint. Create a javascript file, add it to <code>undertow-scripts.conf</code> and add the following
-contents:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>
-    .onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/hello</span><span class="delimiter">&quot;</span></span>,
-        {<span class="key">headers</span>: {<span class="key"><span class="delimiter">&quot;</span><span class="content">content-type</span><span class="delimiter">&quot;</span></span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">text/plain</span><span class="delimiter">&quot;</span></span>}},
-        [<span class="keyword">function</span> (<span class="predefined">$exchange</span>) {
-            <span class="keyword">return</span> <span class="string"><span class="delimiter">&quot;</span><span class="content">Hello World</span><span class="delimiter">&quot;</span></span>;
-        }])</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Accessing the <code>/hello</code> path inside your deployment should now return a 'Hello World' response. Note that this path is
-relative to the context root, so if your deployment is <code>example.war</code> and your server is running on port 8080 the handler
-will be installed at <code><a href="http://localhost:8080/example/hello" class="bare">http://localhost:8080/example/hello</a></code>.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="basic-concepts"><a class="anchor" href="#basic-concepts"></a>Basic concepts</h4>
-<div class="paragraph">
-<p>The $undertow global provides the main functionality of an Undertow.js application. When your scripts are executed they
-invoke methods on this object to register HTTP and Websocket handlers. Incoming requests for the application will be
-checked against these handlers, and if they match the relevant javascript will be run to handle the request. If there
-is no matches the request is forwarded to the Servlet container as normal.</p>
-</div>
-<div class="paragraph">
-<p>If a file is modified and hot deployment is enabled the Nashorn engine is discarded, a new engine is created and all scripts
-are executed again to re-set up the handlers.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="http-endpoints"><a class="anchor" href="#http-endpoints"></a>HTTP Endpoints</h4>
-<div class="paragraph">
-<p>To register a handler for a HTTP endpoint you can use one of the following methods</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>onGet</code></p>
-</li>
-<li>
-<p><code>onPost</code></p>
-</li>
-<li>
-<p><code>onPut</code></p>
-</li>
-<li>
-<p><code>onDelete</code></p>
-</li>
-<li>
-<p><code>onRequest</code></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p><code>onRequest</code> takes the method name as a first parameter, otherwise its usage is the same as the others. These methods can
-accept a variable number of parameters.</p>
-</div>
-<div class="paragraph">
-<p>Note that all methods on <code>$undertow</code> are fluent, they return the same object so they can be chained together.</p>
-</div>
-<div class="paragraph">
-<p>There are a number of different forms that can be used to invoke these methods, they are all covered below.</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, <span class="keyword">function</span>(<span class="predefined">$exchange</span>) {...})
-<span class="predefined">$undertow</span>.onRequest(<span class="string"><span class="delimiter">&quot;</span><span class="content">GET</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, <span class="keyword">function</span>(<span class="predefined">$exchange</span>) {...})
-
-<span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, [<span class="keyword">function</span>(<span class="predefined">$exchange</span>) {...}])
-<span class="predefined">$undertow</span>.onRequest(<span class="string"><span class="delimiter">&quot;</span><span class="content">GET</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, [<span class="keyword">function</span>(<span class="predefined">$exchange</span>) {...}])</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This is the simplest usage, which consists of a path and a handler function to register under this path. Both the usages
-shown above are identical. Future examples will not show the <code>onRequest</code> version, as with the exception of the method name
-it is identical.</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, [<span class="string"><span class="delimiter">'</span><span class="content">cdi:myBean</span><span class="delimiter">'</span></span>, <span class="keyword">function</span>(<span class="predefined">$exchange</span>, myBean) {...}])</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>The example above shows the use of dependency injection. If a list is passed as the last argument instead of a function
-then it is assumed to be a dependency injection list. It should consist of dependency names, followed by the handler
-function as the last element in the list. When the handler is invoked these items will be resolved, and passed into the
-method as parameters. The process is covered in more detail later.</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path/{name}</span><span class="delimiter">&quot;</span></span>, <span class="keyword">function</span>(<span class="predefined">$exchange</span>) {...})</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This example shoes the use a of path template instead of a hard coded path. The path parameter <code>name</code> can be accessed
-using the syntax <code>$exchange.params('name')</code>.</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, {headers={<span class="key"><span class="delimiter">'</span><span class="content">Content-Type</span><span class="delimiter">'</span></span>: <span class="string"><span class="delimiter">'</span><span class="content">text/plain</span><span class="delimiter">'</span></span>}}, <span class="keyword">function</span>(<span class="predefined">$exchange</span>) {...})</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This usage includes an extra parameter, the metadata map. The usage of this is covered in more detail in the relevant
-sections, however the allowed values in this map are as follows:</p>
-</div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">template</dt>
-<dd>
-<p>A template that should be applied using the data that is returned from the handler function.</p>
-</dd>
-<dt class="hdlist1">template_type</dt>
-<dd>
-<p>The template engine that should be used to render the template.</p>
-</dd>
-<dt class="hdlist1">headers</dt>
-<dd>
-<p>A map of response headers to add to the response.</p>
-</dd>
-<dt class="hdlist1">predicate</dt>
-<dd>
-<p>An Undertow predicate string that determines if this handler should actually be executed.</p>
-</dd>
-<dt class="hdlist1">roles_allowed</dt>
-<dd>
-<p>A list of roles that are allowed to access this handler. This uses the security configuration of the servlet deployment.</p>
-</dd>
-</dl>
-</div>
-<div class="paragraph">
-<p>It is possible to set default values for all of these values using the <code>$undertow.setDefault()</code> method. For example to
-set a content type header for all handlers you would do <code>$undertow.setDefault('headers', {'Content-Type': application/json})</code>.
-These defaults only take effect if the corresponding metadata item is not set on the handler.</p>
-</div>
-<div class="paragraph">
-<p>Handler functions can return a value. How this value is interpreted depends on the handler and what is returned. If
-the <code>template</code> parameter is specified in the metadata map then this return value is used as the data object for the template.
-Otherwise if the return value is a string it is sent to the client as the entity body, otherwise the return value will
-be converted into JSON using JSON.stringify() and the resulting JSON sent to the client.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="the-exchange-object"><a class="anchor" href="#the-exchange-object"></a>The exchange object</h4>
-<div class="paragraph">
-<p>The first parameter of any handler is the exchange object. This object is a wrapper around the Undertow <code>HttpServerExchange</code>,
-that makes it easier to use if from within Javascript. If you want to access the actual underlying object for whatever
-reason you can do so with the <code>$underlying</code> property (this applies to all wrapper objects used by Undertow.js, if the
-wrapper does not meet your needs you can get the underlying java object and invoke it directly).</p>
-</div>
-<div class="paragraph">
-<p>The exchange object provides the following methods:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$exchange</span>.requestHeaders(<span class="string"><span class="delimiter">'</span><span class="content">User-Agent</span><span class="delimiter">'</span></span>);             <span class="comment">//gets the user agent request header</span>
-<span class="predefined">$exchange</span>.requestHeaders(<span class="string"><span class="delimiter">'</span><span class="content">User-Agent</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">foo 1.0</span><span class="delimiter">'</span></span>);  <span class="comment">//sets the user agent request header</span>
-<span class="predefined">$exchange</span>.requestHeaders();                         <span class="comment">//get the request headers map</span>
-
-<span class="predefined">$exchange</span>.responseHeaders(<span class="string"><span class="delimiter">'</span><span class="content">Content-Length</span><span class="delimiter">'</span></span>);        <span class="comment">//gets the content-length response header</span>
-<span class="predefined">$exchange</span>.responseHeaders(<span class="string"><span class="delimiter">'</span><span class="content">Content-Length</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">100</span><span class="delimiter">'</span></span>); <span class="comment">//sets the content length response header</span>
-<span class="predefined">$exchange</span>.responseHeaders();                        <span class="comment">//gets the response header map</span>
-
-<span class="predefined">$exchange</span>.send(<span class="string"><span class="delimiter">&quot;</span><span class="content">data</span><span class="delimiter">&quot;</span></span>);                             <span class="comment">//sends the given string as the response body, and ends the exchange when done</span>
-<span class="predefined">$exchange</span>.send(<span class="integer">404</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">not found</span><span class="delimiter">&quot;</span></span>);                   <span class="comment">//sets the given response code, and sends the response body, ending the exchange when done</span>
-
-<span class="predefined">$exchange</span>.redirect(<span class="string"><span class="delimiter">&quot;</span><span class="content">http://www.example.org/index.php</span><span class="delimiter">&quot;</span></span>); <span class="comment">//redirects to the given location</span>
-
-<span class="predefined">$exchange</span>.status();                                 <span class="comment">//returns the current status code</span>
-<span class="predefined">$exchange</span>.status(<span class="integer">404</span>);                              <span class="comment">//sets the current status code</span>
-
-<span class="predefined">$exchange</span>.endExchange();                            <span class="comment">//ends the current exchange</span>
-
-<span class="predefined">$exchange</span>.param(<span class="string"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>);                            <span class="comment">//gets the first query or path parameter with the specified name</span>
-
-<span class="predefined">$exchange</span>.params(<span class="string"><span class="delimiter">&quot;</span><span class="content">names</span><span class="delimiter">&quot;</span></span>);                          <span class="comment">//gets a list of the query or path parameters with the specified name</span>
-
-<span class="predefined">$exchange</span>.session();                                <span class="comment">//returns the servlet HTTPSession object</span>
-<span class="predefined">$exchange</span>.request();                                <span class="comment">//returns the servlet request object</span>
-<span class="predefined">$exchange</span>.response();                               <span class="comment">//returns the servlet response object</span></code></pre>
-</div>
-</div>
-</div>
-<div class="sect3">
-<h4 id="injection"><a class="anchor" href="#injection"></a>Injection</h4>
-<div class="paragraph">
-<p>As shown above Undertow.js supports injection into handler functions. To perform an injection pass the name of the injection
-in a list with the handler function, as shown below:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, [<span class="string"><span class="delimiter">'</span><span class="content">$entity:json</span><span class="delimiter">'</span></span>, <span class="keyword">function</span>(<span class="predefined">$exchange</span>, entity) {...}])</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>The injection mechanism is pluggable, and in general injections follow the form <code>type:name</code>. The following injection types
-are supported out of the box:</p>
-</div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">$entity</dt>
-<dd>
-<p>This allows you to inject the request body. It supports the types <code>string</code>, <code>json</code> and <code>form</code>. <code>$entity:string</code> will inject
-the entity as a string, <code>$entity:json</code> will parse the entity as JSON and deliver it as a JavaScript object, and <code>$entity:form</code>
-will inject form encoded (or multipart) data.</p>
-</dd>
-<dt class="hdlist1">jndi</dt>
-<dd>
-<p>This will inject whatever object is at the specified JNDI location. For example <code>jndi:java:jboss/datasources/ExampleDS</code> will
-inject the Wildfly default datasource (actually it will inject a javascript wrapper of the datasource, more on that later).</p>
-</dd>
-<dt class="hdlist1">cdi</dt>
-<dd>
-<p>This will inject a <code>@Named</code> CDI bean with the given name.</p>
-</dd>
-</dl>
-</div>
-<div class="paragraph">
-<p>It is possible to create aliases for commonly used injections. You can do this by calling the <code>$undertow.alias()</code> function,
-for example:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.alias(<span class="string"><span class="delimiter">&quot;</span><span class="content">ds</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">jndi:java:jboss/datasources/ExampleDS</span><span class="delimiter">&quot;</span></span>);</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Note that alises can not have a type specifier.</p>
-</div>
-<div class="paragraph">
-<p>Note that this injection support is pluggable, and can be extended by implementing <code>io.undertow.js.InjectionProvider</code>,
-and adding the implementing class to <code>META-INF/services/io.undertow.js.InjectionProvider</code>.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="wrapper-objects-and-jdbc"><a class="anchor" href="#wrapper-objects-and-jdbc"></a>Wrapper Objects and JDBC</h4>
-<div class="paragraph">
-<p>When injecting JDBC data sources Undertow does not inject the actual datasource, but a JavaScript wrapper object.
-To get the underlying data source you can refer to the wrappers <code>$underlying</code> property.</p>
-</div>
-<div class="paragraph">
-<p>The wrapper object has the following methods:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript">ds.query(<span class="string"><span class="delimiter">&quot;</span><span class="content">UPDATE ...</span><span class="delimiter">&quot;</span></span>);             <span class="comment">//executes a query, and returns the number of rows affected</span>
-ds.select(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT * from ...</span><span class="delimiter">&quot;</span></span>);     <span class="comment">//executes a select query, and returns an array of maps as the result</span>
-ds.selectOne(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT * from ...</span><span class="delimiter">&quot;</span></span>);  <span class="comment">//executes a select query, and a single map as the result</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Note that this wrapper mechanism is pluggable, and can be extended by adding a function to the $undertow.injection_wrappers
-array. This function takes the original object and returns the wrapped result.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="wrappers-filters"><a class="anchor" href="#wrappers-filters"></a>Wrappers (Filters)</h4>
-<div class="paragraph">
-<p>It is possible to register 'wrappers', which act similarly to a Servlet Filter. These can intercept requests before they
-reach a handler, allowing you to apply cross cutting logic such as transactions or logging. Note that these wrappers only
-apply to javascript handlers, if a request is not targeted at a handler they will not be invoked.</p>
-</div>
-<div class="paragraph">
-<p>To register a wrapper you call the <code>$undertow.wrapper()</code> function as follows:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.wrapper(<span class="string"><span class="delimiter">&quot;</span><span class="content">path-suffix['.html']</span><span class="delimiter">&quot;</span></span>, [<span class="string"><span class="delimiter">&quot;</span><span class="content">cdi:myBean</span><span class="delimiter">&quot;</span></span>,<span class="keyword">function</span>(<span class="predefined">$exchange</span>, <span class="predefined">$next</span>, myBean) {
-        <span class="comment">//do stuff</span>
-        <span class="predefined">$next</span>();
-    }])</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>The first optional parameter is an Undertow predicate string, that controls when the wrapper will be invoked (in this
-case for all .html files). The next argument is an injection list. This works in a similar way to handlers, however
-this function takes two parameters in addition to any injected one. The $next parameter is a function that should be
-invoked to invoke the next wrapper or handler in the chain.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="templates"><a class="anchor" href="#templates"></a>Templates</h4>
-<div class="paragraph">
-<p>It is possible to use template engines to do server side rendering. This mechanism is pluggable, out of the box the 'mustache'
-and 'freemarker' template engines are supported, with 'mustache' being the default. This is controlled by the 'template_type'
-entry in the metadata map, and the default can be changed by calling <code>$undertow.setDefault('template_type', 'freemarker');</code>.</p>
-</div>
-<div class="paragraph">
-<p>To use a template all that is requires is to specify the template name in the metadata map when registering a handler, and
-then return the data object that you wish to use to render the template:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/template</span><span class="delimiter">&quot;</span></span>, {<span class="key">template</span>: test.html}, <span class="keyword">function</span>(<span class="predefined">$exchange</span>) {
-    <span class="keyword">return</span> {<span class="key">message</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Hello World</span><span class="delimiter">&quot;</span></span>};
-}</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>After the handler function has been installed, the template is rendered with the provided data and sent to the client.</p>
-</div>
-<div class="paragraph">
-<p>The template mechanism is pluggable, new engines can be added by implementing <code>io.undertow.js.templates.TemplateProvider</code>
-and adding the implementation class to <code>META-INF/services/io.undertow.js.templates.TemplateProvider</code>.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="security"><a class="anchor" href="#security"></a>Security</h4>
-<div class="paragraph">
-<p>It is possible to use declarative security by specifying the allowed roles in the metadata map as an array under <code>roles_allowed</code>.
-The security settings of the Servlet application are used to authenticate the user and perform the check</p>
-</div>
-<div class="paragraph">
-<p>The special role <code>**</code> refers to any authenticated user.</p>
-</div>
-<div class="paragraph">
-<p>An example is shown below:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.onGet(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, {<span class="key">roles_allowed</span>: [<span class="string"><span class="delimiter">'</span><span class="content">admin</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">user</span><span class="delimiter">'</span></span>]}, <span class="keyword">function</span>(<span class="predefined">$exchange</span>) { });</code></pre>
-</div>
-</div>
-</div>
-<div class="sect3">
-<h4 id="websockets"><a class="anchor" href="#websockets"></a>WebSockets</h4>
-<div class="paragraph">
-<p>To register a WebSocket endpoint you can invoke the <code>$undertow.websocket()</code> method as follows:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript"><span class="predefined">$undertow</span>.websocket(<span class="string"><span class="delimiter">&quot;</span><span class="content">/path</span><span class="delimiter">&quot;</span></span>, <span class="keyword">function</span>(connection) { });</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This connection object is a wrapper around an Undertow <code>WebSocketConnection</code>. It supports the following methods and properties:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="javascript">con.send(data);                     <span class="comment">//sends a websocket message</span>
-con.<span class="function">onText</span> = <span class="keyword">function</span>(data){};      <span class="comment">//set the onText handler function</span>
-con.<span class="function">onBinary</span> = <span class="keyword">function</span>(data){};    <span class="comment">//sets the onBinary handler function</span>
-con.<span class="function">onClose</span> = <span class="keyword">function</span>(message){};  <span class="comment">//sets the close message handler function</span>
-con.<span class="function">onError</span> = <span class="keyword">function</span>(error){};    <span class="comment">//sets the error handing function</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>The behaviour of the <code>send()</code> function varies depending on the argument. If a string is passed in the string is sent as a
-text message. If an ArrayBuffer is passed in the data will be sent as a binary message. Otherwise the object will be converted
-into JSON and the result sent to the client as a text message.</p>
-</div>
-<div class="paragraph">
-<p>The <code>onText</code> callback will deliver its message as a string, and the <code>onBinary</code> method will deliver it as a Javascript <code>ArrayBuffer</code>.
-If these callbacks return a value it will be sent to the client using <code>send()</code> (so the same conversion rules apply).</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-It is currently not possible to inject into Websocket Endpoint methods. This will be fixed shortly.
-</td>
-</tr>
-</table>
-</div>
-</div>
-<div class="sect3">
-<h4 id="some-notes-on-thread-safety"><a class="anchor" href="#some-notes-on-thread-safety"></a>Some notes on thread safety</h4>
-<div class="paragraph">
-<p>Note that you should never store global or shared state in Javascript objects, as Nashhorn does not support this sort of
-multi threaded access. If you need to share data between threads you should use a properly synchronised Java object (such
-as an EJB singleton) and inject this object into your handler.</p>
-</div>
+<p>The documentation is broken up into two parts, the first part focuses on Undertow code, while the second focuses on
+Servlet.</p>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-10-31 21:18:00 -02:00
+Last updated 2026-12-05 11:35:26 -02:00
 </div>
 </div>
 </body>

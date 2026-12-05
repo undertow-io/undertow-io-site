@@ -20,22 +20,21 @@ If you want to embed Undertow then you will most likely want to use Maven. There
 version branches of Undertow:
 
 2.4::
-    The current stable branch. Undertow core requires JDK 17 or above. The Jakarta EE implementations (Servlet and
-    WebSocket) are provided by the separate link:https://github.com/undertow-io/undertow-ee[undertow-ee] project.
+    The current stable branch. Undertow requires JDK 17 or above. The Jakarta EE implementations (Servlet and
+    WebSocket) are provided by the separate link:https://github.com/undertow-io/undertow-ee[Undertow EE] project.
 
 2.3::
     The Jakarta EE 10 branch (Jakarta Servlet 6.0), requires JDK 11 or above. Servlet and WebSocket support are included
     in the core repository.
-
 2.2::
     The `javax` branch (Servlet 4.0), requires JDK 8 or above. Servlet and WebSocket support are included in the core
     repository.
 
 ==== Undertow 2.4 (recommended)
 
-As of Undertow 2.4 the Jakarta EE implementations live in the undertow-ee project, published under the `io.undertow.ee`
-groupId and versioned independently. undertow-ee `2.0.x` targets Jakarta EE 11 (Servlet 6.1, WebSocket 2.2) and `1.0.x`
-targets Jakarta EE 10 (Servlet 6.0, WebSocket 2.1); both run on Undertow core 2.4.x and require JDK 17.
+As of Undertow 2.4 the Jakarta EE implementations live in the Undertow EE project, published under the `io.undertow.ee`
+groupId and versioned independently. Undertow EE `2.0.x` targets Jakarta EE 11 (Servlet 6.1, WebSocket 2.2) and `1.0.x`
+targets Jakarta EE 10 (Servlet 6.0, WebSocket 2.1); both run on Undertow 2.4.x and require JDK 17.
 
 [source,xml]
 ----
@@ -45,14 +44,14 @@ targets Jakarta EE 10 (Servlet 6.0, WebSocket 2.1); both run on Undertow core 2.
     <version>2.4.4.Final</version>
 </dependency>
 
-<!-- Jakarta Servlet support (undertow-ee) -->
+<!-- Jakarta Servlet support (Undertow EE) -->
 <dependency>
     <groupId>io.undertow.ee</groupId>
     <artifactId>undertow-servlet</artifactId>
     <version>2.0.0.Final</version>
 </dependency>
 
-<!-- Jakarta WebSocket support (undertow-ee) -->
+<!-- Jakarta WebSocket support (Undertow EE) -->
 <dependency>
     <groupId>io.undertow.ee</groupId>
     <artifactId>undertow-websockets</artifactId>
@@ -60,12 +59,12 @@ targets Jakarta EE 10 (Servlet 6.0, WebSocket 2.1); both run on Undertow core 2.
 </dependency>
 ----
 
-You will only need the undertow-ee artifacts if you wish to use Servlet or WebSockets in your application. For Jakarta
-EE 10, use undertow-ee `1.0.0.Final` instead.
+You will only need the Undertow EE artifacts if you wish to use Servlet or WebSockets in your application. For Jakarta
+EE 10, use Undertow EE `1.0.0.Final` instead.
 
 ==== Undertow 2.3 and 2.2
 
-In the 2.3 and 2.2 branches the Servlet and WebSocket implementations are still part of Undertow core, under the
+In the 2.3 and 2.2 branches the Servlet and WebSocket implementations are still part of Undertow, under the
 `io.undertow` groupId:
 
 [source,xml]

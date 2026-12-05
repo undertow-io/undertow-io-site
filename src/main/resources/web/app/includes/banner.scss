@@ -6,6 +6,10 @@
 
 .banner {
   position: relative;
+  background-color: #111820;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: cover;
 }
 
 .banner-badge {
@@ -23,6 +27,18 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(4px);
   transition: all 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.banner-badge,
+.banner-badge:link,
+.banner-badge:visited,
+.banner-badge:hover,
+.banner-badge:active,
+.banner-badge:focus {
+  color: #ffffff;
+  text-decoration: none;
 }
 
 .banner-badge:hover {
@@ -30,15 +46,44 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   border-color: rgba(255, 255, 255, 0.35);
   transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* Responsive: adjust position on smaller screens */
-@media (max-width: 768px) {
+.banner-badge:focus-visible {
+  outline: 2px solid #e2e8f0;
+  outline-offset: 2px;
+}
+
+/* Tablet (768px - 979px): keep full banner + slightly compact badge */
+@media (max-width: 979px) and (min-width: 768px) {
   .banner-badge {
-    position: static;
-    display: inline-block;
-    margin: 10px;
+    top: 14px;
+    right: 14px;
     font-size: 11px;
-    padding: 5px 12px;
+    padding: 4px 10px;
+  }
+}
+
+/* Mobile (< 768px): override bootstrap-community's narrow centered box */
+@media (max-width: 767px) {
+  .banner,
+  a .banner,
+  #content .banner {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    border-radius: 0 !important;
+    background-color: #111820 !important;
+    background-position: left center !important;
+    /* Scale the banner height down slightly so the full "U undertow" text fits */
+    background-size: auto 64px !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Hide the pill below 768px so it never collides with the logo */
+  .banner-badge {
+    display: none !important;
   }
 }
