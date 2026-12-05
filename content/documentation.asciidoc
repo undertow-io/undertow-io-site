@@ -14,7 +14,7 @@ revision: 0.1
 Undertow 2.4 is the latest version, featuring a modular architecture with separate core and EE components.
 
 [.btn-group]
-link:undertow-docs/undertow-docs-2.4.0/index.html[Read Online,role="btn btn-primary btn-large"] link:javadoc/2.4.x/index.html[Core Javadoc,role="btn btn-large"] link:javadoc/undertow-ee/2.0.x/index.html[EE 2.0 Javadoc,role="btn btn-large"] link:undertow-docs/undertow-docs-2.4.0.zip[Download PDF,role="btn btn-large"]
+link:undertow-docs/undertow-docs-2.4.0/index.html[Read Online,role="btn btn-primary"] link:javadoc/2.4.x/index.html[Core Javadoc,role="btn"] link:javadoc/undertow-ee/2.0.x/index.html[EE 2.0 Javadoc,role="btn"] link:undertow-docs/undertow-docs-2.4.0.zip[Download PDF,role="btn"]
 
 *Undertow EE Documentation:*
 

@@ -14,8 +14,7 @@ Designed around a modular, composition-based architecture, Undertow lets you bui
 
 Undertow is a https://www.commonhaus.org/[Commonhaus Foundation] project and powers the web layer of https://www.wildfly.org/[WildFly] and thousands of cloud-native Java microservices.
 
-[.text-center]
-link:undertow-docs/latest/index.html[Get Started,role="btn btn-primary btn-large"] link:downloads.html[Download,role="btn btn-large"]
+link:undertow-docs/latest/index.html[Get Started,role="btn btn-primary"] link:downloads.html[Download,role="btn"]
 
 == Why Undertow
 
