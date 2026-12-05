@@ -12,10 +12,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Get GitHub Pages URL
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Generate Roq Site
         uses: quarkiverse/quarkus-roq@v1
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}   # Used to automatically get the GitHub Pages url
+          github-pages: 'false'
+          site-url: ${{ steps.pages.outputs.base_url }}
+
+      - name: Copy Latest Docs & Javadocs (No Symlinks for GitHub Pages)
+        run: |
+          # Copy undertow-docs latest (GitHub Pages doesn't support symlinks)
+          cp -r target/roq/undertow-docs/undertow-docs-2.4.0 target/roq/undertow-docs/latest
+          echo "Created undertow-docs/latest (copy of 2.4.0)"
+
+          # Copy core javadoc latest
+          cp -r target/roq/javadoc/2.4.x target/roq/javadoc/latest
+          echo "Created javadoc/latest (copy of 2.4.x)"
+
+          # Copy undertow-ee javadoc latest
+          cp -r target/roq/javadoc/undertow-ee/2.0.x target/roq/javadoc/undertow-ee/latest
+          echo "Created javadoc/undertow-ee/latest (copy of 2.0.x)"
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/roq
+
   deploy:
     environment:
       name: github-pages

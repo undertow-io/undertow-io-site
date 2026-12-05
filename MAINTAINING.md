@@ -142,26 +142,22 @@ When a new Undertow version is released, the documentation and Javadoc need to b
    cp -r path/to/ee-javadoc public/javadoc/undertow-ee/X.Y.x/
    ```
 
-2. **Update the `/latest/` symlinks**:
+2. **Update the GitHub Actions workflow** (`.github/workflows/roq.yml`):
    
-   This is **critical** for maintaining stable documentation URLs for search engines and external links.
+   This is **critical** for maintaining stable `/latest/` URLs for search engines and external links.
    
-   ```bash
-   # Update documentation symlink
-   cd public/undertow-docs/
-   rm latest
-   ln -s undertow-docs-X.Y.Z latest
+   Edit the "Copy Latest Docs & Javadocs" step to reference the new version:
    
-   # Update core Javadoc symlink
-   cd ../javadoc/
-   rm latest
-   ln -s X.Y.x latest
-   
-   # Update Undertow EE Javadoc symlink (if applicable)
-   cd undertow-ee/
-   rm latest
-   ln -s X.Y.x latest
+   ```yaml
+   - name: Copy Latest Docs & Javadocs (No Symlinks for GitHub Pages)
+     run: |
+       # Update these paths when releasing a new version
+       cp -r target/roq/undertow-docs/undertow-docs-X.Y.Z target/roq/undertow-docs/latest
+       cp -r target/roq/javadoc/X.Y.x target/roq/javadoc/latest
+       cp -r target/roq/javadoc/undertow-ee/X.Y.x target/roq/javadoc/undertow-ee/latest
    ```
+   
+   **Note**: We use `cp -r` (copy) instead of symlinks because GitHub Pages doesn't serve symlinks over HTTP. The workflow copies the directories during deployment, keeping `/latest/` URLs working while avoiding "Class too large" build errors.
 
 3. **Update the documentation page** (`content/documentation.asciidoc`):
    
