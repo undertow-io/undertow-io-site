@@ -70,6 +70,13 @@ dd {
   line-height: 1.6;
 }
 
+/* Remove indentation from AsciiDoc-generated definition lists */
+.dlist dt,
+.dlist dd {
+  margin-left: 0;
+  padding-left: 0;
+}
+
 /* Improved code block readability */
 pre {
   line-height: 1.5;
