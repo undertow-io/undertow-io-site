@@ -60,8 +60,12 @@
                                 <li class="{page.url.path.startsWith('/documentation.html') ? 'active' : ''}">
                                     <a href="{site.url('/documentation.html')}">Documentation</a>
                                 </li>
-                                <li class="{page.url.path.startsWith('/security') ? 'active' : ''}">
-                                    <a href="{site.url('/security.html')}">Security</a>
+                                <li class="dropdown {page.url.path.startsWith('/security') || page.url.path.startsWith('/report-security-issue') ? 'active' : ''}">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Security <b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="{site.url('/security.html')}">Security Advisories</a></li>
+                                        <li><a href="{site.url('/report-security-issue.html')}">Report Security Issue</a></li>
+                                    </ul>
                                 </li>
                                 <li class="{page.url.path.startsWith('/get-involved') ? 'active' : ''}">
                                     <a href="{site.url('/get-involved.html')}">Get Involved</a>

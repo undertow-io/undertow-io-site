@@ -1,0 +1,53 @@
+---
+layout: project
+title: Report a Security Issue
+link: report-security-issue.html
+---
+
+== Report a Security Issue
+
+If you discover a security vulnerability in Undertow, please send a single email to:
+
+* *Primary:* secalert@redhat.com and security@wildfly.org
+* *CC:* Flavia Rainone (Project Lead) - frainone@ibm.com
+* *CC:* Richard Opalka (Maintainer) - ropalka@ibm.com
+
++++<p><a href="mailto:secalert@redhat.com,security@wildfly.org?cc=frainone@ibm.com,ropalka@ibm.com&subject=Undertow%20Security%20Vulnerability%20Report" class="btn btn-primary btn-lg">Report a Security Vulnerability</a></p>+++
+
+This will ensure the bug is properly handled without causing unnecessary negative impacts for Undertow's user base.
+
+For more information about Red Hat's security procedures, see https://access.redhat.com/security/team/contact[Security Contacts and Procedures].
+
+*Important:* Please do not report security vulnerabilities in public spaces (Jira, GitHub issues, forums, chat rooms, mailing lists, etc.). Use private email communication as described above.
+
+== What to Include in Your Report
+
+When reporting a security vulnerability, please include:
+
+* *Description* - A clear description of the vulnerability
+* *Impact* - What an attacker could achieve by exploiting this vulnerability
+* *Reproduction Steps* - Detailed steps to reproduce the issue
+* *Affected Versions* - Which versions of Undertow are affected
+* *Proof of Concept* - If available, include a minimal proof of concept
+* *Environment Details* - JDK version, operating system, and any relevant configuration
+
+== What Happens Next
+
+Once you submit a security report:
+
+1. *Acknowledgment* - We will acknowledge receipt of your report within 48 hours
+2. *Investigation* - Our security team will investigate and assess the vulnerability
+3. *Coordination* - We will work with you to understand the issue and develop a fix
+4. *Disclosure* - After a fix is available, we will coordinate responsible disclosure
+5. *Credit* - You will be credited in the security advisory (unless you prefer to remain anonymous)
+
+== Security Advisory Process
+
+Undertow follows responsible disclosure practices:
+
+* Security fixes are developed privately
+* Patches are released simultaneously across all supported versions when possible
+* CVE identifiers are assigned for confirmed vulnerabilities
+* Security advisories are published on the link:/security.html[Security Advisories page]
+
+Thank you for helping keep Undertow secure!

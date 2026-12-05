@@ -8,21 +8,7 @@ link: security.html
 
 This page lists known security vulnerabilities (CVEs) affecting Undertow and Undertow EE, along with the versions that contain fixes.
 
-=== Reporting Security Issues
-
-If you discover a security vulnerability in Undertow, please send a single email to:
-
-* *Primary:* secalert@redhat.com and security@wildfly.org
-* *CC:* Flavia Rainone (Project Lead) - frainone@ibm.com
-* *CC:* Richard Opalka (Maintainer) - ropalka@ibm.com
-
-+++<p><a href="mailto:secalert@redhat.com,security@wildfly.org?cc=frainone@ibm.com,ropalka@ibm.com&subject=Undertow%20Security%20Vulnerability%20Report" class="btn btn-primary">Report a Security Vulnerability</a></p>+++
-
-This will ensure the bug is properly handled without causing unnecessary negative impacts for Undertow's user base.
-
-For more information about Red Hat's security procedures, see https://access.redhat.com/security/team/contact[Security Contacts and Procedures].
-
-*Important:* Please do not report security vulnerabilities in public spaces (Jira, GitHub issues, forums, chat rooms, mailing lists, etc.). Use private email communication as described above.
+If you discover a security vulnerability, please link:/report-security-issue.html[see here how to report security issues and CVEs].
 
 '''
 
